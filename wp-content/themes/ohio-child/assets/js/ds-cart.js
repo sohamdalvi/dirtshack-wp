@@ -2,18 +2,19 @@
  * DirtShack cart-page enhancements (loaded only on /cart/).
  *
  * Fixes two gaps in Ohio's cart behaviour:
- *  1. Ohio builds the qty +/- buttons (.quantity-nav) with JS on page load, but
- *     when the cart table is re-rendered (Ohio's add-to-cart .load() refresh, or
- *     WooCommerce's "Update cart" AJAX which replaces the .woocommerce div) the
- *     freshly-loaded server HTML has none, and Ohio never rebuilds them -> the
- *     +/- signs vanish. We rebuild them after every cart re-render.
+ *  1. Ohio builds the qty +/- buttons (.quantity-nav) with JS, and it does so
+ *     again on every "updated_cart_totals". Each time it adds a new set of
+ *     buttons and binds click handlers to all of them, so after a few cart
+ *     updates one click steps the quantity several times. We make this script
+ *     the only owner of the +/- buttons on the cart page: after every cart
+ *     re-render we remove all .quantity-nav blocks (which drops Ohio's
+ *     handlers with them), build exactly one set, and handle clicks with a
+ *     single delegated listener.
  *  2. Changing the quantity only changes the number; nothing recalculates the
  *     totals. We auto-trigger WooCommerce's "Update cart" (debounced) on change.
  *
- * Care is taken NOT to double-bind Ohio's initial buttons: we only build +/-
- * for .quantity elements that don't already have a .quantity-nav, and bind the
- * click handlers directly to the buttons we create. The auto-update listener is
- * delegated, so it also benefits Ohio's original buttons (which trigger 'change').
+ * Rebuilds are deferred with setTimeout(0) so they run after Ohio's handlers
+ * for the same event have finished re-adding its buttons.
  */
 (function ($) {
 	'use strict';
@@ -40,24 +41,35 @@
 		$input.val(val).trigger('change');
 	}
 
-	// Rebuild +/- on any .quantity in the cart form that lost them.
+	// Exactly one +/- set per quantity input in the cart form.
 	function rebuildQtyNav() {
 		$('.woocommerce-cart-form .quantity').each(function () {
 			var $q = $(this);
-			if ($q.find('.quantity-nav').length) { return; } // Ohio's (or ours) already present
 			var $input = $q.find('input[type="number"], input[type="text"]').first();
 			if (!$input.length) { return; }
-			var $nav = $(QNAV).insertAfter($input);
-			$nav.find('.quantity-up').on('click', function () { step($input, 1); });
-			$nav.find('.quantity-down').on('click', function () { step($input, -1); });
+			$q.find('.quantity-nav').remove();
+			$(QNAV).insertAfter($input);
 		});
+	}
+
+	// Run after the current event's handlers (including Ohio's) have finished.
+	function scheduleRebuild() {
+		setTimeout(rebuildQtyNav, 0);
 	}
 
 	$(function () {
 		if (!$('.woocommerce-cart-form').length) { return; }
 
+		// One delegated click handler for all +/- buttons on the cart page.
+		$(document.body).on('click', '.woocommerce-cart-form .quantity-nav .quantity-up', function () {
+			step($(this).closest('.quantity').find('input[type="number"], input[type="text"]').first(), 1);
+		});
+		$(document.body).on('click', '.woocommerce-cart-form .quantity-nav .quantity-down', function () {
+			step($(this).closest('.quantity').find('input[type="number"], input[type="text"]').first(), -1);
+		});
+
 		// Auto-update the cart (debounced) whenever a quantity changes — works for
-		// Ohio's original +/-, the ones we rebuild, and manual typing.
+		// the +/- buttons and manual typing.
 		var timer = null;
 		$(document.body).on('change input', '.woocommerce-cart-form input.qty', function () {
 			clearTimeout(timer);
@@ -67,10 +79,14 @@
 			}, 600);
 		});
 
-		// Rebuild +/- after every cart re-render.
+		// Rebuild after every cart re-render.
 		$(document.body).on(
 			'cart_page_refreshed updated_wc_div updated_cart_totals wc_fragments_refreshed wc_cart_emptied',
-			function () { rebuildQtyNav(); }
+			scheduleRebuild
 		);
+
+		// Ohio may build its buttons after DOM ready, so tidy up once the page has loaded too.
+		$(window).on('load', scheduleRebuild);
+		scheduleRebuild();
 	});
 })(jQuery);
