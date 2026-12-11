@@ -50,6 +50,8 @@ function ohio_recent_projects_func( $atts ) {
 	$slider_direction = isset( $slider_direction ) ? OhioExtraFilter::string( $slider_direction, 'string', 'horizontal' ) : 'horizontal';
 	$slider_direction_mobile = isset( $slider_direction_mobile ) ? OhioExtraFilter::string( $slider_direction_mobile, 'string', 'horizontal' ) : 'horizontal';
 	$fullscreen_mode = isset( $fullscreen_mode ) ? OhioExtraFilter::boolean( $fullscreen_mode, true ) : true;
+	$title_tag = OhioExtraFilter::headingTag( isset( $title_tag ) ? $title_tag : '', '', true );
+	$slider_height = isset( $slider_height ) ? OhioExtraFilter::string( $slider_height, 'string', '' ) : '';
 	$navigation_visibility = isset( $navigation_visibility ) ? OhioExtraFilter::boolean( $navigation_visibility, true ) : true;
 	$bullets_visibility = isset( $bullets_visibility ) ? OhioExtraFilter::boolean( $bullets_visibility, true ) : true;
 	$slider_pagination_type = isset( $slider_pagination_type ) ? OhioExtraFilter::string( $slider_pagination_type, 'string', 'default' ) : 'default';
@@ -58,6 +60,7 @@ function ohio_recent_projects_func( $atts ) {
 	$autoplay_mode = isset( $autoplay_mode ) ? OhioExtraFilter::boolean( $autoplay_mode ) : false;
 	$autoplay_interval = isset( $autoplay_interval ) ? OhioExtraFilter::string( $autoplay_interval, 'string', '3000' ) : '3000';
 	$lightbox_visibility = isset( $lightbox_visibility ) ? OhioExtraFilter::boolean( $lightbox_visibility ) : true;
+	$lightbox_excerpt_lines = ( isset( $lightbox_excerpt_lines ) && trim( $lightbox_excerpt_lines ) !== '' ) ? max( 1, min( 10, intval( $lightbox_excerpt_lines ) ) ) : '';
 	$title_typo = isset( $title_typo ) ? OhioExtraFilter::string( $title_typo, 'string', false ) : false;
 	$category_typo = isset( $category_typo ) ? OhioExtraFilter::string( $category_typo, 'string', false ) : false;
 	$link_typo = isset( $link_typo ) ? OhioExtraFilter::string( $link_typo, 'string', false ) : false;
@@ -66,6 +69,7 @@ function ohio_recent_projects_func( $atts ) {
 	$filter_typo = isset( $filter_typo ) ? OhioExtraFilter::string( $filter_typo, 'string', false ) : false;
 	$filter_active_color = isset( $filter_active_color ) ? OhioExtraFilter::string( $filter_active_color ) : false;
 	$show_excerpt = isset( $show_excerpt ) ? OhioExtraFilter::string( $show_excerpt, 'string', true ) : true;
+	$excerpt_lines = ( isset( $excerpt_lines ) && trim( $excerpt_lines ) !== '' ) ? max( 1, min( 10, intval( $excerpt_lines ) ) ) : false;
 	$show_featured_video = isset( $show_featured_video ) ? OhioExtraFilter::string( $show_featured_video, 'string', false ) : false;
 	$show_video_button = isset( $show_video_button ) ? OhioExtraFilter::string( $show_video_button, 'string', true ) : true;
 	$video_button_style = isset( $video_button_style ) ? OhioExtraFilter::string( $video_button_style, 'string', 'default' ) : 'default';
@@ -178,6 +182,10 @@ function ohio_recent_projects_func( $atts ) {
 
 	// Wrapper classes
 	$wrapper_classes = '';
+	$badge_size = isset( $badge_size ) ? OhioExtraFilter::string( $badge_size, 'string', 'default' ) : 'default';
+	if ( in_array( $badge_size, array( 'small', 'large' ), true ) ) {
+		$wrapper_classes .= ' -badge-' . $badge_size;
+	}
 	$wrapper_classes .= isset( $css_class ) ? ' ' . OhioExtraFilter::string( $css_class, 'attr', '' )  : '';
 
 	// Drop shadow
@@ -567,6 +575,13 @@ function ohio_recent_projects_func( $atts ) {
 		}
 	}
 
+	if ( ! $fullscreen_mode && $slider_height != '' ) {
+		$slider_height = is_numeric( $slider_height ) ? $slider_height . 'px' : $slider_height;
+		$_style_block .= '#' . $wrapper_id . ' .portfolio-item{';
+		$_style_block .= '--clb-portfolio-slider-height:' . esc_attr( $slider_height ) . ';';
+		$_style_block .= '}';
+	}
+
 	if ( isset( $border_radius ) && $border_radius != '' ) {
 		$_style_block .= '#' . $wrapper_id . ' .portfolio-item:not(.-contained) .image-holder,';
 
@@ -614,6 +629,11 @@ function ohio_recent_projects_func( $atts ) {
 
 	if ( $content_styles_css ) {
 	    $_style_block .= '#' . $wrapper_id . $content_styles_css;
+	}
+
+	// Excerpt lines limit (styles live in the theme, only the number is set here)
+	if ( $excerpt_lines ) {
+		$_style_block .= '#' . $wrapper_id . '{--clb-text-trim-lines:' . $excerpt_lines . ';}';
 	}
 
 	OhioLayout::append_to_shortcodes_css_buffer( $_style_block );

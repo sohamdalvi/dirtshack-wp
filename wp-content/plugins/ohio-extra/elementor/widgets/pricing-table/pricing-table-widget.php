@@ -275,6 +275,23 @@ class Ohio_Elementor_Pricing_Table_Widget extends Ohio_Elementor_Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'badge_size',
+            [
+                'label' => __( 'Badge Size', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    'default' => __( 'Default (Global)', 'ohio-extra' ),
+                    'small' => __( 'Small', 'ohio-extra' ),
+                    'large' => __( 'Large', 'ohio-extra' ),
+                ],
+                'default' => 'default',
+                'prefix_class' => '-badge-',
+                'description' => __( 'Size of the badges, tags and labels in this widget. Default follows Theme Settings.', 'ohio-extra' ),
+                'separator' => 'before',
+            ]
+        );
+
         $this->end_controls_section();
 
         $this->start_controls_section(

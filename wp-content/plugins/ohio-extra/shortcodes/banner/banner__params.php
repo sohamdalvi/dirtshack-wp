@@ -101,6 +101,7 @@ function ohio_banner_sc_map() {
 					__( 'h6', 'ohio-extra' ) => 'h6'
 				),
 				'std' => 'h3',
+				'settings' => array( 'default' => 'h3' ),
 			),
 			array(
 				'type' => 'textfield',
@@ -119,6 +120,7 @@ function ohio_banner_sc_map() {
 					__( 'After Title', 'ohio-extra' ) => 'after_title'
 				),
 				'std' => 'before_title',
+				'settings' => array( 'default' => 'before_title' ),
 			),
 			array(
 				'type' => 'textarea_raw_html',
@@ -215,6 +217,7 @@ function ohio_banner_sc_map() {
 					__( 'Image Greyscale', 'ohio-extra' ) => 'greyscale',
 				),
 				'std' => 'none',
+				'settings' => array( 'default' => 'none' ),
 			),
 
 			// Link.

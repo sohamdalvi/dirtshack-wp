@@ -10,8 +10,19 @@ jQuery(function ($) {
             jQuery('.clb-hub #tabs .tab-item').hide();
             jQuery(jQuery(this).attr('href')).show();
 
+            // Keep the open tab in the URL, so a refresh or a copied link opens the same tab
+            if ( window.history.replaceState && /^#tabs-\d+$/.test( jQuery(this).attr('href') ) ) {
+                window.history.replaceState( null, '', jQuery(this).attr('href') );
+            }
+
             return false;
         });
+
+        // Open a dashboard tab from the URL hash, e.g. admin.php?page=ohio_hub#tabs-4 (System Status)
+        if ( /^#tabs-\d+$/.test( window.location.hash ) ) {
+            var $hashTab = jQuery('.clb-nav-inner [href="' + window.location.hash + '"]');
+            if ( $hashTab.length ) $hashTab.trigger('click');
+        }
 
         jQuery('#check-issues').on('click', function(e) {
             e.preventDefault();
@@ -235,9 +246,16 @@ jQuery(function ($) {
             }
         });
 
-        // Show system issues message
-        if ($('#tabs-3 mark.no').length) {
-            $('.wp-header-end').after('<div class="notice o-notice warning is-dismissible"><i class="bi bi-exclamation-triangle"></i><div class="holder"><p class="title">System status</p> Check your system status to make sure that your server is configured properly. This could cause some issues while importing demos.</div></div>');
+        // Demo Import page: warn when its System Status tab (#tabs-2) reports a problem
+        if ($('.clb-importer #tabs-2 .error').length) {
+            var l10n = window.ohioExtraL10n || {};
+            $('.wp-header-end').after('<div class="notice o-notice warning is-dismissible"><i class="bi bi-exclamation-triangle"></i><div class="holder"><p class="title">' + (l10n.systemStatusTitle || 'System status') + '</p> ' + (l10n.systemStatusText || 'Your server doesn\'t meet some requirements, which could cause issues while importing demos.') + ' <a href="#tabs-2" class="js-open-system-status">' + (l10n.systemStatusLink || 'Check System Status') + '</a></div></div>');
+            $(document).trigger('wp-updates-notice-added');
+
+            $(document).on('click', '.js-open-system-status', function (e) {
+                e.preventDefault();
+                $('.clb-nav-inner [href="#tabs-2"]').trigger('click');
+            });
         }
 
         jQuery('#get-system-report').on('click', function(e) {
@@ -273,27 +291,69 @@ jQuery(function ($) {
         e.preventDefault();
         var form = $(this);
         var actionUrl = form.attr('action');
+        var $saveButton = $('#fake-publishing-action .button-publish');
+        var $successNotice = $('.notice.o-notice.o-notice-settings.notice-success');
+        var $errorNotice = $('.notice.o-notice.o-notice-settings.notice-error');
+        var defaultErrorText = $errorNotice.data('default-text') || $errorNotice.find('.holder').text().trim();
+        $errorNotice.data('default-text', defaultErrorText);
+
         $('.acf-postbox').addClass('loading');
+        form.find('.acf-field.acf-error').removeClass('acf-error').find('> .acf-input > .acf-notice.-error').remove();
+
+        var finish = function () {
+            $('.acf-postbox').removeClass('loading');
+            $saveButton.removeClass('btn-spinner').text('Save Changes');
+        };
+
+        var showError = function (message) {
+            $errorNotice.find('.holder').text(message || defaultErrorText);
+            $errorNotice.addClass('visible');
+            setTimeout(function () {
+                $errorNotice.removeClass('visible');
+            }, 5000);
+        };
 
         $.ajax({
             type: "POST",
             url: actionUrl,
-            data: form.serialize(),
-            success() {
-                $('.notice.o-notice.o-notice-settings.notice-success').addClass('visible');
-                $('.acf-postbox').toggleClass('loading');
-                $('#fake-publishing-action .button-publish').removeClass('btn-spinner').text('Save Changes');
+            data: form.serialize() + '&ohio_ajax_save=1',
+            dataType: 'json',
+            success(response) {
+                finish();
+
+                if (!response || !response.success) {
+                    showError(response && response.data && response.data.message);
+                    return;
+                }
+
+                $successNotice.addClass('visible');
                 setTimeout(function () {
-                    $('.notice.o-notice.o-notice-settings.notice-success').removeClass('visible');
+                    $successNotice.removeClass('visible');
                 }, 3000);
             },
-            error() {
-                $('.notice.o-notice.o-notice-settings.notice-error').addClass('visible');
-                $('.acf-postbox').toggleClass('loading');
-                $('#fake-publishing-action .button-publish').removeClass('btn-spinner').text('Save Changes');
-                setTimeout(function () {
-                    $('.notice.o-notice.o-notice-settings.notice-error').removeClass('visible');
-                }, 3000);
+            error(xhr) {
+                finish();
+
+                var data = xhr.responseJSON && xhr.responseJSON.data ? xhr.responseJSON.data : null;
+
+                // No JSON: either the login page came back (session expired) or a server error
+                if (!data) {
+                    var loggedOut = /id="loginform"|interim-login/.test(xhr.responseText || '');
+                    showError(loggedOut ? ((window.ohioExtraL10n||{}).sessionExpired) : null);
+                    return;
+                }
+
+                // Mark fields that failed validation the same way ACF does
+                (data.errors || []).forEach(function (error) {
+                    var $input = form.find('[name="' + error.input + '"]').first();
+                    var $field = $input.closest('.acf-field');
+                    if ($field.length) {
+                        $field.addClass('acf-error');
+                        $field.find('> .acf-input').prepend('<div class="acf-notice -error acf-error-message"><p>' + $('<div>').text(error.message).html() + '</p></div>');
+                    }
+                });
+
+                showError(data.message);
             }
         });
     });

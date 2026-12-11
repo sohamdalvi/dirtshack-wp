@@ -39,6 +39,13 @@ function ohio_accordion_inner_sc_map() {
 				'param_name' => 'heading',
 			),
 			array(
+				'type' => 'textarea',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Description', 'ohio-extra' ),
+				'description' => __( 'A short line under the title.', 'ohio-extra' ),
+				'param_name' => 'tab_description',
+			),
+			array(
 				'type' => 'textarea_html',
 				'group' => __( 'General', 'ohio-extra'),
 				'heading' => __( 'Description', 'ohio-extra'),
@@ -88,6 +95,7 @@ function ohio_accordion_inner_sc_map() {
 					__( 'Custom HTML', 'ohio-extra' ) => 'custom_html'
 				),
 				'std' => 'font_icon',
+				'settings' => array( 'default' => 'font_icon' ),
 				'dependency' => array(
 					'element' => 'with_icon',
 					'value' => array(

@@ -16,6 +16,14 @@ class Ohio_Elementor_Process_Widget extends Ohio_Elementor_Widget_Base {
         return 'ohio-icon-sc-process';
     }
 
+    /**
+     * Hidden from the panel – replaced by Process Steps. Existing pages keep rendering and editing it.
+     */
+    public function show_in_panel()
+    {
+        return false;
+    }
+
     protected function register_controls()
     {
         $this->start_controls_section(

@@ -18,12 +18,15 @@
             $ohio_project = OhioObjectParser::parse_to_project_object( $_project_object );
             $ohio_project['in_popup'] = $settings['lightbox_visibility'];
             $ohio_project['excerpt_visible'] = $settings['show_excerpt'];
+            $ohio_project['excerpt_limit'] = !empty( $settings['excerpt_lines'] );
+            $ohio_project['lightbox_excerpt_lines'] = $settings['lightbox_excerpt_lines'] ?? '';
             $ohio_project['show_featured_video'] = $settings['show_featured_video'];
             $ohio_project['show_video_button'] = $settings['show_video_button'];
             $ohio_project['video_button_style'] = $settings['video_button_style'];
             $ohio_project['video_button_size'] = $settings['video_button_size'];
             $ohio_project['tilt_effect'] = $settings['tilt_effect'];
             $ohio_project['fullscreen_mode'] = $settings['fullscreen_mode'];
+            $ohio_project['title_tag'] = OhioExtraFilter::headingTag( $settings['title_tag'] ?? '', '', true );
 
             if ( $_project_index == 0 ) {
                 $_last_project = OhioObjectParser::parse_to_project_object( $projects_data[count( $projects_data ) - 1] );
@@ -59,6 +62,7 @@
     ?>
 
 </div>
+<?php if ( $settings['fullscreen_mode'] ) : ?>
 <div class="scroll-bar-container <?php echo esc_attr( $settings['card_layout'] )?>">
     <div class="scroll-top slider-scroll-label vc_hidden-md vc_hidden-sm vc_hidden-xs">
         <div class="scroll-top-bar">
@@ -69,3 +73,4 @@
         </div>
     </div>
 </div>
+<?php endif; ?>

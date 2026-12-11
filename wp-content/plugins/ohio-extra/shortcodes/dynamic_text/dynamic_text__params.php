@@ -54,6 +54,7 @@ function ohio_dynamic_text_sc_map() {
 					__( 'h6', 'ohio-extra' ) => 'h6'
 				),
 				'std' => 'div',
+				'settings' => array( 'default' => 'div' ),
 			),
 			array(
 				'type' => 'textfield',
@@ -93,6 +94,7 @@ function ohio_dynamic_text_sc_map() {
 					__( 'Letter Reveal', 'ohio-extra' ) => 'reveal',
 				),
 				'std' => 'typing',
+				'settings' => array( 'default' => 'typing' ),
 			),
 			array(
 				'type' => 'dropdown',

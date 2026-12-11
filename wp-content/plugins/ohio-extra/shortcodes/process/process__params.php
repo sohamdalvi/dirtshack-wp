@@ -13,6 +13,7 @@ function ohio_process_sc_map() {
 		'base' => 'ohio_process',
 		'category' => __( 'Ohio', 'ohio-extra' ),
 		'icon' => OHIO_EXTRA_DIR_URL . 'assets/images/shortcodes/process_icon.svg',
+		'content_element' => false, // Hidden from "Add Element" – replaced by Process Steps. Existing shortcodes keep working.
 		'params' => array(
 
 			// General.

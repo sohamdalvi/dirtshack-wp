@@ -4,7 +4,7 @@ class Ohio_Elementor_Contact_Form_Widget extends Ohio_Elementor_Widget_Base {
     public function __construct( $data = [], $args = null ) {
         parent::__construct( $data, $args );
 
-        wp_register_script( 'ohio-elementor-contact-form-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], '1.1.0', true );
+        wp_register_script( 'ohio-elementor-contact-form-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], OHIO_EXTRA_VERSION, true );
     }
 
     public function get_name()
@@ -60,8 +60,26 @@ class Ohio_Elementor_Contact_Form_Widget extends Ohio_Elementor_Widget_Base {
                         'title' => __( 'Outlined', 'ohio-extra' ),
                         'icon' => OHIO_EXTRA_DIR_URL . '/shortcodes/contact_form/images/wpb_params_030.svg',
                     ],
+                    'underline' => [
+                        'title' => __( 'Underlined', 'ohio-extra' ),
+                        'icon' => OHIO_EXTRA_DIR_URL . '/shortcodes/contact_form/images/wpb_params_032.svg',
+                    ],
                 ],
                 'default' => 'flat',
+            ]
+        );
+
+        $this->add_control(
+            'fields_size',
+            [
+                'label' => __( 'Fields Size', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'default',
+                'options' => [
+                    'small' => __( 'Small', 'ohio-extra' ),
+                    'default' => __( 'Default', 'ohio-extra' ),
+                    'large' => __( 'Large', 'ohio-extra' ),
+                ],
             ]
         );
 
@@ -263,6 +281,49 @@ class Ohio_Elementor_Contact_Form_Widget extends Ohio_Elementor_Widget_Base {
         );
 
         $this->add_control(
+            'label_color',
+            [
+                'label' => __( 'Label Color', 'ohio-extra' ),
+                'type' =>  \Elementor\Controls_Manager::COLOR,
+                'separator' => 'before',
+                'selectors' => [
+                    '{{WRAPPER}} label:not(.wpcf7-list-item > label)' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'label_typography',
+                'label' => __( 'Label Typography', 'ohio-extra' ),
+                'selector' => '{{WRAPPER}} label:not(.wpcf7-list-item > label)',
+            ]
+        );
+
+        $this->add_control(
+            'checkbox_label_color',
+            [
+                'label' => __( 'Checkbox Text Color', 'ohio-extra' ),
+                'description' => __( 'Text next to checkboxes and radio buttons, e.g. the consent line.', 'ohio-extra' ),
+                'type' =>  \Elementor\Controls_Manager::COLOR,
+                'separator' => 'before',
+                'selectors' => [
+                    '{{WRAPPER}} .wpcf7-list-item-label' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'checkbox_label_typography',
+                'label' => __( 'Checkbox Text Typography', 'ohio-extra' ),
+                'selector' => '{{WRAPPER}} .wpcf7-list-item-label',
+            ]
+        );
+
+        $this->add_control(
             'input_background_color',
             [
                 'label' => __( 'Text Fields Background', 'ohio-extra' ),
@@ -284,6 +345,25 @@ class Ohio_Elementor_Contact_Form_Widget extends Ohio_Elementor_Widget_Base {
                     '{{WRAPPER}} input:not([type="submit"]):focus' => 'background-color: {{VALUE}}',
                     '{{WRAPPER}} textarea:focus' => 'background-color: {{VALUE}}',
                     '{{WRAPPER}} select:focus' => 'background-color: {{VALUE}}'
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'input_border_width',
+            [
+                'label' => __( 'Text Fields Border Width', 'ohio-extra' ),
+                'description' => __( 'For the Outlined and Underlined types. Overrides Theme Settings › Forms › Border Width.', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [ 'min' => 0, 'max' => 10 ],
+                ],
+                'condition' => [
+                    'block_type_layout' => [ 'outline', 'underline' ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}}' => '--clb-text-field-border-width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -350,6 +430,13 @@ class Ohio_Elementor_Contact_Form_Widget extends Ohio_Elementor_Widget_Base {
         // Wrapper classes
         if ( $settings['block_type_layout'] == 'outline' ) {
             $this->addWrapperClass( '-outlined' );
+        }
+        if ( $settings['block_type_layout'] == 'underline' ) {
+            $this->addWrapperClass( '-underlined' );
+        }
+
+        if ( in_array( $settings['fields_size'], [ 'small', 'large' ], true ) ) {
+            $this->addWrapperClass( '-fields-' . $settings['fields_size'] );
         }
 
         switch ( $settings['form_position'] ) {

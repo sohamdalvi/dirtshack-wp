@@ -47,6 +47,7 @@ global $post;
 			$ohio_post['hover_effect'] = $card_effect;
 			$ohio_post['tilt_effect'] = $tilt_effect;
 			$ohio_post['drop_shadow'] = $drop_shadow;
+			$ohio_post['excerpt_limit'] = (bool) $excerpt_lines;
 			$ohio_post['equal_height'] = $metro_style;
 			$ohio_post['meta_visibility'] =  array(
 				'author_visibility' => $show_author,

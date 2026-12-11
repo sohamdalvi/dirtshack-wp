@@ -66,6 +66,11 @@ function ohio_accordion_sc_map() {
 						'icon' => plugin_dir_url( __FILE__ ) . 'images/wpb_params_021_1.svg',
 						'key' => 'outline',
 						'title' => __( 'Text', 'ohio-extra' )
+					),
+					array(
+						'icon' => plugin_dir_url( __FILE__ ) . 'images/wpb_params_022_1.svg',
+						'key' => 'divided',
+						'title' => __( 'Divided', 'ohio-extra' )
 					)
 				)
 			),
@@ -120,6 +125,12 @@ function ohio_accordion_sc_map() {
 			array(
 				'type' => 'ohio_typography',
 				'group' => __( 'Styles', 'ohio-extra' ),
+				'heading' => __( 'Description Typography', 'ohio-extra' ),
+				'param_name' => 'description_typo',
+			),
+			array(
+				'type' => 'ohio_typography',
+				'group' => __( 'Styles', 'ohio-extra' ),
 				'heading' => __( 'Number Typography', 'ohio-extra' ),
 				'param_name' => 'number_typo',
 				'dependency' => array(
@@ -140,6 +151,12 @@ function ohio_accordion_sc_map() {
 				'group' => __( 'Styles', 'ohio-extra' ),
 				'heading' => __( 'Tabs Icon Color', 'ohio-extra' ),
 				'param_name' => 'icon_color',
+			),
+			array(
+				'type' => 'ohio_colorpicker',
+				'group' => __( 'Styles', 'ohio-extra' ),
+				'heading' => __( 'Tabs Icon Background Color', 'ohio-extra' ),
+				'param_name' => 'icon_bg_color',
 			),
 			array(
 				'type' => 'ohio_colorpicker',
@@ -181,7 +198,8 @@ function ohio_accordion_sc_map() {
 					'element' => 'accordion_tabs_type',
 					'value' => array(
 						'default',
-						'outlined'
+						'outlined',
+						'divided'
 					)
 				)
 			),

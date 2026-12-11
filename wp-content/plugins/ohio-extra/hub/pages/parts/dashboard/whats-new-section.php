@@ -14,6 +14,82 @@
 <!-- version -->
 <div class="clb-group">
 <div class="clb-group-headline">
+	<h2><label>Ver 3.9</label></h2> Dec 10, 2026
+</div>
+<pre>
+### Fixed
+- Minor style fixes and improvements;
+- Compatibility of WPBakery template overrides with WPBakery 9.2;
+- Wrap Container Width and Side Gaps from Theme Settings not applying on pages with side elements;
+- Slider issues: resizing, scrolling past the last slide without loop, skipping slides on trackpad scroll, text visible during transitions, navigation showing for a single slide and bullets offset with the header spacer;
+- Self-hosted project cover video in slider layouts ignoring Autoplay, Muted, Loop and Controls;
+- Large buttons collapsing while a form is submitting;
+- Icon alignment in icon-only buttons;
+- Icon Size not applying to Custom HTML icons in Elementor widgets;
+- <a href="https://ohio.clbthemes.com/contact-form-widget/" target="_blank" rel="noopener">Contact Form</a> Text Typography also styling field labels;
+- Stretched sections, side element container width and Counter wrapping;
+- Grid border radius inheritance;
+
+### Added
+- New <a href="https://ohio.clbthemes.com/demo37/homedemo37-elementor/" target="_blank" rel="noopener">Branding Studio</a> template (Demo 37);
+- New <a href="https://ohio.clbthemes.com/demo38/homedemo38-elementor/" target="_blank" rel="noopener">Consulting Agency</a> template (Demo 38);
+- New <a href="https://ohio.clbthemes.com/trusted-by-widget/" target="_blank" rel="noopener">Trusted By</a> element with avatars, sizes and outline styles;
+- New <a href="https://ohio.clbthemes.com/process-widget/" target="_blank" rel="noopener">Process Steps</a> element with hover effects, a closed-by-default option and content transitions;
+- Footer Display Text Scaling and Fit to Width options (Background Text options renamed to Display Text);
+- Footer Columns Layout option for custom column widths (e.g. 1/4 + 1/4 + 1/2);
+- Side Gaps option now also applies to the wrap container on desktop;
+- Underlined form type, global Forms Type option and form field sizes;
+- Contained and Contained Outlined styles for subscribe forms in <a href="https://ohio.clbthemes.com/contact-form-widget/" target="_blank" rel="noopener">Contact Form</a>;
+- Label and Checkbox Text typography options for <a href="https://ohio.clbthemes.com/contact-form-widget/" target="_blank" rel="noopener">Contact Form</a>;
+- Divided layout, Description option and icon background color for <a href="https://ohio.clbthemes.com/accordion-widget/" target="_blank" rel="noopener">Accordion</a>;
+- Badge Corner Radius and Badge Size options in Theme Settings;
+- Badge Size option for <a href="https://ohio.clbthemes.com/badge-widget/" target="_blank" rel="noopener">Badge</a>, <a href="https://ohio.clbthemes.com/blog-posts-widget/" target="_blank" rel="noopener">Blog Posts</a>, <a href="https://ohio.clbthemes.com/portfolio-projects-widget/" target="_blank" rel="noopener">Portfolio Projects</a>, <a href="https://ohio.clbthemes.com/pricing-table-widget/" target="_blank" rel="noopener">Pricing Table</a> and Pricing List;
+- Border Position (Top, Middle, Bottom) and divider Border Color options for Simple and Wide <a href="https://ohio.clbthemes.com/blog-posts-widget/" target="_blank" rel="noopener">Blog Posts</a> layouts;
+- Image Width option for the Wide <a href="https://ohio.clbthemes.com/blog-posts-widget/" target="_blank" rel="noopener">Blog Posts</a> layout;
+- Excerpt Limit and Excerpt Lines Limit options for <a href="https://ohio.clbthemes.com/portfolio-projects-widget/" target="_blank" rel="noopener">Portfolio Projects</a>, <a href="https://ohio.clbthemes.com/blog-posts-widget/" target="_blank" rel="noopener">Blog Posts</a> and the portfolio lightbox;
+- Title HTML Tag option for <a href="https://ohio.clbthemes.com/portfolio-projects-widget/" target="_blank" rel="noopener">Portfolio Projects</a> slider layouts;
+
+### Updated
+- Ohio Extra plugin to the 3.9 version;
+- Ohio Importer plugin to the 1.4.0 version;
+</pre>
+</div>
+
+<!-- version -->
+<div class="clb-group">
+<div class="clb-group-headline">
+	<h2><label>Ver 3.8.2</label></h2> Nov 23, 2026
+</div>
+<pre>
+### Fixed
+- Minor style fixes and improvements;
+- Compatibility with WooCommerce 11.3;
+- Uneven gaps between items in <a href="https://ohio.clbthemes.com/marquee-widget/" target="_blank" rel="noopener">Marquee</a>;
+- H1–H6 Tag Typography font size disabling fluid heading sizes;
+- Figma source file links in the theme dashboard;
+- PHP Memory Limit check in System Status flagging unlimited (-1) and G/K values;
+- System Status warning on Demo Import;
+- Improved security for demo export tools and lazy load requests;
+
+### Added
+- Option to load Google Fonts locally (GDPR), with its status in System Status;
+- Mobile Slider option for Grid Gallery product layouts;
+- Figma source files button in the dashboard header;
+
+### Updated
+- Ohio Extra plugin to the 3.8.2 version;
+- Ohio Importer plugin to the 1.3.9 version;
+- Ohio Portfolio plugin to the 1.1.4 version;
+</pre>
+<pre class="-warning">
+### Notes
+- Ohio now requires PHP 7.4 or higher;
+</pre>
+</div>
+
+<!-- version -->
+<div class="clb-group">
+<div class="clb-group-headline">
 	<h2><label>Ver 3.8.1</label></h2> Nov 02, 2026
 </div>
 <pre>

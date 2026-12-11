@@ -98,6 +98,7 @@ function ohio_recent_posts_sc_map() {
 					__( 'Menu Order', 'ohio-extra' )     => 'menu_order',
 				],
 				'std'         => 'date',
+				'settings'    => array( 'default' => 'date' ),
 				'description' => __( 'For masonry layouts the resulting layout might not match the sorting order.', 'ohio-extra' ),
 			),
 			array(
@@ -110,6 +111,7 @@ function ohio_recent_posts_sc_map() {
 					__( 'Ascending', 'ohio-extra' )  => 'ASC',
 				],
 				'std'        => 'DESC',
+				'settings'   => array( 'default' => 'DESC' ),
 			),
 			array(
 				'type' => 'dropdown',
@@ -137,6 +139,7 @@ function ohio_recent_posts_sc_map() {
 					__( 'Image Greyscale', 'ohio-extra' ) => 'greyscale',
 				),
 				'std' => 'none',
+				'settings' => array( 'default' => 'none' ),
 			),
 			array(
 				'type' => 'ohio_check',
@@ -201,6 +204,18 @@ function ohio_recent_posts_sc_map() {
 				),
 			),
 			array(
+				'type' => 'textfield',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Image Width', 'ohio-extra' ),
+				'param_name' => 'wide_image_width',
+				'description' => __( 'Width of the image shown on hover, in % of the card (10–80). Default is 33.', 'ohio-extra' ),
+				'value' => '',
+				'dependency' => array(
+					'element' => 'card_layout',
+					'value' => array( 'blog_grid_7' )
+				),
+			),
+			array(
 				'type' => 'ohio_check',
 				'group' => __( 'General', 'ohio-extra' ),
 				'heading' => __( 'Equal Height', 'ohio-extra' ),
@@ -232,6 +247,22 @@ function ohio_recent_posts_sc_map() {
 				)
 			),
 			array(
+				'type' => 'dropdown',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Border Position', 'ohio-extra' ),
+				'description' => __( 'Applies to the Simple and Wide layouts without the Contained Layout.', 'ohio-extra' ),
+				'param_name' => 'border_position',
+				'value' => array(
+					__( 'Top', 'ohio-extra' ) => 'top',
+					__( 'Middle', 'ohio-extra' ) => 'middle',
+					__( 'Bottom', 'ohio-extra' ) => 'bottom',
+				),
+				'dependency' => array(
+					'element' => 'card_layout',
+					'value' => array( 'blog_grid_6', 'blog_grid_7' )
+				),
+			),
+			array(
 				'type' => 'ohio_check',
 				'group' => __( 'General', 'ohio-extra' ),
 				'heading' => __( 'Show Excerpt?', 'ohio-extra' ),
@@ -239,6 +270,18 @@ function ohio_recent_posts_sc_map() {
 				'value' => array(
 					__( 'Yes', 'ohio-extra' ) => '0'
 				)
+			),
+			array(
+				'type' => 'textfield',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Excerpt Limit', 'ohio-extra' ),
+				'description' => __( 'Maximum number of visible lines (1–10). Leave empty to show the full excerpt.', 'ohio-extra' ),
+				'param_name' => 'excerpt_lines',
+				'value' => '',
+				'dependency' => array(
+					'element' => 'short_description',
+					'not_empty' => true,
+				),
 			),
 			array(
 				'type' => 'ohio_check',
@@ -284,6 +327,20 @@ function ohio_recent_posts_sc_map() {
 				'value' => array(
 					__( 'Yes', 'ohio-extra' ) => '1'
 				)
+			),
+			array(
+				'type' => 'dropdown',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Badge Size', 'ohio-extra' ),
+				'param_name' => 'badge_size',
+				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
+				'description' => __( 'Size of the badges, tags and labels in this element. Default follows Theme Settings.', 'ohio-extra' ),
+				'value' => array(
+					__( 'Default (Global)', 'ohio-extra' ) => 'default',
+					__( 'Small', 'ohio-extra' ) => 'small',
+					__( 'Large', 'ohio-extra' ) => 'large',
+				),
 			),
 
 			// Grid.
@@ -370,6 +427,7 @@ function ohio_recent_posts_sc_map() {
 				'group' => __( 'Grid', 'ohio-extra' ),
 				'param_name' => 'columns_in_row',
 				'std' => '2-2-1',
+				'settings' => array( 'default' => '2-2-1' ),
 				'dependency' => array(
 					'element' => 'card_layout',
 					'value' => array(
@@ -419,6 +477,7 @@ function ohio_recent_posts_sc_map() {
 					__( 'Load More', 'ohio-extra' ) => 'lazy_button',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -437,6 +496,7 @@ function ohio_recent_posts_sc_map() {
 					__( 'Text', 'ohio-extra' ) => 'flat',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -455,6 +515,7 @@ function ohio_recent_posts_sc_map() {
 					__( 'Large', 'ohio-extra' ) => 'large',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -473,6 +534,7 @@ function ohio_recent_posts_sc_map() {
 					__( 'Right', 'ohio-extra' ) => 'right',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -550,6 +612,7 @@ function ohio_recent_posts_sc_map() {
 						'blog_grid_3',
 						'blog_grid_4',
 						'blog_grid_5',
+						'blog_grid_6',
 						'blog_grid_7'
 					)
 				),

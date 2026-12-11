@@ -29,6 +29,8 @@
             $ohio_project['hover_effect'] = $settings['card_effect'];
             $ohio_project['in_popup'] = $settings['lightbox_visibility'];
             $ohio_project['excerpt_visible'] = $settings['show_excerpt'];
+            $ohio_project['excerpt_limit'] = !empty( $settings['excerpt_lines'] );
+            $ohio_project['lightbox_excerpt_lines'] = $settings['lightbox_excerpt_lines'] ?? '';
             $ohio_project['show_featured_video'] = $settings['show_featured_video'];
             $ohio_project['show_video_button'] = $settings['show_video_button'];
             $ohio_project['video_button_style'] = $settings['video_button_style'];

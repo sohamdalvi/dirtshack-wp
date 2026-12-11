@@ -34,6 +34,7 @@ function ohio_compare_sc_map() {
 					__( 'Vertical', 'ohio-extra' ) => 'vertical',
 				),
 				'std' => 'horizontal',
+				'settings' => array( 'default' => 'horizontal' ),
 			),
 			array(
 				'type' => 'ohio_check',

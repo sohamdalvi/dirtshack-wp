@@ -82,6 +82,7 @@ function ohio_tabs_inner_sc_map() {
 					__( 'Custom HTML', 'ohio-extra' ) => 'custom_html'
 				),
 				'std' => 'font_icon',
+				'settings' => array( 'default' => 'font_icon' ),
 				'dependency' => array(
 					'element' => 'with_icon',
 					'value' => array(

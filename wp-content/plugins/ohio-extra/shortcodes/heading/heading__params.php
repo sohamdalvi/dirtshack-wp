@@ -60,6 +60,7 @@ function ohio_heading_sc_map() {
 					__( 'h6', 'ohio-extra' ) => 'h6'
 				),
 				'std' => 'h3',
+				'settings' => array( 'default' => 'h3' ),
 			),
 			array(
 				'type' => 'ohio_check',

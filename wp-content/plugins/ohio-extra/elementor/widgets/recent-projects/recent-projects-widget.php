@@ -4,10 +4,10 @@ class Ohio_Elementor_Recent_Projects_Widget extends Ohio_Elementor_Widget_Base {
     public function __construct( $data = [], $args = null ) {
         parent::__construct( $data, $args );
 
-        wp_register_script( 'isotope', get_template_directory_uri() . '/assets/js/libs/isotope.min.js', [ 'jquery' ], false, true );
-        wp_register_script( 'aos', get_template_directory_uri() . '/assets/js/libs/aos.min.js', [ 'jquery' ], false, true );
+        wp_register_script( 'isotope', get_template_directory_uri() . '/assets/js/libs/isotope.min.js', [ 'jquery' ], defined( 'OHIO_THEME_VERSION' ) ? OHIO_THEME_VERSION : false, true );
+        wp_register_script( 'aos', get_template_directory_uri() . '/assets/js/libs/aos.min.js', [ 'jquery' ], defined( 'OHIO_THEME_VERSION' ) ? OHIO_THEME_VERSION : false, true );
 
-        wp_register_script( 'ohio-elementor-recent-projects-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], '1.0.0', true );
+        wp_register_script( 'ohio-elementor-recent-projects-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], OHIO_EXTRA_VERSION, true );
     }
 
     public function get_script_depends() {
@@ -391,6 +391,28 @@ class Ohio_Elementor_Recent_Projects_Widget extends Ohio_Elementor_Widget_Base {
         );
 
         $this->add_control(
+            'title_tag',
+            [
+                'label' => __( 'Title HTML Tag', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => '',
+                'options' => [
+                    '' => __( 'Default', 'ohio-extra' ),
+                    'h1' => 'H1',
+                    'h2' => 'H2',
+                    'h3' => 'H3',
+                    'h4' => 'H4',
+                    'h5' => 'H5',
+                    'h6' => 'H6',
+                    'div' => 'div',
+                ],
+                'condition' => [
+                    'card_layout' => [ 'grid_3', 'grid_4', 'grid_5', 'grid_6', 'grid_7', 'grid_9', 'grid_10' ]
+                ],
+            ]
+        );
+
+        $this->add_control(
             'fullscreen_mode',
             [
                 'label' => __( 'Fullscreen Mode', 'ohio-extra' ),
@@ -401,6 +423,26 @@ class Ohio_Elementor_Recent_Projects_Widget extends Ohio_Elementor_Widget_Base {
                 'default' => 'yes',
                 'condition' => [
                     'card_layout!' => [ 'grid_1', 'grid_2', 'grid_11', 'grid_13' ]
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'slider_height',
+            [
+                'label' => __( 'Slider Height', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'vh' ],
+                'range' => [
+                    'px' => [ 'min' => 100, 'max' => 1500 ],
+                    'vh' => [ 'min' => 10, 'max' => 100 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .portfolio-item' => '--clb-portfolio-slider-height: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'card_layout' => [ 'grid_3', 'grid_4', 'grid_5', 'grid_6', 'grid_7', 'grid_9', 'grid_10' ],
+                    'fullscreen_mode!' => 'yes',
                 ],
             ]
         );
@@ -528,6 +570,25 @@ class Ohio_Elementor_Recent_Projects_Widget extends Ohio_Elementor_Widget_Base {
         );
 
         $this->add_control(
+            'excerpt_lines',
+            [
+                'label' => __( 'Excerpt Limit', 'ohio-extra' ),
+                'description' => __( 'Maximum number of visible lines. Leave empty to show the full excerpt.', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::NUMBER,
+                'min' => 1,
+                'max' => 10,
+                'step' => 1,
+                'selectors' => [
+                    '{{WRAPPER}} .portfolio-projects' => '--clb-text-trim-lines: {{VALUE}};',
+                ],
+                'condition' => [
+                    'card_layout!' => [ 'grid_8', 'grid_11', 'grid_12' ],
+                    'show_excerpt' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
             'show_featured_video',
             [
                 'label' => __( 'Show Featured Video?', 'ohio-extra' ),
@@ -592,6 +653,23 @@ class Ohio_Elementor_Recent_Projects_Widget extends Ohio_Elementor_Widget_Base {
                     'show_featured_video!' => 'yes',
                     'card_layout!' => [ 'grid_8', 'grid_12' ],
                 ],
+            ]
+        );
+
+        $this->add_control(
+            'badge_size',
+            [
+                'label' => __( 'Badge Size', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    'default' => __( 'Default (Global)', 'ohio-extra' ),
+                    'small' => __( 'Small', 'ohio-extra' ),
+                    'large' => __( 'Large', 'ohio-extra' ),
+                ],
+                'default' => 'default',
+                'prefix_class' => '-badge-',
+                'description' => __( 'Size of the badges, tags and labels in this widget. Default follows Theme Settings.', 'ohio-extra' ),
+                'separator' => 'before',
             ]
         );
 
@@ -990,6 +1068,21 @@ class Ohio_Elementor_Recent_Projects_Widget extends Ohio_Elementor_Widget_Base {
                 'return_value' => 'yes',
                 'default' => 'yes',
                 'description' => __( 'To find more lightbox settings navigate to global <a target="_blank" href="./admin.php?page=ohio_hub_settings&options_page=theme-general-portfolio">Theme Settings</a>', 'ohio-extra' ),
+            ]
+        );
+
+        $this->add_control(
+            'lightbox_excerpt_lines',
+            [
+                'label' => __( 'Excerpt Limit', 'ohio-extra' ),
+                'description' => __( 'Maximum number of visible lines in the lightbox. Leave empty to show the full excerpt.', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::NUMBER,
+                'min' => 1,
+                'max' => 10,
+                'step' => 1,
+                'condition' => [
+                    'lightbox_visibility' => 'yes',
+                ],
             ]
         );
 

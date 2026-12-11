@@ -1,4 +1,4 @@
-w<?php 
+<?php 
 
 /**
 * WPBakery Page Builder Ohio Badge shortcode
@@ -11,6 +11,7 @@ function ohio_badge_func( $atts ) {
 
 	// Default values, parsing and filtering
 	$layout = isset( $layout ) ? OhioExtraFilter::string( $layout, 'string', 'fill') : 'fill';
+	$badge_size = isset( $badge_size ) ? OhioExtraFilter::string( $badge_size, 'string', 'default' ) : 'default';
 	$title = isset( $title ) ? OhioExtraFilter::string( $title, 'string', '' ) : '';
 	$text_before = isset( $text_before ) ? OhioExtraFilter::string( $text_before, 'string', '' ) : '';
 	$title_typo = isset( $title_typo ) ? OhioExtraFilter::string( $title_typo ) : false;
@@ -62,6 +63,15 @@ function ohio_badge_func( $atts ) {
 	switch ( $layout ) {
 		case 'outlined':
 			$layout_classes .= ' -outlined';
+			break;
+	}
+
+	switch ( $badge_size ) {
+		case 'small':
+			$layout_classes .= ' -small';
+			break;
+		case 'large':
+			$layout_classes .= ' -large';
 			break;
 	}
 

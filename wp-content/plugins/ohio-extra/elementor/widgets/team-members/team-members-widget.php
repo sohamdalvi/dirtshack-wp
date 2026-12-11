@@ -4,7 +4,7 @@ class Ohio_Elementor_Team_Members_Widget extends Ohio_Elementor_Widget_Base {
     public function __construct( $data = [], $args = null ) {
         parent::__construct( $data, $args );
 
-        wp_register_script( 'ohio-elementor-team-members-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], '1.0.0', true );
+        wp_register_script( 'ohio-elementor-team-members-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], OHIO_EXTRA_VERSION, true );
     }
 
     public function get_name()

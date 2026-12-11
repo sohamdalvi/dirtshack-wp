@@ -6,7 +6,8 @@
             if (!empty($item['custom_class'])) { echo ' ' . $item['custom_class']; }
             ?>">
 
-            <div class="accordion-button">
+            <?php $description = !empty( $item['list_description'] ) ? $item['list_description'] : ''; ?>
+            <div class="accordion-button<?php if ( $description ) echo ' -with-description'; ?>">
                 <div class="h6 accordion-header">
 
                     <?php if ( !empty( $item['use_icon'] ) ) {
@@ -27,7 +28,14 @@
                         }
                     } ?>
 
-                    <?php echo $item['list_title']; ?>
+                    <?php if ( $description ) : ?>
+                        <div class="accordion-text">
+                            <span class="accordion-title"><?php echo $item['list_title']; ?></span>
+                            <p class="accordion-description"><?php echo wp_kses_post( $description ); ?></p>
+                        </div>
+                    <?php else : ?>
+                        <?php echo $item['list_title']; ?>
+                    <?php endif; ?>
 
                 </div>
                 <button class="icon-button -extra-small" aria-label="<?php esc_html_e( 'Toggle', 'ohio-extra' ); ?>">

@@ -39,7 +39,7 @@ function ohio_extra_project_page_notice_styles() {
 		return;
 	}
 
-	wp_enqueue_style( 'ohio-extra-styles', OHIO_EXTRA_DIR_URL . 'assets/css/ohio-extra.css', [], '3.7.7' );
+	wp_enqueue_style( 'ohio-extra-styles', OHIO_EXTRA_DIR_URL . 'assets/css/ohio-extra.css', [], ohio_extra_asset_version( 'assets/css/ohio-extra.css' ) );
 }
 
 // Append the highlight class to the theme's ".project-page" wrapper.

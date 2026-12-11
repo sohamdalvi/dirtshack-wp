@@ -55,6 +55,10 @@ function ohio_pricing_list_func( $atts ) {
 
 	// Wrapper classes
 	$wrapper_classes = '';
+	$badge_size = isset( $badge_size ) ? OhioExtraFilter::string( $badge_size, 'string', 'default' ) : 'default';
+	if ( in_array( $badge_size, array( 'small', 'large' ), true ) ) {
+		$wrapper_classes .= ' -badge-' . $badge_size;
+	}
 	$wrapper_classes .= isset( $css_class ) ? ' ' . OhioExtraFilter::string( $css_class, 'attr', '' )  : '';
 
 	if ( !empty( $sale_price ) ) {

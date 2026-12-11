@@ -52,6 +52,7 @@ function ohio_message_module_sc_map() {
 					),
 				),
 				'std' => 'center',
+				'settings' => array( 'default' => 'center' ),
 			),
 			array(
 				'type' => 'textarea_raw_html',

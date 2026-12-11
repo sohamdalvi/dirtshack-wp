@@ -4,11 +4,12 @@
 	Plugin URI: https://clbthemes.com
 	Description: Supercharge your WordPress site with WPBakery Page Builder shortcodes, Elementor widgets and ACF PRO extended theme settings and additional widgets.
 
-	Version: 3.8.1
+	Version: 3.9
+	Requires PHP: 7.4
 	Author: Colabrio
 	Author URI: https://clbthemes.com
 
-	Copyright 2025 Colabrio (email: support@clbthemes.com)
+	Copyright 2026 Colabrio (email: clbthemes@gmail.com)
 
 	This program is free software; you can redistribute it and/or modify
 	it under the terms of the GNU General Public License as published by
@@ -33,6 +34,15 @@ if ( in_array( $ohio_extra_get_theme->get( 'TextDomain' ), array( 'ohio', 'ohio-
 	define( 'OHIO_EXTRA_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'OHIO_EXTRA_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
+	// Plugin version, read from the header above so it only needs updating in one place
+	define( 'OHIO_EXTRA_VERSION', get_file_data( __FILE__, array( 'Version' => 'Version' ) )['Version'] );
+
+	// Asset version: plugin version + file modification time, so edited files are never served from the browser cache
+	function ohio_extra_asset_version( $relative_path ) {
+		$file = plugin_dir_path( __FILE__ ) . $relative_path;
+		return file_exists( $file ) ? OHIO_EXTRA_VERSION . '.' . filemtime( $file ) : OHIO_EXTRA_VERSION;
+	}
+
 	// Language
 	add_action( 'plugins_loaded', 'ohio_extra_load_plugin_textdomain' );
 	function ohio_extra_load_plugin_textdomain() {
@@ -41,13 +51,17 @@ if ( in_array( $ohio_extra_get_theme->get( 'TextDomain' ), array( 'ohio', 'ohio-
 
 	// Styles and JS scripts
 	function ohio_extra_admin_style_and_scripts() {
-		wp_enqueue_style( 'ohio-extra-styles', plugin_dir_url( __FILE__ ) . 'assets/css/ohio-extra.css', [], '3.8.1' );
-		wp_enqueue_style( 'ohio-admin-wpbakery-styles', plugin_dir_url( __FILE__ ) . 'assets/css/wpbakery.css', [], '3.8.1' );
-		wp_enqueue_script( 'ohio-extra-scripts', plugin_dir_url( __FILE__ ) . 'assets/js/min/main.min.js', [], '3.8.1' );
+		wp_enqueue_style( 'ohio-extra-styles', plugin_dir_url( __FILE__ ) . 'assets/css/ohio-extra.css', [], ohio_extra_asset_version( 'assets/css/ohio-extra.css' ) );
+		wp_enqueue_style( 'ohio-admin-wpbakery-styles', plugin_dir_url( __FILE__ ) . 'assets/css/wpbakery.css', [], ohio_extra_asset_version( 'assets/css/wpbakery.css' ) );
+		wp_enqueue_script( 'ohio-extra-scripts', plugin_dir_url( __FILE__ ) . 'assets/js/min/main.min.js', [], ohio_extra_asset_version( 'assets/js/min/main.min.js' ) );
 		wp_localize_script( 'ohio-extra-scripts', 'ohioExtraL10n', array(
 			'proceeding'   => esc_html__( 'Proceeding..', 'ohio-extra' ),
 			'deactivating' => esc_html__( 'Deactivating..', 'ohio-extra' ),
 			'saving'       => esc_html__( 'Saving..', 'ohio-extra' ),
+			'sessionExpired' => esc_html__( 'Your session has expired. Please reload the page and try again.', 'ohio-extra' ),
+			'systemStatusTitle' => esc_html__( 'System status', 'ohio-extra' ),
+			'systemStatusText' => esc_html__( 'Your server doesn\'t meet some requirements, which could cause issues while importing demos.', 'ohio-extra' ),
+			'systemStatusLink' => esc_html__( 'Check System Status', 'ohio-extra' ),
 		) );
 	}
 	add_action( 'admin_enqueue_scripts', 'ohio_extra_admin_style_and_scripts' );
@@ -71,7 +85,7 @@ if ( in_array( $ohio_extra_get_theme->get( 'TextDomain' ), array( 'ohio', 'ohio-
 
 	// Elementor widgets and styles
 	add_action( 'elementor/editor/before_enqueue_scripts', function() {
-		wp_enqueue_style( 'ohio-admin-elementor-styles', plugin_dir_url( __FILE__ ) . 'assets/css/elementor.css' );
+		wp_enqueue_style( 'ohio-admin-elementor-styles', plugin_dir_url( __FILE__ ) . 'assets/css/elementor.css', [], ohio_extra_asset_version( 'assets/css/elementor.css' ) );
 	} );
 
 	include_once plugin_dir_path( __FILE__ ) . 'elementor/bootstrap.php';

@@ -80,6 +80,7 @@ function ohio_video_sc_map() {
 					)
 				),
 				'std' => 'center',
+				'settings' => array( 'default' => 'center' ),
 			),
 			array(
 				'type' => 'attach_image',

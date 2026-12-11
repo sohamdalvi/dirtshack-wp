@@ -22,6 +22,7 @@ function ohio_marquee_sc_map() {
                     __( 'Text',    'ohio-extra' ) => 'text',
                 ),
                 'std'         => 'gallery',
+                'settings'    => array( 'default' => 'gallery' ),
             ),
 
             array(
@@ -41,6 +42,7 @@ function ohio_marquee_sc_map() {
                 'heading'     => __( 'Text', 'ohio-extra' ),
                 'param_name'  => 'marquee_text',
                 'std'         => __( 'Your marquee text', 'ohio-extra' ),
+                'settings'    => array( 'default' => __( 'Your marquee text', 'ohio-extra' ) ),
                 'dependency'  => array(
                     'element' => 'content_type',
                     'value'   => array( 'text' ),
@@ -56,6 +58,7 @@ function ohio_marquee_sc_map() {
                     __( 'Right to Left', 'ohio-extra' ) => 'rtl',
                 ),
                 'std'         => 'ltr',
+                'settings'    => array( 'default' => 'ltr' ),
                 'description' => __( 'Scrolling direction.', 'ohio-extra' ),
             ),
 
@@ -71,6 +74,7 @@ function ohio_marquee_sc_map() {
                     __( 'Very Fast', 'ohio-extra' ) => '0.8',
                 ),
                 'std'         => '0.4',
+                'settings'    => array( 'default' => '0.4' ),
             ),
 
             array(
@@ -86,6 +90,7 @@ function ohio_marquee_sc_map() {
                 'heading'     => __( 'Gap (Right Padding)', 'ohio-extra' ),
                 'param_name'  => 'gap_right',
                 'std'         => '16px',
+                'settings'    => array( 'default' => '16px' ),
                 'description' => __( 'CSS size with unit (e.g. 16px, 1rem, 2em, 5%). Applies to .marquee-line-el padding-right.', 'ohio-extra' ),
             ),
 
@@ -94,6 +99,7 @@ function ohio_marquee_sc_map() {
                 'heading'     => __( 'Height', 'ohio-extra' ),
                 'param_name'  => 'height',
                 'std'         => '100px',
+                'settings'    => array( 'default' => '100px' ),
                 'description' => __( 'CSS size with unit (e.g. 200px, 40vh, 20rem, 50%). Applies to .marquee-line-stage height.', 'ohio-extra' ),
                 'dependency'  => array(
                     'element' => 'content_type',

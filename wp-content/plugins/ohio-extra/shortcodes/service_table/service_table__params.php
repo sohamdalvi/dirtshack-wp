@@ -138,6 +138,7 @@ function ohio_service_table_sc_map() {
 					__( 'Before Features', 'ohio-extra' ) => 'top',
 				),
 				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
 			),
 
 			// Icon.
@@ -342,6 +343,7 @@ function ohio_service_table_sc_map() {
 				'heading' => __( 'Position', 'ohio-extra' ),
 				'param_name' => 'button_icon_position',
 				'std' => 'left',
+				'settings' => array( 'default' => 'left' ),
 				'value' => array(
 					__( 'Left', 'ohio-extra' ) => 'left',
 					__( 'Right', 'ohio-extra' ) => 'right',

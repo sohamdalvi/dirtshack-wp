@@ -128,6 +128,7 @@ function ohio_recent_projects_sc_map() {
 					__( 'Menu Order', 'ohio-extra' )     => 'menu_order',
 				],
 				'std'         => 'date',
+				'settings'    => array( 'default' => 'date' ),
 				'description' => __( 'For masonry layouts the resulting layout might not match the sorting order.', 'ohio-extra' ),
 			),
 			array(
@@ -140,6 +141,7 @@ function ohio_recent_projects_sc_map() {
 					__( 'Ascending', 'ohio-extra' )  => 'ASC',
 				],
 				'std'        => 'DESC',
+				'settings'   => array( 'default' => 'DESC' ),
 			),
 			array(
 				'type' => 'dropdown',
@@ -325,6 +327,26 @@ function ohio_recent_projects_sc_map() {
 				)
 			),
 			array(
+				'type' => 'dropdown',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Title HTML Tag', 'ohio-extra' ),
+				'param_name' => 'title_tag',
+				'value' => array(
+					__( 'Default', 'ohio-extra' ) => '',
+					'H1' => 'h1',
+					'H2' => 'h2',
+					'H3' => 'h3',
+					'H4' => 'h4',
+					'H5' => 'h5',
+					'H6' => 'h6',
+					'div' => 'div',
+				),
+				'dependency' => array(
+					'element' => 'card_layout',
+					'value' => array( 'grid_3', 'grid_4', 'grid_5', 'grid_6', 'grid_7', 'grid_9', 'grid_10' )
+				),
+			),
+			array(
 				'type' => 'ohio_check',
 				'group' => __( 'General', 'ohio-extra' ),
 				'heading' => __( 'Fullscreen Mode', 'ohio-extra' ),
@@ -345,6 +367,17 @@ function ohio_recent_projects_sc_map() {
 						'grid_10',
 						'grid_12',
 					)
+				)
+			),
+			array(
+				'type' => 'textfield',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Slider Height', 'ohio-extra' ),
+				'param_name' => 'slider_height',
+				'description' => __( 'Use CSS unit value, e.g. 600px or 70vh. Leave empty for the default height.', 'ohio-extra' ),
+				'dependency' => array(
+					'element' => 'fullscreen_mode',
+					'value' => array( '0' )
 				)
 			),
 			array(
@@ -516,6 +549,18 @@ function ohio_recent_projects_sc_map() {
 				)
 			),
 			array(
+				'type' => 'textfield',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Excerpt Limit', 'ohio-extra' ),
+				'description' => __( 'Maximum number of visible lines (1–10). Leave empty to show the full excerpt.', 'ohio-extra' ),
+				'param_name' => 'excerpt_lines',
+				'value' => '',
+				'dependency' => array(
+					'element' => 'show_excerpt',
+					'not_empty' => true,
+				),
+			),
+			array(
 				'type' => 'ohio_check',
 				'group' => __( 'General', 'ohio-extra' ),
 				'heading' => __( 'Show Featured Video?', 'ohio-extra' ),
@@ -575,6 +620,20 @@ function ohio_recent_projects_sc_map() {
 					)
 				)
 			),
+			array(
+				'type' => 'dropdown',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Badge Size', 'ohio-extra' ),
+				'param_name' => 'badge_size',
+				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
+				'description' => __( 'Size of the badges, tags and labels in this element. Default follows Theme Settings.', 'ohio-extra' ),
+				'value' => array(
+					__( 'Default (Global)', 'ohio-extra' ) => 'default',
+					__( 'Small', 'ohio-extra' ) => 'small',
+					__( 'Large', 'ohio-extra' ) => 'large',
+				),
+			),
 
 			// Grid
 			array(
@@ -624,6 +683,7 @@ function ohio_recent_projects_sc_map() {
 				'group' => __( 'Grid', 'ohio-extra' ),
 				'param_name' => 'columns_in_row',
 				'std' => '2-2-1',
+				'settings' => array( 'default' => '2-2-1' ),
 				'dependency' => array(
 					'element' => 'card_layout',
 					'value' => array(
@@ -729,6 +789,7 @@ function ohio_recent_projects_sc_map() {
 					__( 'Button', 'ohio-extra' ) => 'button',
 				),
 				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
 				'dependency' => array(
 					'element' => 'show_projects_filter',
 					'value' => array(
@@ -747,6 +808,7 @@ function ohio_recent_projects_sc_map() {
 					__( 'Right', 'ohio-extra' ) => 'right',
 				),
 				'std' => 'center',
+				'settings' => array( 'default' => 'center' ),
 				'dependency' => array(
 					'element' => 'show_projects_filter',
 					'value' => array(
@@ -817,6 +879,7 @@ function ohio_recent_projects_sc_map() {
 					__( 'Load More', 'ohio-extra' ) => 'lazy_button',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -835,6 +898,7 @@ function ohio_recent_projects_sc_map() {
 					__( 'Text', 'ohio-extra' ) => 'flat',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -853,6 +917,7 @@ function ohio_recent_projects_sc_map() {
 					__( 'Large', 'ohio-extra' ) => 'large',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -871,6 +936,7 @@ function ohio_recent_projects_sc_map() {
 					__( 'Right', 'ohio-extra' ) => 'right',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -889,6 +955,18 @@ function ohio_recent_projects_sc_map() {
 				'value' => array(
 					__( 'Yes', 'ohio-extra' ) => '1'
 				)
+			),
+			array(
+				'type' => 'textfield',
+				'group' => __( 'Lightbox', 'ohio-extra' ),
+				'heading' => __( 'Excerpt Limit', 'ohio-extra' ),
+				'description' => __( 'Maximum number of visible lines in the lightbox (1–10). Leave empty to show the full excerpt.', 'ohio-extra' ),
+				'param_name' => 'lightbox_excerpt_lines',
+				'value' => '',
+				'dependency' => array(
+					'element' => 'lightbox_visibility',
+					'not_empty' => true,
+				),
 			),
 
 			// Styles.

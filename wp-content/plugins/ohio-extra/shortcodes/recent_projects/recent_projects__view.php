@@ -98,6 +98,8 @@
 				$ohio_project['equal_height'] = $metro_style;
 				$ohio_project['in_popup'] = $lightbox_visibility;
 				$ohio_project['excerpt_visible'] = $show_excerpt;
+				$ohio_project['excerpt_limit'] = (bool) $excerpt_lines;
+				$ohio_project['lightbox_excerpt_lines'] = $lightbox_excerpt_lines;
 				$ohio_project['show_featured_video'] = $show_featured_video;
 				$ohio_project['show_video_button'] = $show_video_button;
 				$ohio_project['video_button_style'] = $video_button_style;
@@ -188,12 +190,15 @@
 					$ohio_project = OhioObjectParser::parse_to_project_object( $_project_object );
 					$ohio_project['in_popup'] = $lightbox_visibility;
 					$ohio_project['excerpt_visible'] = $show_excerpt;
+					$ohio_project['excerpt_limit'] = (bool) $excerpt_lines;
+					$ohio_project['lightbox_excerpt_lines'] = $lightbox_excerpt_lines;
 					$ohio_project['show_featured_video'] = $show_featured_video;
 					$ohio_project['show_video_button'] = $show_video_button;
 					$ohio_project['video_button_style'] = $video_button_style;
 					$ohio_project['video_button_size'] = $video_button_size;
 					$ohio_project['tilt_effect'] = $tilt_effect;
 					$ohio_project['fullscreen_mode'] = $fullscreen_mode;
+					$ohio_project['title_tag'] = $title_tag;
 					
 					if ( $card_layout == 'grid_9' ) {
 						if ( $_project_index == 0 ) {

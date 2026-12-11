@@ -25,7 +25,35 @@ class Ohio_ACF_Admin_Options_Page {
         // get post_id (allow lang modification)
         $this->page['post_id'] = acf_get_valid_post_id( $this->page['post_id'] );
 
-        if ( acf_verify_nonce('options') ) {
+        // Background save from the Theme Settings script: answer with JSON instead of
+        // redirecting, so the whole settings page isn't rendered again after every save
+        $is_ajax_save = !empty( $_POST['ohio_ajax_save'] );
+
+        // acf_verify_nonce() clears the nonce after the first successful check, so it's checked only once
+        $nonce_ok = acf_verify_nonce('options');
+
+        if ( $is_ajax_save && !$nonce_ok ) {
+            wp_send_json_error( [
+                'message' => __( 'Your session has expired. Please reload the page and try again.', 'ohio-extra' ),
+                'reload' => true
+            ], 403 );
+        }
+
+        if ( $nonce_ok ) {
+            if ( $is_ajax_save ) {
+                if ( !acf_validate_save_post( false ) ) {
+                    wp_send_json_error( [
+                        'message' => __( 'Please check the highlighted fields.', 'ohio-extra' ),
+                        'errors' => acf_get_validation_errors()
+                    ], 422 );
+                }
+
+                acf_update_setting( 'autoload', $this->page['autoload'] );
+                acf_save_post( $this->page['post_id'] );
+
+                wp_send_json_success();
+            }
+
             // save data
             if ( acf_validate_save_post( true ) ) {
                 acf_update_setting( 'autoload', $this->page['autoload'] );

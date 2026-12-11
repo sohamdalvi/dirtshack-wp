@@ -11,19 +11,19 @@
 	    <?php if ( $icon_use && $icon_position == 'left' ): ?>
 
 			<?php if ( $icon_type == 'custom_html' && $icon_as_html ): ?>
-				<?php echo OhioExtraParser::VC_icon_html( $icon_as_html, 'icon -left' ); ?>
+				<?php echo OhioExtraParser::VC_icon_html( $icon_as_html, $icon_left_class ); ?>
 			<?php else: ?>
 
 	    	<?php if ( !empty( $icon_as_icon ) ): ?>
-	    		<i class="icon -left <?php echo $icon_as_icon; ?>"></i>
+	    		<i class="<?php echo esc_attr( $icon_left_class ); ?> <?php echo $icon_as_icon; ?>"></i>
 			<?php endif; ?>
 
 			<?php if ( !empty( $icon_as_image ) ): ?>
-				<img class="icon -left -image" <?php echo $icon_image_atts; ?> />
+				<img class="<?php echo esc_attr( $icon_left_class ); ?> -image" <?php echo $icon_image_atts; ?> />
 			<?php endif; ?>
 
 			<?php if ( empty( $icon_as_icon ) && empty( $icon_as_image ) ): ?>
-				<i class="icon -left">
+				<i class="<?php echo esc_attr( $icon_left_class ); ?>">
 			    	<svg class="default" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M646-442.5H170v-75h476L426.5-737l53.5-53 310 310-310 310-53.5-53L646-442.5Z"/></svg>
 			    </i>
 			<?php endif; ?>
@@ -37,19 +37,19 @@
 		<?php if ( $icon_use && $icon_position == 'right' ): ?>
 
 			<?php if ( $icon_type == 'custom_html' && $icon_as_html ): ?>
-				<?php echo OhioExtraParser::VC_icon_html( $icon_as_html, 'icon -right' ); ?>
+				<?php echo OhioExtraParser::VC_icon_html( $icon_as_html, $icon_right_class ); ?>
 			<?php else: ?>
 
 			<?php if ( !empty( $icon_as_icon ) ): ?>
-	    		<i class="icon -right <?php echo $icon_as_icon; ?>"></i>
+	    		<i class="<?php echo esc_attr( $icon_right_class ); ?> <?php echo $icon_as_icon; ?>"></i>
 			<?php endif; ?>
 
 			<?php if ( !empty( $icon_as_image ) ): ?>
-				<img class="icon -right -image" <?php echo $icon_image_atts; ?> />
+				<img class="<?php echo esc_attr( $icon_right_class ); ?> -image" <?php echo $icon_image_atts; ?> />
 			<?php endif; ?>
 
 			<?php if ( empty( $icon_as_icon ) && empty( $icon_as_image ) ): ?>
-				<i class="icon -right">
+				<i class="<?php echo esc_attr( $icon_right_class ); ?>">
 			    	<svg class="default" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M646-442.5H170v-75h476L426.5-737l53.5-53 310 310-310 310-53.5-53L646-442.5Z"/></svg>
 			    </i>
 			<?php endif; ?>

@@ -178,6 +178,7 @@ function ohio_carousel_sc_map() {
 					__( '9 items', 'ohio-extra' ) => '9'
 				),
 				'std' => '3',
+				'settings' => array( 'default' => '3' ),
 			),
 			array(
 				'type' => 'dropdown',
@@ -196,6 +197,7 @@ function ohio_carousel_sc_map() {
 					__( '9 items', 'ohio-extra' ) => '9'
 				),
 				'std' => '2',
+				'settings' => array( 'default' => '2' ),
 			),
 			array(
 				'type' => 'dropdown',
@@ -214,6 +216,7 @@ function ohio_carousel_sc_map() {
 					__( '9 items', 'ohio-extra' ) => '9'
 				),
 				'std' => '1',
+				'settings' => array( 'default' => '1' ),
 			),
 
 			// Pagination.

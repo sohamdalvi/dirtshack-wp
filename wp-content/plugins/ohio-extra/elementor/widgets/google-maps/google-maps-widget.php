@@ -10,7 +10,7 @@ class Ohio_Elementor_Google_Maps_Widget extends Ohio_Elementor_Widget_Base {
 
         wp_register_script( 'google-maps', 'https://maps.googleapis.com/maps/api/js?v=3.exp&key=' . urlencode( esc_attr( $ohio_api_key ) ) . '&callback=handleGoogleMaps', false, null, true );
 
-        wp_register_script( 'ohio-elementor-google-maps-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], '1.0.0', true );
+        wp_register_script( 'ohio-elementor-google-maps-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], OHIO_EXTRA_VERSION, true );
     }
   
     public function get_script_depends() {

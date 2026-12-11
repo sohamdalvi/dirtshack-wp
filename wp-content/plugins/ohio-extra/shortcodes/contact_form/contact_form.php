@@ -12,6 +12,8 @@ function ohio_contact_form_func( $atts ) {
 	// Default values, parsing and filtering
 	$form_id = isset( $form_id ) ? OhioExtraFilter::string( $form_id, 'string', '') : '';
 	$form_style = isset( $form_style ) ? OhioExtraFilter::string( $form_style, 'string', 'flat') : 'flat';
+	$fields_border_width = isset( $fields_border_width ) ? OhioExtraFilter::string( $fields_border_width, 'attr', '' ) : '';
+	$fields_size = isset( $fields_size ) ? OhioExtraFilter::string( $fields_size, 'string', 'default' ) : 'default';
 	$form_position = isset( $form_position ) ? OhioExtraFilter::string( $form_position, 'string', 'left' ) : 'left';
 	$fields_offset = isset( $fields_offset ) ? OhioExtraFilter::string( $fields_offset, 'string', '20' ) : '20';
 	$fields_offset = intval( str_replace( 'px', '', $fields_offset ) ); // Old values compatibility
@@ -21,6 +23,8 @@ function ohio_contact_form_func( $atts ) {
 	$fields_focus_border_color = isset( $fields_focus_border_color ) ? OhioExtraFilter::string( $fields_focus_border_color ) : false;
 	$input_text_typo = isset( $input_text_typo ) ? OhioExtraFilter::string( $input_text_typo ) : false;
 	$input_placeholder_typo = isset( $input_placeholder_typo ) ? OhioExtraFilter::string( $input_placeholder_typo ) : false;
+	$label_typo = isset( $label_typo ) ? OhioExtraFilter::string( $label_typo ) : false;
+	$checkbox_label_typo = isset( $checkbox_label_typo ) ? OhioExtraFilter::string( $checkbox_label_typo ) : false;
 
 	// Button
 	$button = isset( $button ) ? OhioExtraFilter::string( $button, 'string', false ) : false;
@@ -66,6 +70,13 @@ function ohio_contact_form_func( $atts ) {
 		case 'outline':
 			$layout_classes .= ' -outlined';
 			break;
+		case 'underline':
+			$layout_classes .= ' -underlined';
+			break;
+	}
+
+	if ( in_array( $fields_size, array( 'small', 'large' ), true ) ) {
+		$layout_classes .= ' -fields-' . $fields_size;
 	}
 
 	$content_classes = '';
@@ -121,9 +132,39 @@ function ohio_contact_form_func( $atts ) {
 		$_selector = '';
 		$_selector .= '#' . $wrapper_id . ' input:not([type=\'submit\']),';
 		$_selector .= '#' . $wrapper_id . ' textarea,';
-		$_selector .= '#' . $wrapper_id . ' select,';
-		$_selector .= '#' . $wrapper_id . ' label{';
+		$_selector .= '#' . $wrapper_id . ' select{';
 		$_block_typo = $form_text_typo;
+		if ( !empty( $_block_typo['desktop'] ) ) {
+			$_style_block .= $_selector . $_block_typo['desktop'] . '}';
+		}
+		if ( !empty( $_block_typo['tablet'] ) ) {
+		    $_style_block .= '@media screen and (min-width: 769px) and (max-width: 1180px){';
+		    $_style_block .= $_selector . $_block_typo['tablet'] . '}';
+		    $_style_block .= '}';
+		}
+		if ( !empty( $_block_typo['mobile'] ) ) {
+		    $_style_block .= '@media screen and (max-width: 768px){';
+		    $_style_block .= $_selector . $_block_typo['mobile'] . '}';
+		    $_style_block .= '}';
+		}
+	}
+
+	// Labels and checkbox text
+	$label_typo_blocks = array(
+		array( $label_typo, '#' . $wrapper_id . ' label:not(.wpcf7-list-item > label){' ),
+		array( $checkbox_label_typo, '#' . $wrapper_id . ' .wpcf7-list-item-label{' ),
+	);
+
+	foreach ( $label_typo_blocks as $label_typo_block ) {
+		$_block_typo = OhioExtraParser::VC_typo_to_CSS( $label_typo_block[0] );
+		OhioExtraParser::VC_typo_custom_font( $label_typo_block[0] );
+
+		if ( !$_block_typo ) {
+			continue;
+		}
+
+		$_selector = $label_typo_block[1];
+
 		if ( !empty( $_block_typo['desktop'] ) ) {
 			$_style_block .= $_selector . $_block_typo['desktop'] . '}';
 		}
@@ -207,6 +248,10 @@ function ohio_contact_form_func( $atts ) {
 		$_style_block .= '#' . $wrapper_id . ' .button:hover{';
 		$_style_block .= $button_css['hover-css'];
 		$_style_block .= '}';
+	}
+
+	if ( $fields_border_width !== '' && in_array( $form_style, array( 'outline', 'underline' ), true ) ) {
+		$_style_block .= '#' . $wrapper_id . '{--clb-text-field-border-width:' . $fields_border_width . ';}';
 	}
 
 	OhioLayout::append_to_shortcodes_css_buffer( $_style_block );

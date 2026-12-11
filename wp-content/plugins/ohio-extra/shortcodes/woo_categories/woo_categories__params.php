@@ -74,6 +74,7 @@ function ohio_woo_categories_sc_map() {
 					__( 'After Title', 'ohio-extra' ) => 'bottom',
 				),
 				'std' => 'none',
+				'settings' => array( 'default' => 'none' ),
 			),
 			array(
 				'type' => 'ohio_range',
@@ -154,6 +155,7 @@ function ohio_woo_categories_sc_map() {
 					__( 'Image Greyscale', 'ohio-extra' ) => 'greyscale',
 				),
 				'std' => 'none',
+				'settings' => array( 'default' => 'none' ),
 			),
 
 			// Grid.
@@ -213,6 +215,7 @@ function ohio_woo_categories_sc_map() {
 				'heading' => __( 'Icon', 'ohio-extra' ),
 				'param_name' => 'icon_position',
 				'std' => 'left',
+				'settings' => array( 'default' => 'left' ),
 				'value' => array(
 					__( 'Left', 'ohio-extra' ) => 'left',
 					__( 'Right', 'ohio-extra' ) => 'right',

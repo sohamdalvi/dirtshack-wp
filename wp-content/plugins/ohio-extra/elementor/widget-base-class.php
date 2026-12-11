@@ -652,7 +652,9 @@ class Ohio_Elementor_Widget_Base extends \Elementor\Widget_Base {
             echo 'sizes="' . wp_get_attachment_image_sizes( $settings[ $prefix . '_image' ]['id'], 'large' ) . '" ';
             echo 'alt="' . __( 'Icon', 'ohio-extra' ) . '">';
         } elseif ( $settings[ $prefix . '_type' ] == 'html' ) {
-            echo $settings[ $prefix . '_html' ];
+            // Plain text or several elements get a <span class="icon"> wrapper (same as WPBakery),
+            // so the icon size, color and position controls have an element to style
+            echo OhioExtraParser::VC_icon_html( $settings[ $prefix . '_html' ], $class );
         }
     }
 

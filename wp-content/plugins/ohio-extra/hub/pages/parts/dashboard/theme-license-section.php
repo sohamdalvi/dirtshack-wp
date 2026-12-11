@@ -168,8 +168,8 @@
 						$php_max_upload_size = ini_get('upload_max_filesize');
 						$file_uploads = is_numeric( ini_get( 'file_uploads' ) ) ? ( ini_get( 'file_uploads' ) ? 'On' : 'Off' ) : ini_get( 'file_uploads' );
 
-						$is_config_ok = explode( ',', $php_version )[0] >= 7
-										&& intval( $php_memory_limit ) >= 256
+						$is_config_ok = version_compare( $php_version, '7.4', '>=' )
+										&& ( '-1' === trim( $php_memory_limit ) || wp_convert_hr_to_bytes( $php_memory_limit ) >= 256 * MB_IN_BYTES )
 										&& $php_time_limit >= 300
 										&& intval( $php_max_upload_size ) >= 32
 										&& $file_uploads === 'On';
@@ -261,7 +261,7 @@
 								</div>
 								<div class="accordionItem_content visible">
 									<p>
-										<?php printf( wp_kses_post( __( 'Here’s <a href="%s" target="_blank">the link to clone and get</a> the Figma source files.', 'ohio-extra' ) ), esc_url( apply_filters( 'ohio/get-figma-url', '' ) ) ); ?>
+										<?php printf( wp_kses_post( __( 'Here’s <a href="%s" target="_blank">the link to clone and get</a> the Figma source files.', 'ohio-extra' ) ), esc_url( apply_filters( 'ohio/get-figma-url', 'https://demo.clbthemes.com/get_figma' ) ) ); ?>
 									</p>
 								</div>
 							</div>

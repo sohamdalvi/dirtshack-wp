@@ -99,6 +99,7 @@ function ohio_tabs_sc_map() {
 					__( 'Vertical', 'ohio-extra' ) => 'onleft',
 				),
 				'std' => 'ontop',
+				'settings' => array( 'default' => 'ontop' ),
 			),
 			array(
 				'type' => 'ohio_range',

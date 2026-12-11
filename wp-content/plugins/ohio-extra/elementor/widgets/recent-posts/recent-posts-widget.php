@@ -4,8 +4,8 @@ class Ohio_Elementor_Recent_Posts_Widget extends Ohio_Elementor_Widget_Base {
     public function __construct( $data = [], $args = null ) {
         parent::__construct( $data, $args );
 
-        wp_register_script( 'aos', get_template_directory_uri() . '/assets/js/libs/aos.min.js', [ 'jquery' ], false, true );
-        wp_register_script( 'ohio-elementor-recent-posts-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], '1.0.0', true );
+        wp_register_script( 'aos', get_template_directory_uri() . '/assets/js/libs/aos.min.js', [ 'jquery' ], defined( 'OHIO_THEME_VERSION' ) ? OHIO_THEME_VERSION : false, true );
+        wp_register_script( 'ohio-elementor-recent-posts-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], OHIO_EXTRA_VERSION, true );
     }
 
     public function get_script_depends() {
@@ -294,6 +294,33 @@ class Ohio_Elementor_Recent_Posts_Widget extends Ohio_Elementor_Widget_Base {
         );
 
         $this->add_control(
+            'wide_image_width',
+            [
+                'label' => __( 'Image Width', 'ohio-extra' ),
+                'description' => __( 'Width of the image shown on hover, in % of the card.', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ '%' ],
+                'range' => [
+                    '%' => [
+                        'min' => 10,
+                        'max' => 80,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                ],
+                'placeholder' => 33,
+                'selectors' => [
+                    '{{WRAPPER}} .blog-item.-layout7' => '--clb-blog-wide-image-width: calc({{SIZE}} / 100);',
+                ],
+                'condition' => [
+                    'block_type_layout' => 'blog_grid_7',
+                ],
+            ]
+        );
+
+        $this->add_control(
             'use_metro_style',
             [
                 'label' => __( 'Equal Height', 'ohio-extra' ),
@@ -326,6 +353,24 @@ class Ohio_Elementor_Recent_Posts_Widget extends Ohio_Elementor_Widget_Base {
         );
 
         $this->add_control(
+            'border_position',
+            [
+                'label' => __( 'Border Position', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'top',
+                'options' => [
+                    'top' => __( 'Top', 'ohio-extra' ),
+                    'middle' => __( 'Middle', 'ohio-extra' ),
+                    'bottom' => __( 'Bottom', 'ohio-extra' ),
+                ],
+                'condition' => [
+                    'block_type_layout' => [ 'blog_grid_6', 'blog_grid_7' ],
+                    'use_boxed_layout!' => 'yes',
+                ]
+            ]
+        );
+
+        $this->add_control(
             'show_short_description',
             [
                 'label' => __( 'Show Excerpt?', 'ohio-extra' ),
@@ -334,6 +379,24 @@ class Ohio_Elementor_Recent_Posts_Widget extends Ohio_Elementor_Widget_Base {
                 'label_off' => __( 'No', 'ohio-extra' ),
                 'return_value' => 'yes',
                 'default' => '',
+            ]
+        );
+
+        $this->add_control(
+            'excerpt_lines',
+            [
+                'label' => __( 'Excerpt Limit', 'ohio-extra' ),
+                'description' => __( 'Maximum number of visible lines. Leave empty to show the full excerpt.', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::NUMBER,
+                'min' => 1,
+                'max' => 10,
+                'step' => 1,
+                'selectors' => [
+                    '{{WRAPPER}} .blog-posts' => '--clb-text-trim-lines: {{VALUE}};',
+                ],
+                'condition' => [
+                    'show_short_description' => 'yes',
+                ],
             ]
         );
 
@@ -394,6 +457,23 @@ class Ohio_Elementor_Recent_Posts_Widget extends Ohio_Elementor_Widget_Base {
                 'label_off' => __( 'No', 'ohio-extra' ),
                 'return_value' => 'yes',
                 'default' => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'badge_size',
+            [
+                'label' => __( 'Badge Size', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    'default' => __( 'Default (Global)', 'ohio-extra' ),
+                    'small' => __( 'Small', 'ohio-extra' ),
+                    'large' => __( 'Large', 'ohio-extra' ),
+                ],
+                'default' => 'default',
+                'prefix_class' => '-badge-',
+                'description' => __( 'Size of the badges, tags and labels in this widget. Default follows Theme Settings.', 'ohio-extra' ),
+                'separator' => 'before',
             ]
         );
 
@@ -810,10 +890,12 @@ class Ohio_Elementor_Recent_Posts_Widget extends Ohio_Elementor_Widget_Base {
                 'type' =>  \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .blog-item:not(.-contained) .image-holder' => 'border-color:{{VALUE}}',
-                    '{{WRAPPER}} .blog-item.-contained' => 'border-color:{{VALUE}}'
+                    '{{WRAPPER}} .blog-item.-contained' => 'border-color:{{VALUE}}',
+                    // Simple and Wide dividers (top or bottom, see Border Position)
+                    '{{WRAPPER}} .blog-posts .blog-item.-layout6.card:not(.-contained), {{WRAPPER}} .blog-posts .blog-item.-layout7:not(.-contained)' => 'border-color:{{VALUE}}',
                 ],
                 'condition' => [
-                    'block_type_layout' => [ 'blog_grid_1', 'blog_grid_2', 'blog_grid_3', 'blog_grid_4', 'blog_grid_5', 'blog_grid_7' ]
+                    'block_type_layout' => [ 'blog_grid_1', 'blog_grid_2', 'blog_grid_3', 'blog_grid_4', 'blog_grid_5', 'blog_grid_6', 'blog_grid_7' ]
                 ]
             ]
         );
@@ -1003,6 +1085,10 @@ class Ohio_Elementor_Recent_Posts_Widget extends Ohio_Elementor_Widget_Base {
 
         if ( isset( $settings['grid_spacing_css'] ) && !preg_replace( "/[^0-9.]/", '', (string) $settings['grid_spacing_css'] ) ) {
             $this->addWrapperClass( '-nospace' );
+        }
+
+        if ( isset( $settings['border_position'] ) && in_array( $settings['border_position'], [ 'middle', 'bottom' ], true ) ) {
+            $this->addWrapperClass( '-border-' . $settings['border_position'] );
         }
 
         // Row string value compatibility

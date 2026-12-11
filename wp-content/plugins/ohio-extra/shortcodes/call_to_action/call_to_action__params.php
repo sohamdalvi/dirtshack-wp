@@ -38,6 +38,7 @@ function ohio_call_to_action_sc_map() {
 					__( 'h6', 'ohio-extra' ) => 'h6'
 				),
 				'std' => 'h2',
+				'settings' => array( 'default' => 'h2' ),
 			),
 			array(
 				'type' => 'textarea_raw_html',
@@ -56,6 +57,7 @@ function ohio_call_to_action_sc_map() {
 					__( 'Without Subtitle', 'ohio-extra' ) => 'without_subtitle'
 				),
 				'std' => 'h3',
+				'settings' => array( 'default' => 'h3' ),
 			),
 			array(
 				'type' => 'ohio_range',
@@ -143,6 +145,7 @@ function ohio_call_to_action_sc_map() {
 				'heading' => __( 'Icon', 'ohio-extra' ),
 				'param_name' => 'icon_position',
 				'std' => 'left',
+				'settings' => array( 'default' => 'left' ),
 				'value' => array(
 					__( 'Left', 'ohio-extra' ) => 'left',
 					__( 'Right', 'ohio-extra' ) => 'right',

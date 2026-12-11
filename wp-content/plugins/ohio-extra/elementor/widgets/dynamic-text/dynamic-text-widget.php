@@ -4,7 +4,7 @@ class Ohio_Elementor_Dynamic_Text_Widget extends Ohio_Elementor_Widget_Base {
     public function __construct( $data = [], $args = null ) {
         parent::__construct( $data, $args );
 
-        wp_register_script( 'ohio-elementor-dynamic-text-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend', 'ohio-dynamic-text' ], '1.0.0', true );
+        wp_register_script( 'ohio-elementor-dynamic-text-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend', 'ohio-dynamic-text' ], OHIO_EXTRA_VERSION, true );
     }
 
     public function get_name()

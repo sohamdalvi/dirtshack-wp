@@ -4,7 +4,7 @@ class Ohio_Elementor_Accordion_Widget extends Ohio_Elementor_Widget_Base {
     public function __construct( $data = [], $args = null ) {
         parent::__construct( $data, $args );
 
-        wp_register_script( 'ohio-elementor-accordion-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], '1.0.0', true );
+        wp_register_script( 'ohio-elementor-accordion-widget', plugin_dir_url( __FILE__ ) . 'handler.js', [ 'jquery', 'elementor-frontend' ], OHIO_EXTRA_VERSION, true );
     }
 
     public function get_name()
@@ -58,6 +58,10 @@ class Ohio_Elementor_Accordion_Widget extends Ohio_Elementor_Widget_Base {
                     'outline' => [
                         'title' => __( 'Text', 'ohio-extra' ),
                         'icon' => OHIO_EXTRA_DIR_URL . '/shortcodes/accordion/images/wpb_params_021_1.svg',
+                    ],
+                    'divided' => [
+                        'title' => __( 'Divided', 'ohio-extra' ),
+                        'icon' => OHIO_EXTRA_DIR_URL . '/shortcodes/accordion/images/wpb_params_022_1.svg',
                     ]
                 ],
                 'default' => 'default',
@@ -106,7 +110,7 @@ class Ohio_Elementor_Accordion_Widget extends Ohio_Elementor_Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .accordion:not(.-outlined):not(.-text) .accordion-item .accordion-button' => 'border-radius: {{SIZE}}{{UNIT}};'
+                    '{{WRAPPER}} .accordion:not(.-outlined):not(.-text):not(.-divided) .accordion-item .accordion-button' => 'border-radius: {{SIZE}}{{UNIT}};'
                 ],
                 'condition' => [
                     'block_layout' => 'default',
@@ -171,6 +175,27 @@ class Ohio_Elementor_Accordion_Widget extends Ohio_Elementor_Widget_Base {
         );
 
         $this->add_control(
+            'description_color',
+            [
+                'label' => __( 'Description Color', 'ohio-extra' ),
+                'type' =>  \Elementor\Controls_Manager::COLOR,
+                'separator' => 'before',
+                'selectors' => [
+                    '{{WRAPPER}} .accordion-description' => 'color: {{VALUE}};',
+                ]
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'description_typography',
+                'label' => __( 'Description Typography', 'ohio-extra' ),
+                'selector' => '{{WRAPPER}} .accordion-description',
+            ]
+        );
+
+        $this->add_control(
             'number_color',
             [
                 'label' => __( 'Number Color', 'ohio-extra' ),
@@ -231,6 +256,17 @@ class Ohio_Elementor_Accordion_Widget extends Ohio_Elementor_Widget_Base {
         );
 
         $this->add_control(
+            'ui_icon_background_color',
+            [
+                'label' => __( 'Tabs Icon Background Color', 'ohio-extra' ),
+                'type' =>  \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .accordion .accordion-item .accordion-button .icon-button.-extra-small' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
             'tabs_background_color',
             [
                 'label' => __( 'Tabs Background Color', 'ohio-extra' ),
@@ -239,7 +275,7 @@ class Ohio_Elementor_Accordion_Widget extends Ohio_Elementor_Widget_Base {
                     'block_layout' => [ 'default', 'contained'],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .accordion:not(.-outlined):not(.-text):not(.-contained) .accordion-item .accordion-button' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .accordion:not(.-outlined):not(.-text):not(.-divided):not(.-contained) .accordion-item .accordion-button' => 'background-color: {{VALUE}};',
                     '{{WRAPPER}} .accordion.-contained .accordion-item.active' => 'background-color: {{VALUE}};',
                 ]
             ]
@@ -274,13 +310,14 @@ class Ohio_Elementor_Accordion_Widget extends Ohio_Elementor_Widget_Base {
                 'label' => __( 'Tabs Border Color', 'ohio-extra' ),
                 'type' =>  \Elementor\Controls_Manager::COLOR,
                 'condition' => [
-                    'block_layout' => [ 'default', 'outlined'],
+                    'block_layout' => [ 'default', 'outlined', 'divided' ],
                 ],
                 'selectors' => [
+                    '{{WRAPPER}} .accordion.-divided > .accordion-item' => 'border-bottom-color: {{VALUE}};',
                     '{{WRAPPER}} .accordion.-outlined .accordion-item:first-child .accordion-button' => 'border-top-color: {{VALUE}};',
                     '{{WRAPPER}} .accordion.-outlined .accordion-item.active + .accordion-item .accordion-button' => 'border-top-color: {{VALUE}};',
                     '{{WRAPPER}} .accordion.-outlined .accordion-item .accordion-button' => 'border-bottom-color: {{VALUE}};',
-                    '{{WRAPPER}} .accordion:not(.-outlined):not(.-text) .accordion-item .accordion-button' => 'border-color: {{VALUE}};'
+                    '{{WRAPPER}} .accordion:not(.-outlined):not(.-text):not(.-divided) .accordion-item .accordion-button' => 'border-color: {{VALUE}};'
                 ]
             ]
         );
@@ -323,6 +360,20 @@ class Ohio_Elementor_Accordion_Widget extends Ohio_Elementor_Widget_Base {
                 'placeholder' => __( 'Title text', 'ohio-extra' ),
                 'label_block' => true,
                 'separator' => 'before',
+                'dynamic' => [
+                    'active' => true,
+                ],
+            ]
+        );
+
+        $repeater->add_control(
+            'list_description',
+            [
+                'label' => __( 'Description', 'ohio-extra' ),
+                'description' => __( 'A short line under the title.', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::TEXTAREA,
+                'rows' => 2,
+                'placeholder' => __( 'A short line that explains the question.', 'ohio-extra' ),
                 'dynamic' => [
                     'active' => true,
                 ],
@@ -583,6 +634,9 @@ class Ohio_Elementor_Accordion_Widget extends Ohio_Elementor_Widget_Base {
                 break;
             case 'contained':
                 $this->addWrapperClass( '-contained' );
+                break;
+            case 'divided':
+                $this->addWrapperClass( '-divided' );
                 break;
         }
 

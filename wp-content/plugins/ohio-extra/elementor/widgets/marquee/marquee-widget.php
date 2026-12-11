@@ -12,7 +12,7 @@ class Ohio_Elementor_Marquee_Widget extends Ohio_Elementor_Widget_Base {
             'ohio-elementor-marquee-widget',
             plugin_dir_url( __FILE__ ) . 'handler.js',
             [ 'jquery', 'elementor-frontend' ],
-            '1.0.0',
+            OHIO_EXTRA_VERSION,
             true
         );
     }

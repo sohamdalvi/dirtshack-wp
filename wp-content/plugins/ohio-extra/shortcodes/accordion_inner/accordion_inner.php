@@ -11,6 +11,7 @@ function ohio_accordion_inner_func( $atts, $content_html = '' ) {
 
 	// Default values, parsing and filtering
 	$heading = isset( $heading ) ? OhioExtraFilter::string( $heading, 'string', '' ) : '';
+	$tab_description = isset( $tab_description ) ? trim( $tab_description ) : '';
 	$is_active = isset( $is_active ) ? OhioExtraFilter::boolean( $is_active ) : false;
 	$heading_typo = isset( $heading_typo ) ? OhioExtraFilter::string( $heading_typo ) : false;
 	$content_typo = isset( $content_typo ) ? OhioExtraFilter::string( $content_typo ) : false;

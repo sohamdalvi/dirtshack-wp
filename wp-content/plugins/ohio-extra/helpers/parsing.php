@@ -866,9 +866,13 @@
 			$result = '[' . $base;
 			foreach ($attrs as $k => $v) {
 
-				// Making sure there's no shortcode injection in the attribute
-				$k = str_replace( ['[', ']'], '', $k );
-				$v = str_replace( ['[', ']'], '', $v );
+				// Only plain attribute names and scalar values are allowed
+				if ( ! is_scalar( $v ) ) continue;
+				$k = preg_replace( '/[^a-zA-Z0-9_-]/', '', (string) $k );
+				if ( $k === '' ) continue;
+
+				// Making sure there's no shortcode or attribute injection in the value
+				$v = str_replace( ['[', ']', '"'], '', (string) $v );
 
 				$result .= ' ' . $k . '="' . $v . '"';
 			}

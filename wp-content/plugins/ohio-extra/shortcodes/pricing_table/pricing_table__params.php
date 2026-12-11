@@ -201,6 +201,21 @@ function ohio_pricing_table_sc_map() {
 					__( 'Before Features', 'ohio-extra' ) => 'top',
 				),
 				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
+			),
+			array(
+				'type' => 'dropdown',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Badge Size', 'ohio-extra' ),
+				'param_name' => 'badge_size',
+				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
+				'description' => __( 'Size of the badges, tags and labels in this element. Default follows Theme Settings.', 'ohio-extra' ),
+				'value' => array(
+					__( 'Default (Global)', 'ohio-extra' ) => 'default',
+					__( 'Small', 'ohio-extra' ) => 'small',
+					__( 'Large', 'ohio-extra' ) => 'large',
+				),
 			),
 
 			// Features.
@@ -281,6 +296,7 @@ function ohio_pricing_table_sc_map() {
 				'heading' => __( 'Position', 'ohio-extra' ),
 				'param_name' => 'icon_position',
 				'std' => 'left',
+				'settings' => array( 'default' => 'left' ),
 				'value' => array(
 					__( 'Left', 'ohio-extra' ) => 'left',
 					__( 'Right', 'ohio-extra' ) => 'right',

@@ -34,6 +34,7 @@ function ohio_recent_posts_func( $atts ) {
 	$drop_shadow = isset( $drop_shadow ) ? OhioExtraFilter::boolean( $drop_shadow ) : false;
 	$drop_shadow_intensity = isset( $drop_shadow_intensity ) ? OhioExtraFilter::string( $drop_shadow_intensity, 'string', '') : '';
 	$blog_images_size = isset( $blog_images_size ) ? OhioExtraFilter::string( $blog_images_size, 'string', 'medium' ) : 'medium';
+	$wide_image_width = ( isset( $wide_image_width ) && trim( $wide_image_width ) !== '' ) ? floatval( $wide_image_width ) : false;
 
 	if ( !$blog_images_size || $blog_images_size == 'inherit' ) {
 		$blog_images_size = OhioOptions::get_global( 'blog_images_size' );
@@ -45,6 +46,7 @@ function ohio_recent_posts_func( $atts ) {
 	$posts_in_block = isset( $posts_in_block ) ? OhioExtraFilter::string( $posts_in_block, 'string', 12 ) : 12;
 	$card_boxed = isset( $card_boxed ) ? OhioExtraFilter::boolean( $card_boxed ) : false;
 	$short_description = isset( $short_description ) ? OhioExtraFilter::boolean( $short_description ) : false;
+	$excerpt_lines = ( isset( $excerpt_lines ) && trim( $excerpt_lines ) !== '' ) ? max( 1, min( 10, intval( $excerpt_lines ) ) ) : false;
 	$show_read_more = isset( $show_read_more ) ? OhioExtraFilter::boolean( $show_read_more ) : false;
 	$show_author = isset( $show_author ) ? OhioExtraFilter::boolean( $show_author ) : true;
 	$show_categories = isset( $show_categories ) ? OhioExtraFilter::boolean( $show_categories ) : true;
@@ -107,10 +109,18 @@ function ohio_recent_posts_func( $atts ) {
 
 	// Wrapper classes
 	$wrapper_classes = '';
+	$badge_size = isset( $badge_size ) ? OhioExtraFilter::string( $badge_size, 'string', 'default' ) : 'default';
+	if ( in_array( $badge_size, array( 'small', 'large' ), true ) ) {
+		$wrapper_classes .= ' -badge-' . $badge_size;
+	}
 	$wrapper_classes .= isset( $css_class ) ? ' ' . OhioExtraFilter::string( $css_class, 'attr', '' )  : '';
 
 	if ( preg_replace("/[^0-9.]/", '', (string) $card_gap ) == '0' ) {
 		$wrapper_classes .= ' -nospace';
+	}
+
+	if ( isset( $border_position ) && in_array( $border_position, array( 'middle', 'bottom' ), true ) ) {
+		$wrapper_classes .= ' -border-' . $border_position;
 	}
 
 	// Drop shadow
@@ -387,6 +397,10 @@ function ohio_recent_posts_func( $atts ) {
 			$_style_block .= '#' . $wrapper_id . '.vc_row:not(.-nospace).blog-posts{';
 			$_style_block .= 'margin-top:-' . $card_gap;
 			$_style_block .= '}';
+			// A grid right after another grid keeps the full gap between their cards
+			$_style_block .= ':is(.portfolio-grid,.blog-posts,.archive-holder) + #' . $wrapper_id . '.vc_row:not(.-nospace).blog-posts{';
+			$_style_block .= 'margin-top:0';
+			$_style_block .= '}';
 		    $_style_block .= '}';			
 		}
 	}
@@ -407,9 +421,17 @@ function ohio_recent_posts_func( $atts ) {
 	}
 
 	$border_color = OhioExtraParser::VC_color_to_CSS( $border_color, '{{color}}' );
-	if ( $border_color && $card_layout != 'blog_grid_6' ) {
-		$_style_block .= '#' . $wrapper_id . ' .blog-item:not(.-contained) .image-holder,';
-		$_style_block .= '#' . $wrapper_id . ' .blog-item.-contained{';
+	if ( $border_color ) {
+		if ( $card_layout != 'blog_grid_6' ) {
+			$_style_block .= '#' . $wrapper_id . ' .blog-item:not(.-contained) .image-holder,';
+			$_style_block .= '#' . $wrapper_id . ' .blog-item.-contained{';
+			$_style_block .= 'border-color:' . $border_color . ';';
+			$_style_block .= '}';
+		}
+
+		// Simple and Wide dividers (top or bottom, see Border Position)
+		$_style_block .= '#' . $wrapper_id . ' .blog-item.-layout6.card:not(.-contained),';
+		$_style_block .= '#' . $wrapper_id . ' .blog-item.-layout7:not(.-contained){';
 		$_style_block .= 'border-color:' . $border_color . ';';
 		$_style_block .= '}';
 	}
@@ -436,6 +458,19 @@ function ohio_recent_posts_func( $atts ) {
 		$_style_block .= '#' . $wrapper_id . ' .lazy-load{';
 		$_style_block .= '--clb-color-paginator-button-hover:' . $pagination_active_color . ';';
 		$_style_block .= '}';
+	}
+
+	// Wide layout: hover image width as a share of the card
+	if ( $wide_image_width && $card_layout === 'blog_grid_7' ) {
+		$wide_image_width = max( 10, min( 80, $wide_image_width ) ) / 100;
+		$_style_block .= '#' . $wrapper_id . ' .blog-item.-layout7{';
+		$_style_block .= '--clb-blog-wide-image-width:' . round( $wide_image_width, 4 ) . ';';
+		$_style_block .= '}';
+	}
+
+	// Excerpt lines limit (styles live in the theme's .-text-trim, only the number is set here)
+	if ( $excerpt_lines ) {
+		$_style_block .= '#' . $wrapper_id . '{--clb-text-trim-lines:' . $excerpt_lines . ';}';
 	}
 
 	if ( $content_styles_css ) {

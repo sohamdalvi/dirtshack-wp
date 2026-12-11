@@ -60,6 +60,7 @@
 				$mysql_version = $GLOBALS['wpdb']->get_var('SELECT VERSION() AS version');
 				$php_time_limit = ini_get('max_execution_time');
 				$php_memory_limit = ini_get('memory_limit');
+				$php_memory_limit_ok = ( '-1' === trim( $php_memory_limit ) || wp_convert_hr_to_bytes( $php_memory_limit ) >= 256 * MB_IN_BYTES ); // -1 means unlimited
 				$php_max_upload_size = ini_get('upload_max_filesize');
 				$file_upload_permission = is_writable(WP_CONTENT_DIR . '/uploads') ? 'Writable' : 'Not writable';
 				$https = is_ssl() ? 'Yes' : 'No';
@@ -217,12 +218,12 @@
 					</td>
 					<td>
 						<?php
-							if ( explode( ',', $php_version )[0] >= 7 ) {
+							if ( version_compare( $php_version, '7.4', '>=' ) ) {
 								echo $php_version;
 							} else {
 								echo '<span class="error"><b>' . $php_version . '</b> - ';
-								echo _e( 'The minimum PHP Version is', 'ohio-extra' ) . ' 7.4.0';
-								echo '</span';
+								esc_html_e( 'The minimum PHP Version is', 'ohio-extra' ); echo ' 7.4';
+								echo '</span>';
 							}
 						?>
 					</td>
@@ -235,12 +236,12 @@
 					</td>
 					<td>
 						<?php
-							if ( intval( $php_memory_limit ) >= 256 ) {
+							if ( $php_memory_limit_ok ) {
 								echo $php_memory_limit;
 							} else {
 								echo '<span class="error"><b>' . $php_memory_limit . '</b> - ';
-								echo _e( 'The minimum PHP Memory Limit value is', 'ohio-extra' ) . ' 256M';
-								echo '</span';
+								esc_html_e( 'The minimum PHP Memory Limit value is', 'ohio-extra' ); echo ' 256M';
+								echo '</span>';
 							}
 						?>
 					</td>
@@ -257,8 +258,8 @@
 								echo $php_time_limit;
 							} else {
 								echo '<span class="error"><b>' . $php_time_limit . '</b> - ';
-								echo _e( 'The minimum PHP Time Limit value is', 'ohio-extra' ) . ' 300';
-								echo '</span';
+								esc_html_e( 'The minimum PHP Time Limit value is', 'ohio-extra' ); echo ' 300';
+								echo '</span>';
 							}
 						?>
 					</td>
@@ -275,8 +276,8 @@
 								echo $php_max_upload_size;
 							} else {
 								echo '<span class="error"><b>' . $php_max_upload_size . '</b> - ';
-								echo _e( 'The minimum WP Max Upload Size value is', 'ohio-extra' ) . ' 32M';
-								echo '</span';
+								esc_html_e( 'The minimum WP Max Upload Size value is', 'ohio-extra' ); echo ' 32M';
+								echo '</span>';
 							}
 						?>
 					</td>
@@ -292,12 +293,12 @@
 							$file_uploads = is_numeric( ini_get( 'file_uploads' ) ) ? ( ini_get( 'file_uploads' ) ? 'On' : 'Off' ) : ini_get( 'file_uploads' );
 							if ( $file_uploads == 'On' ) {
 								echo '<label class="active"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="m429-336 238-237-51-51-187 186-85-84-51 51 136 135Zm51 240q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"></path></svg>';
-								echo _e( 'Available', 'ohio-extra' );
-								echo '</label';
+								esc_html_e( 'Available', 'ohio-extra' );
+								echo '</label>';
 							} else {
 								echo '<label class="inactive"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="M480.28-96Q401-96 331-126t-122.5-82.5Q156-261 126-330.96t-30-149.5Q96-560 126-629.5q30-69.5 82.5-122T330.96-834q69.96-30 149.5-30t149.04 30q69.5 30 122 82.5T834-629.28q30 69.73 30 149Q864-401 834-331t-82.5 122.5Q699-156 629.28-126q-69.73 30-149 30Zm-.28-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"></path></svg>';
-								echo _e( 'Disabled', 'ohio-extra' );
-								echo '</label';
+								esc_html_e( 'Disabled', 'ohio-extra' );
+								echo '</label>';
 							}
 						?>
 					</td>
@@ -402,11 +403,11 @@
 						<?php
 							if ( is_multisite() ) { 
 								echo '<label class="active"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="m429-336 238-237-51-51-187 186-85-84-51 51 136 135Zm51 240q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"/></svg>';
-								echo _e( 'Enabled', 'ohio-extra' );
+								esc_html_e( 'Enabled', 'ohio-extra' );
 								echo '</label>';
 							} else {
 								echo '<label><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="M480-288v-384q-80 0-136 56.23-56 56.22-56 136Q288-400 344.16-344q56.16 56 135.84 56Zm.28 192Q401-96 331-126t-122.5-82.5Q156-261 126-330.96t-30-149.5Q96-560 126-629.5q30-69.5 82.5-122T330.96-834q69.96-30 149.5-30t149.04 30q69.5 30 122 82.5T834-629.28q30 69.73 30 149Q864-401 834-331t-82.5 122.5Q699-156 629.28-126q-69.73 30-149 30Zm-.28-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"/></svg>';
-								echo _e( 'Disabled', 'ohio-extra' );
+								esc_html_e( 'Disabled', 'ohio-extra' );
 								echo '</label>';
 							}
 						?>
@@ -420,12 +421,12 @@
 					</td>
 					<td>
 						<?php
-							if ( intval( $php_memory_limit ) >= 256 ) {
+							if ( $php_memory_limit_ok ) {
 								echo $php_memory_limit;
 							} else {
 								echo '<span class="error"><b>' . $php_memory_limit . '</b> - ';
-								echo _e( 'The minimum PHP Memory Limit value is', 'ohio-extra' ) . ' 256M';
-								echo '</span';
+								esc_html_e( 'The minimum PHP Memory Limit value is', 'ohio-extra' ); echo ' 256M';
+								echo '</span>';
 							}
 						?>
 					</td>
@@ -451,12 +452,44 @@
 						<?php
 							if ( is_ssl() ) {
 								echo '<label class="active"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="m429-336 238-237-51-51-187 186-85-84-51 51 136 135Zm51 240q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"/></svg>';
-								echo _e( 'Secured', 'ohio-extra' );
-								echo '</label';
+								esc_html_e( 'Secured', 'ohio-extra' );
+								echo '</label>';
 							} else {
 								echo '<label class="inactive"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="M480.28-96Q401-96 331-126t-122.5-82.5Q156-261 126-330.96t-30-149.5Q96-560 126-629.5q30-69.5 82.5-122T330.96-834q69.96-30 149.5-30t149.04 30q69.5 30 122 82.5T834-629.28q30 69.73 30 149Q864-401 834-331t-82.5 122.5Q699-156 629.28-126q-69.73 30-149 30Zm-.28-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"/></svg>';
-								echo _e( 'Not secured', 'ohio-extra' );
-								echo '</label';
+								esc_html_e( 'Not secured', 'ohio-extra' );
+								echo '</label>';
+							}
+						?>
+					</td>
+				</tr>
+				<tr>
+					<td><?php _e( 'Google Fonts (GDPR):', 'ohio-extra' ); ?></td>
+					<td>
+						<!-- tip -->
+						<a class="tip" data-tooltip="<?php esc_attr_e( 'Self-hosted fonts keep visitors\' browsers from connecting to Google.', 'ohio-extra' ); ?>" target="_blank" href="<?php echo esc_url( admin_url( 'admin.php?page=ohio_hub_settings&options_page=theme-general-typography' ) ); ?>"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="M480-240q20 0 34-14t14-34q0-20-14-34t-34-14q-20 0-34 14t-14 34q0 20 14 34t34 14Zm-36-153h73q0-37 6.5-52.5T555-485q35-34 48.5-58t13.5-53q0-55-37.5-89.5T484-720q-51 0-88.5 27T343-620l65 27q9-28 28.5-43.5T482-652q28 0 46 16t18 42q0 23-15.5 41T496-518q-35 32-43.5 52.5T444-393Zm36 297q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"/></svg></a>
+					</td>
+					<td>
+						<?php
+							$ohio_font_type = class_exists( 'OhioOptions' ) ? OhioOptions::get_global( 'page_font_type', 'google_fonts' ) : '';
+
+							if ( $ohio_font_type != 'google_fonts' || ! class_exists( 'OhioLocalFonts' ) ) {
+								echo '<label>' . esc_html__( 'Not used', 'ohio-extra' ) . '</label>';
+							} elseif ( ! OhioLocalFonts::is_enabled() ) {
+								echo '<label class="warning">' . esc_html__( 'Loaded from Google', 'ohio-extra' ) . '</label> ';
+								echo '<a href="' . esc_url( admin_url( 'admin.php?page=ohio_hub_settings&options_page=theme-general-typography' ) ) . '">' . esc_html__( 'Load locally', 'ohio-extra' ) . '</a>';
+							} elseif ( OhioLocalFonts::get_error() ) {
+								echo '<label class="inactive"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="M480.28-96Q401-96 331-126t-122.5-82.5Q156-261 126-330.96t-30-149.5Q96-560 126-629.5q30-69.5 82.5-122T330.96-834q69.96-30 149.5-30t149.04 30q69.5 30 122 82.5T834-629.28q30 69.73 30 149Q864-401 834-331t-82.5 122.5Q699-156 629.28-126q-69.73 30-149 30Zm-.28-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"/></svg>' . esc_html__( 'Download failed', 'ohio-extra' ) . '</label> ';
+								echo '<span class="error">' . esc_html( OhioLocalFonts::get_error() ) . '</span> ';
+								echo '<a href="' . esc_url( OhioLocalFonts::get_reset_url() ) . '">' . esc_html__( 'Try again', 'ohio-extra' ) . '</a>';
+							} else {
+								echo '<label class="active"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="m429-336 238-237-51-51-187 186-85-84-51 51 136 135Zm51 240q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"/></svg>' . esc_html__( 'Hosted locally', 'ohio-extra' ) . '</label> ';
+								echo '<a href="' . esc_url( OhioLocalFonts::get_reset_url() ) . '">' . esc_html__( 'Re-download fonts', 'ohio-extra' ) . '</a>';
+							}
+
+							// Elementor loads its own Google Fonts unless they're disabled or loaded locally
+							if ( defined( 'ELEMENTOR_VERSION' ) && get_option( 'elementor_google_font', '1' ) !== '0' && ! get_option( 'elementor_local_google_fonts', '0' ) ) {
+								echo '<p class="error">' . esc_html__( 'Elementor also loads Google Fonts from Google.', 'ohio-extra' ) . ' ';
+								echo '<a href="' . esc_url( admin_url( 'admin.php?page=elementor-settings#tab-performance' ) ) . '">' . esc_html__( 'Turn on "Load Google Fonts Locally" in Elementor', 'ohio-extra' ) . '</a></p>';
 							}
 						?>
 					</td>
@@ -471,11 +504,11 @@
 						<?php
 							if ( defined('WP_DEBUG') && true === WP_DEBUG ) {
 								echo '<label class="inactive"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="M480.28-96Q401-96 331-126t-122.5-82.5Q156-261 126-330.96t-30-149.5Q96-560 126-629.5q30-69.5 82.5-122T330.96-834q69.96-30 149.5-30t149.04 30q69.5 30 122 82.5T834-629.28q30 69.73 30 149Q864-401 834-331t-82.5 122.5Q699-156 629.28-126q-69.73 30-149 30Zm-.28-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"/></svg>';
-								echo _e( 'Displayed', 'ohio-extra' );
+								esc_html_e( 'Displayed', 'ohio-extra' );
 								echo '</label>';
 							} else {
 								echo '<label class="active"><svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path d="m429-336 238-237-51-51-187 186-85-84-51 51 136 135Zm51 240q-79 0-149-30t-122.5-82.5Q156-261 126-331T96-480q0-80 30-149.5t82.5-122Q261-804 331-834t149-30q80 0 149.5 30t122 82.5Q804-699 834-629.5T864-480q0 79-30 149t-82.5 122.5Q699-156 629.5-126T480-96Zm0-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z"/></svg>';
-								echo _e( 'Hidden', 'ohio-extra' );
+								esc_html_e( 'Hidden', 'ohio-extra' );
 								echo '</label>';
 							}
 						?>

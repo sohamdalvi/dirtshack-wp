@@ -27,6 +27,7 @@
 			$ohio_post['hover_effect'] = $settings['card_effect'];
 			$ohio_post['tilt_effect'] = $settings['tilt_effect'];
 			$ohio_post['drop_shadow'] = $settings['drop_shadow'];
+			$ohio_post['excerpt_limit'] = !empty( $settings['excerpt_lines'] );
 			$ohio_post['meta_visibility'] = [
 				'author_visibility' => (bool)$settings['show_author'],
 				'category_visibility' =>  (bool)$settings['show_categories'],

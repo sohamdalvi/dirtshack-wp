@@ -79,6 +79,7 @@ function ohio_button_sc_map() {
 				'heading' => __( 'Size', 'ohio-extra' ),
 				'param_name' => 'shape_size',
 				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
 				'value' => array(
 					__( 'Small', 'ohio-extra' ) => 'small',
 					__( 'Default', 'ohio-extra' ) => 'default',
@@ -198,6 +199,7 @@ function ohio_button_sc_map() {
 				'heading' => __( 'Position', 'ohio-extra' ),
 				'param_name' => 'icon_position',
 				'std' => 'left',
+				'settings' => array( 'default' => 'left' ),
 				'value' => array(
 					__( 'Left', 'ohio-extra' ) => 'left',
 					__( 'Right', 'ohio-extra' ) => 'right',

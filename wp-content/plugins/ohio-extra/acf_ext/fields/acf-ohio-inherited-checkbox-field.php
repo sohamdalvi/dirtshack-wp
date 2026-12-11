@@ -64,7 +64,7 @@ class Ohio_Acf_Field_Inherited_Checkbox extends acf_field {
 
 	function input_admin_enqueue_scripts() {
 		$url = plugin_dir_url( __FILE__ ) . '..';
-		wp_register_script('ohio-checkbox-with-inherited-option', "{$url}/assets/js/checkbox_with_inherited.js", ['acf-input'] );
+		wp_register_script('ohio-checkbox-with-inherited-option', "{$url}/assets/js/checkbox_with_inherited.js", ['acf-input'], OHIO_EXTRA_VERSION );
 		wp_enqueue_script('ohio-checkbox-with-inherited-option');
 	}
 }

@@ -3,11 +3,12 @@
 	Plugin Name: Ohio Portfolio
 	Plugin URI: https://clbthemes.com
 	Description: Supercharge your WordPress site with extended portfolio features.
-	Version: 1.1.3
+	Version: 1.1.4
+	Requires PHP: 7.4
 	Author: Colabrio
 	Author URI: https://clbthemes.com
 
-	Copyright 2020 Colabrio (email: team@clbthemes.com)
+	Copyright 2026 Colabrio (email: clbthemes@gmail.com)
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by

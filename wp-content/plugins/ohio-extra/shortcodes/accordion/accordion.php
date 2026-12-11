@@ -13,6 +13,7 @@ function ohio_accordion_func( $atts, $content = null ) {
 	$accordion_tabs_type = isset( $accordion_tabs_type ) ? OhioExtraFilter::string( $accordion_tabs_type, 'string', 'default' ) : 'default';
 	$tab_bg_color = isset( $tab_bg_color ) ? OhioExtraFilter::string( $tab_bg_color ) : false;
 	$icon_color = isset( $icon_color ) ? OhioExtraFilter::string( $icon_color ) : false;
+	$icon_bg_color = isset( $icon_bg_color ) ? OhioExtraFilter::string( $icon_bg_color ) : false;
 	$tab_border_color = isset( $tab_border_color ) ? OhioExtraFilter::string( $tab_border_color ) : false;
 	$accordion_tabs_title_typo = isset( $accordion_tabs_title_typo ) ? OhioExtraFilter::string( $accordion_tabs_title_typo ) : false;
 	$accordion_tabs_content_typo = isset( $accordion_tabs_content_typo ) ? OhioExtraFilter::string( $accordion_tabs_content_typo ) : false;
@@ -20,6 +21,7 @@ function ohio_accordion_func( $atts, $content = null ) {
 	$border_radius = isset( $border_radius ) ? OhioExtraFilter::string( $border_radius, 'string', '' ) : '';
 	$show_numbers = isset( $show_numbers ) ? OhioExtraFilter::boolean( $show_numbers ) : false;
 	$number_typo = isset( $number_typo ) ? OhioExtraFilter::string( $number_typo ) : false;
+	$description_typo = isset( $description_typo ) ? OhioExtraFilter::string( $description_typo ) : false;
 
 	// Design options
     $content_styles = isset( $content_styles ) ? OhioExtraFilter::string( $content_styles ) : false;
@@ -69,6 +71,9 @@ function ohio_accordion_func( $atts, $content = null ) {
 		case 'contained':
 			$layout_classes .= '-contained';
 			break;
+		case 'divided':
+			$layout_classes .= '-divided';
+			break;
 	}
 
 	$wrapper_classes .= $layout_classes;
@@ -96,6 +101,28 @@ function ohio_accordion_func( $atts, $content = null ) {
 	if ( $tab_title_typo ) {
 		$_selector = '#' . $wrapper_id . ' .accordion-header{';
 		$_block_typo = $tab_title_typo;
+		if ( !empty( $_block_typo['desktop'] ) ) {
+			$_style_block .= $_selector . $_block_typo['desktop'] . '}';
+		}
+		if ( !empty( $_block_typo['tablet'] ) ) {
+		    $_style_block .= '@media screen and (min-width: 769px) and (max-width: 1180px){';
+		    $_style_block .= $_selector . $_block_typo['tablet'] . '}';
+		    $_style_block .= '}';
+		}
+		if ( !empty( $_block_typo['mobile'] ) ) {
+		    $_style_block .= '@media screen and (max-width: 768px){';
+		    $_style_block .= $_selector . $_block_typo['mobile'] . '}';
+		    $_style_block .= '}';
+		}
+	}
+
+	// Description
+	$tab_description_typo = OhioExtraParser::VC_typo_to_CSS( $description_typo );
+	OhioExtraParser::VC_typo_custom_font( $description_typo );
+
+	if ( $tab_description_typo ) {
+		$_selector = '#' . $wrapper_id . ' .accordion-description{';
+		$_block_typo = $tab_description_typo;
 		if ( !empty( $_block_typo['desktop'] ) ) {
 			$_style_block .= $_selector . $_block_typo['desktop'] . '}';
 		}
@@ -158,7 +185,7 @@ function ohio_accordion_func( $atts, $content = null ) {
 	
 	$tab_bg_color = OhioExtraParser::VC_color_to_CSS( $tab_bg_color, '{{color}}' );
 	if ( $tab_bg_color ) {
-		$_style_block .= '#' . $wrapper_id . ':not(.-outlined):not(.-text):not(.-contained) .accordion-item .accordion-button,';
+		$_style_block .= '#' . $wrapper_id . ':not(.-outlined):not(.-text):not(.-divided):not(.-contained) .accordion-item .accordion-button,';
 		$_style_block .= '#' . $wrapper_id . '.-contained .accordion-item.active{';
 		$_style_block .= 'background-color:' . $tab_bg_color . ';';
 		$_style_block .= '}';
@@ -171,11 +198,23 @@ function ohio_accordion_func( $atts, $content = null ) {
 		$_style_block .= '}';
 	}
 
+	$icon_bg_color = OhioExtraParser::VC_color_to_CSS( $icon_bg_color, '{{color}}' );
+	if ( $icon_bg_color ) {
+		$_style_block .= '#' . $wrapper_id . ' .accordion-item .accordion-button .icon-button{';
+		$_style_block .= 'background-color:' . $icon_bg_color . ';';
+		$_style_block .= '}';
+	}
+
 	$tab_border_color = OhioExtraParser::VC_color_to_CSS( $tab_border_color, '{{color}}' );
 	if ( $tab_border_color ) {
 		if ( $accordion_tabs_type == 'default' ) {
-			$_style_block .= '#' . $wrapper_id . ':not(.-outlined):not(.-text) .accordion-item .accordion-button{';
+			$_style_block .= '#' . $wrapper_id . ':not(.-outlined):not(.-text):not(.-divided) .accordion-item .accordion-button{';
 			$_style_block .= 'border-color:' . $tab_border_color . ';';
+			$_style_block .= '}';
+		}
+		if ( $accordion_tabs_type == 'divided' ) {
+			$_style_block .= '#' . $wrapper_id . '.-divided > .accordion-item{';
+			$_style_block .= 'border-bottom-color:' . $tab_border_color . ';';
 			$_style_block .= '}';
 		}
 		if ( $accordion_tabs_type == 'outlined' ) {
@@ -190,14 +229,14 @@ function ohio_accordion_func( $atts, $content = null ) {
 	}
 
 	if ( isset( $border_width ) && $border_width != '' ) {
-		$_style_block .= '#' . $wrapper_id . '.accordion:not(.-outlined):not(.-text) .accordion-item .accordion-button{';
+		$_style_block .= '#' . $wrapper_id . '.accordion:not(.-outlined):not(.-text):not(.-divided) .accordion-item .accordion-button{';
 		$_style_block .= 'border-width:' . $border_width . 'px;';
 		$_style_block .= 'border-style: solid';
 		$_style_block .= '}';
 	}
 
 	if ( isset( $border_radius ) && $border_radius != '' ) {
-		$_style_block .= '#' . $wrapper_id . '.accordion:not(.-outlined):not(.-text) .accordion-item .accordion-button{';
+		$_style_block .= '#' . $wrapper_id . '.accordion:not(.-outlined):not(.-text):not(.-divided) .accordion-item .accordion-button{';
 		$_style_block .= 'border-radius:' . $border_radius . 'px;';
 		$_style_block .= '}';
 	}

@@ -12,7 +12,7 @@ class acf_plugin_ohio {
 
 	function __construct() {
 		$this->settings = array(
-			'version' => '1.0.0',
+			'version' => OHIO_EXTRA_VERSION,
 			'url' => plugin_dir_url( __FILE__ ),
 			'path' => plugin_dir_path( __FILE__ )
 		);

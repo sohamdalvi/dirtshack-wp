@@ -104,6 +104,10 @@ function ohio_pricing_table_func( $atts ) {
 
 	// Wrapper classes
 	$wrapper_classes = '';
+	$badge_size = isset( $badge_size ) ? OhioExtraFilter::string( $badge_size, 'string', 'default' ) : 'default';
+	if ( in_array( $badge_size, array( 'small', 'large' ), true ) ) {
+		$wrapper_classes .= ' -badge-' . $badge_size;
+	}
 
 	$content_classes = '';
 	switch ( $table_alignment ) {

@@ -50,7 +50,25 @@ function ohio_contact_form_sc_map() {
 						'key' => 'outline',
 						'title' => __( 'Outlined', 'ohio-extra' ),
 					),
+					array(
+						'icon' => plugin_dir_url( __FILE__ ) . 'images/wpb_params_032.svg',
+						'key' => 'underline',
+						'title' => __( 'Underlined', 'ohio-extra' ),
+					),
 				)
+			),
+			array(
+				'type' => 'dropdown',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Fields Size', 'ohio-extra' ),
+				'param_name' => 'fields_size',
+				'value' => array(
+					__( 'Default', 'ohio-extra' ) => 'default',
+					__( 'Small', 'ohio-extra' ) => 'small',
+					__( 'Large', 'ohio-extra' ) => 'large',
+				),
+				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
 			),
 			array(
 				'type' => 'ohio_choose_box',
@@ -106,6 +124,19 @@ function ohio_contact_form_sc_map() {
 				'param_name' => 'input_text_typo'
 			),
 			array(
+				'type' => 'ohio_typography',
+				'group' => __( 'Styles', 'ohio-extra' ),
+				'heading' => __( 'Label Typography', 'ohio-extra' ),
+				'param_name' => 'label_typo'
+			),
+			array(
+				'type' => 'ohio_typography',
+				'group' => __( 'Styles', 'ohio-extra' ),
+				'heading' => __( 'Checkbox Text Typography', 'ohio-extra' ),
+				'description' => __( 'Text next to checkboxes and radio buttons, e.g. the consent line.', 'ohio-extra' ),
+				'param_name' => 'checkbox_label_typo'
+			),
+			array(
 				'type' => 'ohio_colorpicker',
 				'group' => __( 'Styles', 'ohio-extra' ),
 				'heading' => __( 'Text Fields Background', 'ohio-extra' ),
@@ -131,6 +162,20 @@ function ohio_contact_form_sc_map() {
 			),
 
 			array(
+				'type' => 'textfield',
+				'group' => __( 'Styles', 'ohio-extra' ),
+				'heading' => __( 'Text Fields Border Width', 'ohio-extra' ),
+				'description' => __( 'Use CSS units, e.g. 2px. Overrides Theme Settings › Forms › Border Width.', 'ohio-extra' ),
+				'param_name' => 'fields_border_width',
+				'dependency' => array(
+					'element' => 'form_style',
+					'value' => array(
+						'outline',
+						'underline'
+					)
+				)
+			),
+			array(
 				'type' => 'ohio_colorpicker',
 				'group' => __( 'Styles', 'ohio-extra' ),
 				'heading' => __( 'Text Fields Border Color', 'ohio-extra' ),
@@ -138,7 +183,8 @@ function ohio_contact_form_sc_map() {
 				'dependency' => array(
 					'element' => 'form_style',
 					'value' => array(
-						'outline'
+						'outline',
+						'underline'
 					)
 				)
 			),
@@ -150,7 +196,8 @@ function ohio_contact_form_sc_map() {
 				'dependency' => array(
 					'element' => 'form_style',
 					'value' => array(
-						'outline'
+						'outline',
+						'underline'
 					)
 				)
 			),

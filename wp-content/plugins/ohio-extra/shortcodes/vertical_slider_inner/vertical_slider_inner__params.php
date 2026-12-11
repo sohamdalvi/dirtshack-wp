@@ -47,7 +47,8 @@ function ohio_vertical_slider_inner_sc_map() {
 					__( 'Default', 'ohio-extra' ) => 'dark',
 					__( 'Inverse', 'ohio-extra' ) => 'light'
 				),
-				'std' => 'none'
+				'std' => 'none',
+				'settings' => array( 'default' => 'none' )
 			),
 			array(
 				'type' => 'textfield',

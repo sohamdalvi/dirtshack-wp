@@ -13,7 +13,7 @@ final class Ohio_Elementor_Support {
      *
      * @var string Minimum PHP version required to run the plugin.
      */
-    const MINIMUM_PHP_VERSION = '7.0';
+    const MINIMUM_PHP_VERSION = '7.4';
 
     /**
      * Instance

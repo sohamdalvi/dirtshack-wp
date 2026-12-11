@@ -146,6 +146,7 @@ function ohio_counter_sc_map() {
 					'value' => 'number_with_icon'
 				),
 				'std' => 'left',
+				'settings' => array( 'default' => 'left' ),
 			),
 			array(
 				'type' => 'dropdown',

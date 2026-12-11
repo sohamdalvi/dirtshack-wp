@@ -105,6 +105,7 @@ function ohio_icon_box_sc_map() {
 					__( 'h6', 'ohio-extra' ) => 'h6',
 				),
 				'std' => 'h5',
+				'settings' => array( 'default' => 'h5' ),
 			),
 			array(
 				'type' => 'textarea',
@@ -287,6 +288,7 @@ function ohio_icon_box_sc_map() {
 				'heading' => __( 'Position', 'ohio-extra' ),
 				'param_name' => 'button_icon_position',
 				'std' => 'left',
+				'settings' => array( 'default' => 'left' ),
 				'value' => array(
 					__( 'Left', 'ohio-extra' ) => 'left',
 					__( 'Right', 'ohio-extra' ) => 'right',

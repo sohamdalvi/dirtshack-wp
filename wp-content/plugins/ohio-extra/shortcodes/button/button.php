@@ -128,6 +128,10 @@ function ohio_button_func( $atts ) {
         $wrapper_classes .= ' -without-text';
     }
 
+	// Icon class: -left / -right next to text, -center when the button has no text
+	$icon_left_class = $link['caption'] ? 'icon -left' : 'icon -center';
+	$icon_right_class = $link['caption'] ? 'icon -right' : 'icon -center';
+
 	// Drop shadow
 	if ( $drop_shadow ) {
 		$wrapper_classes .= ' -with-shadow';

@@ -2,10 +2,8 @@
 /**
  * The template for displaying [vc_column_inner] shortcode.
  *
- * This overrides js_composer/include/templates/shortcodes/vc_column_inner.php to add
- * support for the "Dark Mode Background" option (mirrors the same feature on vc_row,
- * registered in ohio-extra.php and implemented in vc_templates/vc_row.php and
- * vc_templates/vc_column.php).
+ * Ohio Extra override – synced with WPBakery 9.2 (template @version 9.1).
+ * Adds: Dark Mode Background (dark_mode_scheme).
  *
  * This template can be overridden by copying it to yourtheme/vc_templates/vc_column_inner.php.
  *
@@ -26,7 +24,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @var string $css
  * @var string $offset
  * @var string $content - shortcode content
- * @var string $dark_mode_scheme
  * Shortcode class
  * @var WPBakeryShortCode_Vc_Column_Inner $this
  */
@@ -38,8 +35,10 @@ extract( $atts );
 $width = wpb_translateColumnWidthToSpan( $width );
 $width = vc_column_offset_class_merge( $offset, $width );
 
+$responsive_class = wpb_responsive()->params()->get_element_class( $atts );
+$animation_class = $this->getCSSAnimation( $css_animation );
 $css_classes = [
-	$this->getExtraClass( $el_class ) . $this->getCSSAnimation( $css_animation ),
+	$this->getExtraClass( $el_class ) . ( $responsive_class ? '' : $animation_class ),
 	'wpb_column',
 	'vc_column_container',
 	$width,
@@ -61,12 +60,13 @@ if ( 'light' === $dark_mode_scheme ) {
 $wrapper_attributes = [];
 
 $css_class = preg_replace( '/\s+/', ' ', apply_filters( VC_SHORTCODE_CUSTOM_CSS_FILTER_TAG, implode( ' ', array_filter( $css_classes ) ), $this->getSettings()['base'], $atts ) );
+$css_class = preg_replace( '/\s+/', ' ', str_replace( $responsive_class, '', $css_class ) );
 $wrapper_attributes[] = 'class="' . esc_attr( trim( $css_class ) ) . '"';
 if ( ! empty( $el_id ) ) {
 	$wrapper_attributes[] = 'id="' . esc_attr( $el_id ) . '"';
 }
 $output .= '<div ' . implode( ' ', $wrapper_attributes ) . '>';
-$inner_column_class = 'vc_column-inner ' . esc_attr( trim( vc_shortcode_custom_css_class( $css ) ) );
+$inner_column_class = 'vc_column-inner ' . esc_attr( trim( vc_shortcode_custom_css_class( $css ) . ' ' . $responsive_class . ( $responsive_class ? $animation_class : '' ) ) );
 $output .= '<div class="' . trim( $inner_column_class ) . '">';
 $output .= '<div class="wpb_wrapper">';
 $output .= wpb_js_remove_wpautop( $content );

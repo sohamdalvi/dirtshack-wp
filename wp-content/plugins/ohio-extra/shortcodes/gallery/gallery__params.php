@@ -146,6 +146,7 @@ function ohio_gallery_sc_map() {
 					__( 'Image Greyscale', 'ohio-extra' ) => 'greyscale',
 				),
 				'std' => 'none',
+				'settings' => array( 'default' => 'none' ),
 			),
 
 			// Grid
@@ -175,6 +176,7 @@ function ohio_gallery_sc_map() {
 					__( 'Vertical', 'ohio-extra' ) => 'vertical'
 				),
 				'std' => 'horizontal',
+				'settings' => array( 'default' => 'horizontal' ),
 			),
 
 			array(
@@ -191,7 +193,8 @@ function ohio_gallery_sc_map() {
 				'group' => __( 'Grid', 'ohio-extra' ),
 				'heading' => __( 'Grid Items per Row', 'ohio-extra' ),
 				'param_name' => 'columns',
-				'std' => '2-2-1'
+				'std' => '2-2-1',
+				'settings' => array( 'default' => '2-2-1' )
 			),
 
 			// Pagination
@@ -231,6 +234,7 @@ function ohio_gallery_sc_map() {
 					__( 'Load More', 'ohio-extra' ) => 'lazy_button',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -249,6 +253,7 @@ function ohio_gallery_sc_map() {
 					__( 'Text', 'ohio-extra' ) => 'flat',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -267,6 +272,7 @@ function ohio_gallery_sc_map() {
 					__( 'Large', 'ohio-extra' ) => 'large',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(
@@ -285,6 +291,7 @@ function ohio_gallery_sc_map() {
 					__( 'Right', 'ohio-extra' ) => 'right',
 				),
 				'std' => 'simple',
+				'settings' => array( 'default' => 'simple' ),
 				'dependency' => array(
 					'element' => 'use_pagination',
 					'value' => array(

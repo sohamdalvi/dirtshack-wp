@@ -58,6 +58,19 @@ function ohio_badge_sc_map() {
 				),
 			),
 			array(
+				'type' => 'dropdown',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Size', 'ohio-extra' ),
+				'param_name' => 'badge_size',
+				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
+				'value' => array(
+					__( 'Small', 'ohio-extra' ) => 'small',
+					__( 'Default', 'ohio-extra' ) => 'default',
+					__( 'Large', 'ohio-extra' ) => 'large',
+				),
+			),
+			array(
 				'type' => 'textfield',
 				'holder' => 'div class="ohio_heading_VC_gap"',
 				'group' => __( 'General', 'ohio-extra' ),

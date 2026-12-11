@@ -1,18 +1,16 @@
 <?php
 
-add_action( 'rest_api_init', function () {
-    register_rest_route( 'wp/v2', 'ohio_get_widgets', [
-        'methods' => 'GET',
-        'callback' => function() {
-            if ( !defined( 'WIE_PATH' ) ) return __( 'Please enable the Widget Importer & Exporter plugin', 'ohio-extra' );
+/**
+ * Demo export: widgets (needs the Widget Importer & Exporter plugin)
+ * {site}/wp-admin/admin-post.php?action=ohio_export_widgets – logged-in administrators, or the demo builder with the export key
+ */
+ohio_extra_register_demo_export( 'widgets', function () {
+	ohio_extra_demo_export_check();
 
-            require_once( WIE_PATH . '/includes/export.php' );
-            require_once( WIE_PATH . '/includes/widgets.php' );
+	if ( !defined( 'WIE_PATH' ) ) ohio_extra_demo_export_output( __( 'Please enable the Widget Importer & Exporter plugin', 'ohio-extra' ) );
 
-            return wie_generate_export_data();
-        },
-        'permission_callback' => function() {
-            return true;
-        }
-    ]);
-});
+	require_once( WIE_PATH . '/includes/export.php' );
+	require_once( WIE_PATH . '/includes/widgets.php' );
+
+	ohio_extra_demo_export_output( wie_generate_export_data() );
+} );

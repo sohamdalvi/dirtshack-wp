@@ -49,6 +49,20 @@ function ohio_pricing_list_sc_map() {
 					__( 'Yes', 'ohio-extra' ) => '0'
 				)
 			),
+			array(
+				'type' => 'dropdown',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Badge Size', 'ohio-extra' ),
+				'param_name' => 'badge_size',
+				'std' => 'default',
+				'settings' => array( 'default' => 'default' ),
+				'description' => __( 'Size of the badges, tags and labels in this element. Default follows Theme Settings.', 'ohio-extra' ),
+				'value' => array(
+					__( 'Default (Global)', 'ohio-extra' ) => 'default',
+					__( 'Small', 'ohio-extra' ) => 'small',
+					__( 'Large', 'ohio-extra' ) => 'large',
+				),
+			),
 
 			// Styles.
 			array(

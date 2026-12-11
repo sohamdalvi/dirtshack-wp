@@ -46,6 +46,20 @@ class Ohio_Elementor_Badge_Widget extends Ohio_Elementor_Widget_Base {
         );
 
         $this->add_control(
+            'badge_size',
+            [
+                'label' => __( 'Size', 'ohio-extra' ),
+                'type' =>  \Elementor\Controls_Manager::SELECT,
+                'options' => [
+                    'small' => __( 'Small', 'ohio-extra' ),
+                    'default' => __( 'Default', 'ohio-extra' ),
+                    'large' => __( 'Large', 'ohio-extra' ),
+                ],
+                'default' => 'default',
+            ]
+        );
+
+        $this->add_control(
             'alignment',
             [
                 'label' => __( 'Alignment', 'ohio-extra' ),
@@ -276,6 +290,15 @@ class Ohio_Elementor_Badge_Widget extends Ohio_Elementor_Widget_Base {
         switch ( $settings['layout'] ) {
             case 'outlined':
                 $this->addWrapperClass( '-outlined' );
+                break;
+        }
+
+        switch ( $settings['badge_size'] ?? 'default' ) {
+            case 'small':
+                $this->addWrapperClass( '-small' );
+                break;
+            case 'large':
+                $this->addWrapperClass( '-large' );
                 break;
         }
 

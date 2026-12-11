@@ -82,6 +82,7 @@ vc_map( array(
 				__( 'Thick', 'ohio-extra' ) => 'thick'
 			),
 			'std' => 'default',
+			'settings' => array( 'default' => 'default' ),
 		),
 
 		// Icon.

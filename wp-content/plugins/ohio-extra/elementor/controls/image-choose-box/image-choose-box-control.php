@@ -20,10 +20,10 @@ class Ohio_Elementor_Image_Choose_Box_Control extends \Elementor\Control_Choose 
      * @access public
      */
     public function enqueue() {
-        wp_register_style( 'ohio-elementor-image-choose-style',  plugin_dir_url( __FILE__ ) . '/image-choose-box.css');
+        wp_register_style( 'ohio-elementor-image-choose-style',  plugin_dir_url( __FILE__ ) . '/image-choose-box.css', [], OHIO_EXTRA_VERSION );
         wp_enqueue_style( 'ohio-elementor-image-choose-style' );
 
-        wp_register_script( 'ohio-elementor-image-choose-control',  plugin_dir_url( __FILE__ ) . '/image-choose-box.js', [ 'jquery' ], '1.0.0');
+        wp_register_script( 'ohio-elementor-image-choose-control',  plugin_dir_url( __FILE__ ) . '/image-choose-box.js', [ 'jquery' ], OHIO_EXTRA_VERSION );
         wp_enqueue_script( 'ohio-elementor-image-choose-control' );
     }
 

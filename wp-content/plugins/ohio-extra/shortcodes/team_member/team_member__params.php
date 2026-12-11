@@ -167,6 +167,7 @@ function ohio_team_member_sc_map() {
 					__( 'Image Greyscale', 'ohio-extra' ) => 'greyscale',
 				),
 				'std' => 'none',
+				'settings' => array( 'default' => 'none' ),
 			),
 
 			// Link.
