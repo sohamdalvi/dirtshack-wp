@@ -16,6 +16,7 @@
 	$copyright_text_center = OhioOptions::get_global( 'footer_copyright_center' );
 	$footer_background_text = OhioOptions::get( 'page_footer_background_text' );
 	$footer_background_text_align = OhioOptions::get( 'page_footer_background_text_align' );
+	$footer_background_text_scaling = OhioOptions::get( 'page_footer_background_text_scaling', false );
 
 	if ( !$copyright_text_right && !$copyright_text_left ) {
 		$copyright_text_left = '&copy; [ohio_current_year], [ohio_site_name]. ' . esc_html__( 'Made with passion by', 'ohio' ) . ' <a target="_blank" href="https://clbthemes.com/">Colabrio</a>';
@@ -34,6 +35,28 @@
 	}
 	if ( is_active_sidebar( 'ohio-sidebar-footer-4' ) ) { 
 		$footer_widgets_count++; 
+	}
+
+	// Columns layout, e.g. "1/4 + 1/4 + 1/2" – fractions of the 12-column grid. Equal widths if it doesn't fit
+	$footer_columns_layout = OhioOptions::get( 'page_footer_columns_layout', '', false, true );
+	$footer_columns = array_fill( 0, $footer_widgets_count, ( $footer_widgets_count > 0 ) ? intval( 12 / $footer_widgets_count ) : 12 );
+
+	if ( $footer_columns_layout && $footer_widgets_count > 0 ) {
+		$_parts = array_map( 'trim', explode( '+', $footer_columns_layout ) );
+		$_columns = [];
+
+		foreach ( $_parts as $_part ) {
+			if ( ! preg_match( '/^(\d+)\s*\/\s*(\d+)$/', $_part, $_match ) || intval( $_match[2] ) === 0 ) break;
+
+			$_size = 12 * intval( $_match[1] ) / intval( $_match[2] );
+			if ( $_size < 1 || floor( $_size ) != $_size ) break;
+
+			$_columns[] = intval( $_size );
+		}
+
+		if ( count( $_columns ) === count( $_parts ) && count( $_columns ) === $footer_widgets_count && array_sum( $_columns ) <= 12 ) {
+			$footer_columns = $_columns;
+		}
 	}
 
 	$footer_classes = [ 'site-footer' ];
@@ -60,36 +83,21 @@
 	<div class="<?php echo esc_attr( implode( ' ', $page_container_classes ) ); ?>">
 		<div class="widgets vc_row">
 
-			<?php if ( is_active_sidebar( 'ohio-sidebar-footer-1' ) ) : ?>
-				<div class="vc_col-md-<?php echo esc_attr( intval( 12 / $footer_widgets_count ) ); ?> vc_col-sm-6 widgets-column">
-					<ul><?php dynamic_sidebar( 'ohio-sidebar-footer-1' ); ?></ul>
-				</div>
-			<?php endif; ?>
-
-			<?php if ( is_active_sidebar( 'ohio-sidebar-footer-2' ) ) : ?>
-				<div class="vc_col-md-<?php echo esc_attr( intval( 12 / $footer_widgets_count ) ); ?> vc_col-sm-6 widgets-column">
-					<ul><?php dynamic_sidebar( 'ohio-sidebar-footer-2' ); ?></ul>
-				</div>
-			<?php endif; ?>
-
-			<?php if ( is_active_sidebar( 'ohio-sidebar-footer-3' ) ) : ?>
-				<div class="vc_col-md-<?php echo esc_attr( intval( 12 / $footer_widgets_count ) ); ?> vc_col-sm-6 widgets-column">
-					<ul><?php dynamic_sidebar( 'ohio-sidebar-footer-3' ); ?></ul>
-				</div>
-			<?php endif; ?>
-
-			<?php if ( is_active_sidebar( 'ohio-sidebar-footer-4' ) ) : ?>
-				<div class="vc_col-md-<?php echo esc_attr( intval( 12 / $footer_widgets_count ) ); ?> vc_col-sm-6 widgets-column">
-					<ul><?php dynamic_sidebar( 'ohio-sidebar-footer-4' ); ?></ul>
-				</div>
-			<?php endif; ?>
+			<?php $_column_index = 0; ?>
+			<?php for ( $i = 1; $i <= 4; $i++ ) : ?>
+				<?php if ( is_active_sidebar( 'ohio-sidebar-footer-' . $i ) ) : ?>
+					<div class="vc_col-md-<?php echo esc_attr( $footer_columns[ $_column_index++ ] ); ?> vc_col-sm-6 widgets-column">
+						<ul><?php dynamic_sidebar( 'ohio-sidebar-footer-' . $i ); ?></ul>
+					</div>
+				<?php endif; ?>
+			<?php endfor; ?>
 		</div>
 	</div>
 
 	<?php if ( !empty( $footer_background_text ) ) : ?>
 						
 		<div class="<?php echo esc_attr( implode( ' ', $page_container_classes ) ); ?>">
-			<div class="site-footer-text -<?php echo esc_attr( $footer_background_text_align ); ?>">
+			<div class="site-footer-text -<?php echo esc_attr( $footer_background_text_align ); ?><?php echo $footer_background_text_scaling ? ' -scaling' : ''; ?>">
 				<p class="-unspace">
 					<?php echo esc_html( $footer_background_text ); ?>
 				</p>

@@ -9,12 +9,12 @@
 # in via functions.php (dirtshack_fix_ohio_cart_js). That copy must be refreshed
 # whenever Ohio is updated.
 #
-# Usage:  bash repatch-ohio-cart.sh        (run from wp-content/, after updating Ohio)
+# Usage:  bash deploy/repatch-ohio-cart.sh   (from the repo root, after updating Ohio)
 # Run it on BOTH local and live (or run, then deploy.sh --push).
 # =============================================================================
 set -euo pipefail
 
-ROOT="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+ROOT="$( cd "$( dirname "${BASH_SOURCE[0]}" )/../wp-content" && pwd )"
 SRC="$ROOT/themes/ohio/assets/js/woocommerce.min.js"
 DST="$ROOT/themes/ohio-child/assets/js/ohio-woocommerce-jq3fix.js"
 

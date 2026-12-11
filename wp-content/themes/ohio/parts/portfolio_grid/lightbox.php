@@ -92,7 +92,11 @@
             </div>
             <?php if ( $show_description ) : ?>
                 <div class="project-details">
-                    <p>
+                    <?php
+                        // Excerpt Limit: the lightbox is printed outside the widget, so the number of lines is set inline
+                        $lightbox_excerpt_lines = !empty( $project['lightbox_excerpt_lines'] ) ? max( 1, min( 10, intval( $project['lightbox_excerpt_lines'] ) ) ) : 0;
+                    ?>
+                    <p<?php if ( $lightbox_excerpt_lines ) echo ' class="-text-trim" style="--clb-text-trim-lines: ' . esc_attr( $lightbox_excerpt_lines ) . ';"'; ?>>
                         <?php $project['short_lightbox_description'] = strip_tags( $project['short_lightbox_description'] ); ?>
                         <?php echo wp_kses( $project['short_lightbox_description'], 'post' ); ?>
                     </p>

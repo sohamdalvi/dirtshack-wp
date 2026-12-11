@@ -95,8 +95,8 @@ wp_reset_query();
         <div class="project-slider -slider-fs<?php if ( ! $is_slider ) { echo esc_attr( ' -single' ); } if ( $pagination_type == 'boxed' ) echo esc_attr( ' -with-boxed-pagination' ); ?>" <?php echo $is_slider ? 'data-portfolio-grid-slider' : '' ?> data-slider-navigation="<?php echo esc_attr( $navigation ); ?>" data-slider-loop="<?php echo esc_attr( $loop ); ?>" data-slider-autoplay="<?php echo esc_attr( $autoplay ); ?>" data-slider-autoplay-time="<?php echo esc_attr( $autoplayTimeout ); ?>" <?php echo esc_attr( $slider_pagination_data ); ?>>
             <?php if ( $video_cover && isset( $project['video']['link'] ) && !empty( $project['video']['link'] ) ) : ?>
                 <div <?php echo esc_attr( $paralax_bg_attr ); ?>>
-                    <div class="video-holder <?php echo esc_attr( $image_scroll_effect == 'parallax' ? 'parallax-bg' : '' ); ?><?php if ( $video_cover_fit ) { echo esc_attr( ' -cover' ); } ?>">
-                        <iframe src="<?php echo esc_url( $project['video']['link'] ); ?>" frameborder="0"/></iframe>
+                    <div class="video-holder <?php echo esc_attr( $image_scroll_effect == 'parallax' ? 'parallax-bg' : '' ); ?><?php if ( $video_cover_fit ) { echo esc_attr( ' -cover' ); } ?><?php if ( OhioOptions::get( 'project_video_type' ) == 'custom' ) { echo esc_attr( ' -custom' ); } ?>">
+                        <?php get_template_part( 'parts/portfolio/components/video_cover' ); ?>
                         <div class="overlay"></div>
                     </div>
                 </div>

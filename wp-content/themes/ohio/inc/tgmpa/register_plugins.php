@@ -8,7 +8,7 @@ function ohio_register_plugins() {
 			'slug' => 'js_composer',
 			'source' => 'https://plugins.clbthemes.com/js_composer.zip',
 			'required' => true,
-			'version' => '9.0.1',
+			'version' => '9.2',
 			'force_activation' => false,
 			'force_deactivation' => false
 		),
@@ -17,7 +17,7 @@ function ohio_register_plugins() {
 			'slug' => 'advanced-custom-fields-pro',
 			'source' => 'https://plugins.clbthemes.com/advanced-custom-fields-pro.zip',
 			'required' => true,
-			'version' => '6.8.10',
+			'version' => '6.8.13',
 			'force_activation' => false,
 			'force_deactivation' => false
 		),
@@ -43,27 +43,27 @@ function ohio_register_plugins() {
 		array(
 			'name' => 'Ohio Portfolio',
 			'slug' => 'ohio-portfolio',
-			'source' => 'https://plugins.clbthemes.com/ohio-portfolio-v113.zip',
+			'source' => 'https://plugins.clbthemes.com/ohio-portfolio-v114.zip',
 			'required' => true,
-			'version' => '1.1.3',
+			'version' => '1.1.4',
 			'force_activation' => false,
 			'force_deactivation' => false
 		),
 		array(
 			'name' => 'Ohio Extra',
 			'slug' => 'ohio-extra',
-			'source' => 'https://plugins.clbthemes.com/ohio-extra-v381.zip',
+			'source' => 'https://plugins.clbthemes.com/ohio-extra-v39.zip',
 			'required' => true,
-			'version' => '3.8.1',
+			'version' => '3.9',
 			'force_activation' => false,
 			'force_deactivation' => false
 		),
 		array(
 			'name' => 'Ohio Importer',
 			'slug' => 'ohio-importer',
-			'source' => 'https://plugins.clbthemes.com/ohio-importer-v138.zip',
+			'source' => 'https://plugins.clbthemes.com/ohio-importer-v140.zip',
 			'required' => true,
-			'version' => '1.3.8',
+			'version' => '1.4.0',
 			'force_activation' => false,
 			'force_deactivation' => false
 		),

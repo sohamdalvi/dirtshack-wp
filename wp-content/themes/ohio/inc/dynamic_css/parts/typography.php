@@ -8,12 +8,7 @@
         ## 1. Body Typography
         ## 2. Headings Typography
         ## 3. Subtitles Typography
-        ## 4. H1 Tag Typography
-        ## 5. H2 Tag Typography
-        ## 6. H3 Tag Typography
-        ## 7. H4 Tag Typography
-        ## 8. H5 Tag Typography
-        ## 9. H6 Tag Typography
+        ## 4–9. H1–H6 Tag Typography
 
 	# Adaptive Fonts
 		## 10. Body Adaptive Typography
@@ -67,52 +62,51 @@ OhioBuffer::append_typography_to_variables_css_buffer( '--clb-title', OhioHelper
 $subtitles_typo = OhioOptions::get_global( 'page_subtitles_typo' );
 OhioBuffer::append_typography_to_variables_css_buffer( '--clb-subtitle', OhioHelper::parse_acf_typo( $subtitles_typo ) );
 
-## 4. H1 Tag Typography
-$titles_h1_typo = OhioOptions::get_global( 'page_headings_typo_h1' );
-if ( $titles_h1_typo ) {
-	$_selector = 'h1';
-	$_css = OhioHelper::parse_acf_typo_to_css( $titles_h1_typo );
-	OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
-}
+## 4–9. H1–H6 Tag Typography
+// Font size is passed through the tag's own CSS variable instead of a plain
+// "font-size" rule, so the fluid clamp() in the stylesheet keeps working:
+// font-size: clamp(var(--clb-hN-font-size-min), var(--clb-hN-clamp-size), var(--clb-hN-font-size))
+// The variables are scoped to the tag (not :root), so H2–H5 sizes that are
+// calculated from H1 and widgets using these variables stay untouched.
+// The "-min" variable is redeclared because custom properties are resolved
+// where they are declared – keep ratios in sync with _css-variables.scss.
+// Adaptive Fonts (below) still override with plain font-size per breakpoint.
+$titles_tags_min_ratio = [
+	'h1' => 0.706,
+	'h2' => 0.675,
+	'h3' => 0.732,
+	'h4' => 0.88,
+	'h5' => 0.921,
+	'h6' => false, // H6 is not fluid
+];
 
-## 5. H2 Tag Typography
-$titles_h2_typo = OhioOptions::get_global( 'page_headings_typo_h2' );
-if ( $titles_h2_typo ) {
-	$_selector = 'h2';
-	$_css = OhioHelper::parse_acf_typo_to_css( $titles_h2_typo );
-	OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
-}
+foreach ( $titles_tags_min_ratio as $_tag => $_min_ratio ) {
+	$_typo = OhioOptions::get_global( 'page_headings_typo_' . $_tag );
+	if ( ! $_typo ) {
+		continue;
+	}
 
-## 6. H3 Tag Typography
-$titles_h3_typo = OhioOptions::get_global( 'page_headings_typo_h3' );
-if ( $titles_h3_typo ) {
-	$_selector = 'h3';
-	$_css = OhioHelper::parse_acf_typo_to_css( $titles_h3_typo );
-	OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
-}
+	$_parsed = OhioHelper::parse_acf_typo( $_typo );
+	$_css = '';
 
-## 7. H4 Tag Typography
-$titles_h4_typo = OhioOptions::get_global( 'page_headings_typo_h4' );
-if ( $titles_h4_typo ) {
-	$_selector = 'h4';
-	$_css = OhioHelper::parse_acf_typo_to_css( $titles_h4_typo );
-	OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
-}
+	if ( isset( $_parsed['font-size'] ) ) {
+		$_size = trim( $_parsed['font-size'] );
+		if ( is_numeric( $_size ) ) {
+			$_size .= 'px';
+		}
+		unset( $_parsed['font-size'] );
 
-## 8. H5 Tag Typography
-$titles_h5_typo = OhioOptions::get_global( 'page_headings_typo_h5' );
-if ( $titles_h5_typo ) {
-	$_selector = 'h5';
-	$_css = OhioHelper::parse_acf_typo_to_css( $titles_h5_typo );
-	OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
-}
+		$_css .= '--clb-' . $_tag . '-font-size:' . $_size . ';';
+		if ( $_min_ratio ) {
+			$_css .= '--clb-' . $_tag . '-font-size-min:calc(var(--clb-' . $_tag . '-font-size) * ' . $_min_ratio . ');';
+		}
+	}
 
-## 9. H6 Tag Typography
-$titles_h6_typo = OhioOptions::get_global( 'page_headings_typo_h6' );
-if ( $titles_h6_typo ) {
-	$_selector = 'h6';
-	$_css = OhioHelper::parse_acf_typo_to_css( $titles_h6_typo );
-	OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
+	foreach ( $_parsed as $_property => $_value ) {
+		$_css .= $_property . ':' . $_value . ';';
+	}
+
+	OhioBuffer::pack_dynamic_css_to_buffer( $_tag, $_css );
 }
 
 

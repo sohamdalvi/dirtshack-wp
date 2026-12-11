@@ -515,26 +515,31 @@
 
             });
         } else {
-            // Grid layouts (type_4 / type_4_reverse) keep their grid on tablets – never turn them into a slider
-            singleProductGallery = singleProductGallery.filter(function(){
-                return !$(this).closest('.grid-gallery').length;
+            singleProductGallery.each(function(){
+                var gallery = $(this);
+                var gridLayout = gallery.closest('.grid-gallery');
+
+                // Sticky and split layouts become a slider on tablets and mobile devices.
+                // Grid layouts (type_4 / type_4_reverse) keep their grid on tablets and turn
+                // into a slider on mobile devices only when the "Mobile Slider" option is enabled.
+                var sliderBreakpoint = 1180;
+
+                if (gridLayout.length) {
+                    sliderBreakpoint = gridLayout.is('[data-mobile-slider]') ? 768 : 0;
+                }
+
+                if ($(window).width() <= sliderBreakpoint) {
+                    gallery.clbSlider({
+                        dots: false,
+                        drag: true,
+                        navBtn: true
+                    });
+                } else {
+                    setTimeout(function(){
+                        gallery.clbSlider('destroy');
+                    }, 400);
+                }
             });
-
-            if (!singleProductGallery.length) {
-                return;
-            }
-
-            if ($(window).width() <= 1180) {
-                singleProductGallery.clbSlider({
-                    dots: false,
-                    drag: true,
-                    navBtn: true
-                });
-            } else {
-                setTimeout(function(){
-                    singleProductGallery.clbSlider('destroy');
-                }, 400);
-            }
         }
     }
 

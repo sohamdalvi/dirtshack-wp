@@ -6,32 +6,34 @@
 
     # General
         ## 1. Primary Color
-        ## 2. Primary Fill Color
+        ## 2. Surface Color (Theme Options field: global_page_backgrounds_color)
         ## 3. Badge Fill Color
-        ## 4. Overlay Color
-        ## 5. Highlight Color
-        ## 6. Lines & Dividers Color
-        ## 7. Links Color
-        ## 8. Links Color (Hover)
-        ## 9. Corner Radius
-        ## 10. Grid Corner Radius
-        ## 11. Grid Gutters
+        ## 4. Badge Corner Radius
+        ## 5. Badge Size
+        ## 6. Overlay Color
+        ## 7. Highlight Color
+        ## 8. Lines & Dividers Color
+        ## 9. Links Color
+        ## 10. Links Color (Hover)
+        ## 11. Corner Radius
+        ## 12. Grid Corner Radius
+        ## 13. Column Padding (Theme Options field: global_page_grid_gutter)
 
     # Buttons
-        ## 12. Button Fill Color
-        ## 13. Button Fill Color (Hover)
-        ## 14. Button Corner Radius
-        ## 15. Button Border Width
-        ## 16. Button Height
+        ## 14. Button Fill Color
+        ## 15. Button Fill Color (Hover)
+        ## 16. Button Corner Radius
+        ## 17. Button Border Width
+        ## 18. Button Height
 
     # Forms
-        ## 17. Form Corner Radius
-        ## 18. Form Border Width
-        ## 19. Text Fields Height
+        ## 19. Form Corner Radius
+        ## 20. Form Border Width
+        ## 21. Text Fields Height
 
     # Color Mode
-        ## 20. Dark Mode Fill Color
-        ## 21. Dark Mode Text Color
+        ## 22. Dark Mode Fill Color
+        ## 23. Dark Mode Text Color
 */
 
 
@@ -51,37 +53,52 @@ if ( $brand_color ) {
     OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
 }
 
-## 2. Primary Fill Color
+## 2. Surface Color (Theme Options field: global_page_backgrounds_color)
 $fill_color = OhioOptions::get_global( 'page_backgrounds_color' );
 if ( $fill_color ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-color-fill', $fill_color );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-color-surface', $fill_color );
 }
 
 ## 3. Badge Fill Color
 $badge_fill_color = OhioOptions::get_global( 'page_badge_fill_color' );
 if ( $badge_fill_color ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-color-badge-fill', $badge_fill_color );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-color-badge', $badge_fill_color );
 }
 
-## 4. Overlay Color
+## 4. Badge Corner Radius
+$badge_corners = OhioOptions::get_global( 'page_badge_corners' );
+if ( $badge_corners ) {
+    OhioBuffer::append_to_variables_css_buffer( '--clb-radius-badge', $badge_corners );
+}
+
+## 5. Badge Size
+$badge_size = OhioOptions::get_global( 'page_badge_size' );
+if ( in_array( $badge_size, [ 'small', 'large' ], true ) ) {
+    $badge_suffix = ( $badge_size === 'small' ) ? 'sm' : 'lg';
+    OhioBuffer::append_to_variables_css_buffer( '--clb-badge-height', 'var(--clb-badge-height-' . $badge_suffix . ')' );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-badge-padding', 'var(--clb-badge-padding-' . $badge_suffix . ')' );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-badge-font-size', 'var(--clb-badge-font-size-' . $badge_suffix . ')' );
+}
+
+## 6. Overlay Color
 $overlay_color = OhioOptions::get_global( 'page_overlay_color' );
 if ( $overlay_color ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-color-overlay', $overlay_color );
 }
 
-## 5. Highlight Color
+## 7. Highlight Color
 $selection_color = OhioOptions::get_global( 'page_selection_color' );
 if ( $selection_color ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-color-selection', $selection_color );
 }
 
-## 6. Lines & Dividers Color
+## 8. Lines & Dividers Color
 $borders_color = OhioOptions::get_global( 'page_borders_color' );
 if ( $borders_color ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-color-border', $borders_color );
 }
 
-## 7. Links Color
+## 9. Links Color
 $links_color = OhioOptions::get_global( 'page_links_color' );
 if ( $links_color ) {
     $_selector = [
@@ -97,94 +114,94 @@ if ( $links_color ) {
     OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
 }
 
-## 8. Links Color (Hover)
+## 10. Links Color (Hover)
 $links_hover_color = OhioOptions::get_global( 'page_links_hover_color' );
 if ( $links_hover_color ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-color-link-hover', $links_hover_color );
 }
 
-## 9. Corner Radius
+## 11. Corner Radius
 $container_corners = OhioOptions::get_global( 'page_container_corners' );
 if ( $container_corners ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-border-radius', $container_corners );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-radius-container', $container_corners );
 }
 
-## 10. Grid Corner Radius
+## 12. Grid Corner Radius
 $grid_corners = OhioOptions::get_global( 'page_grid_corners' );
 if ( $grid_corners ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-grid-border-radius', $grid_corners );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-radius-grid', $grid_corners );
 }
 
-## 11. Grid Gutters
+## 13. Column Padding (Theme Options field: global_page_grid_gutter)
 $grid_gutter = OhioOptions::get_global( 'page_grid_gutter' );
 if ( $grid_gutter ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-grid-gutter', $grid_gutter );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-space-column-padding', $grid_gutter );
 }
 
 
 # Buttons
 
-## 12. Button Fill Color
+## 14. Button Fill Color
 $buttons_color = OhioOptions::get_global( 'page_buttons_color' );
 if ( $buttons_color ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-color-button', $buttons_color );
 }
 
-## 13. Button Fill Color (Hover)
+## 15. Button Fill Color (Hover)
 $buttons_hover_color = OhioOptions::get_global( 'page_buttons_hover_color' );
 if ( $buttons_hover_color ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-color-button-hover', $buttons_hover_color );
 }
 
-## 14. Button Corner Radius
+## 16. Button Corner Radius
 $buttons_corners = OhioOptions::get_global( 'page_buttons_corners' );
 if ( $buttons_corners ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-button-border-radius', $buttons_corners );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-radius-button', $buttons_corners );
 }
 
-## 15. Button Border Width
+## 17. Button Border Width
 $buttons_border_width = OhioOptions::get_global( 'page_buttons_border_width' );
 if ( $buttons_border_width ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-button-border-width', $buttons_border_width );
 }
 
-## 16. Button Height
+## 18. Button Height
 $buttons_height = OhioOptions::get_global( 'page_buttons_height' );
 if ( $buttons_height ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-button-height', $buttons_height );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-size-button', $buttons_height );
 }
 
 
 # Forms
 
-## 17. Form Corner Radius
+## 19. Form Corner Radius
 $forms_corners = OhioOptions::get_global( 'page_forms_corners' );
 if ( $forms_corners ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-text-field-border-radius', $forms_corners );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-radius-field', $forms_corners );
 }
 
-## 18. Form Border Width
+## 20. Form Border Width
 $forms_border_width = OhioOptions::get_global( 'page_forms_border_width' );
 if ( $forms_border_width ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-text-field-border-width', $forms_border_width );
 }
 
-## 19. Text Fields Height
+## 21. Text Fields Height
 $forms_height = OhioOptions::get_global( 'page_forms_height' );
 if ( $forms_height ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-text-field-height', $forms_height );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-size-field', $forms_height );
 }
 
 
 # Color Mode
 
-## 20. Dark Mode Fill Color
+## 22. Dark Mode Fill Color
 $dark_mode_fill_color = OhioOptions::get_global( 'page_dark_mode_background_color' );
 if ( $dark_mode_fill_color ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-color-fill-dark-mode', $dark_mode_fill_color );
 }
 
-## 21. Dark Mode Text Color
+## 23. Dark Mode Text Color
 $dark_mode_text_color = OhioOptions::get_global( 'page_dark_mode_text_color' );
 if ( $dark_mode_text_color ) {
     OhioBuffer::append_to_variables_css_buffer( '--clb-color-white-dark-mode', $dark_mode_text_color );

@@ -15,7 +15,7 @@ if ( $video_type == 'custom' ) {
     $video_autoplay = OhioOptions::get( 'project_video_autoplay' );
     $video_muted = OhioOptions::get( 'project_video_muted' );
     $video_controls = OhioOptions::get( 'project_video_controls' );
-    $video_loop = OhioOptions::get( 'project_video_controls' );
+    $video_loop = OhioOptions::get( 'project_video_loop' );
 
     if ( $video_autoplay ) {
         $video_params .= ' autoplay=autoplay';

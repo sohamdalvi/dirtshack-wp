@@ -95,8 +95,8 @@ wp_reset_query();
 
             <?php if ( $video_cover && isset( $project['video']['link'] ) && !empty( $project['video']['link'] ) ) : ?>
                 <div <?php echo esc_attr( $paralax_bg_attr ); ?>>
-                    <div class="video-holder<?php echo esc_attr( $image_scroll_effect == 'parallax' ? ' parallax-bg' : '' ); ?><?php if ( $video_cover_fit ) { echo esc_attr( ' -cover' ); } ?>">
-                        <iframe src="<?php echo esc_url( $project['video']['link'] ); ?>" frameborder="0"/></iframe>
+                    <div class="video-holder<?php echo esc_attr( $image_scroll_effect == 'parallax' ? ' parallax-bg' : '' ); ?><?php if ( $video_cover_fit ) { echo esc_attr( ' -cover' ); } ?><?php if ( OhioOptions::get( 'project_video_type' ) == 'custom' ) { echo esc_attr( ' -custom' ); } ?>">
+                        <?php get_template_part( 'parts/portfolio/components/video_cover' ); ?>
                         <div class="overlay"></div>
                     </div>
                 </div>

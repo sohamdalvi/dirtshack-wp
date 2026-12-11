@@ -1565,6 +1565,49 @@
 		});
 
 
+		/* Custom VC Process Steps */
+		window.VcOhioBackendTtaProcessStepsView = VcBackendTtaViewInterface.extend({
+			sortableSelector: "> .vc_tta-panel:not(.vc_tta-section-append)",
+			sortableSelectorCancel: ".vc-non-draggable",
+			sortableUpdateModelIdSelector: "data-model-id",
+			defaultSectionTitle: "Step",
+			render: function() {
+				return window.VcOhioBackendTtaProcessStepsView.__super__.render.call(this), this.$navigation = this.$content, this.$sortable = this.$content, vc_user_access().shortcodeAll("vc_tta_section") || this.$content.find(".vc_tta-section-append").hide(), this
+			},
+			removeSection: function(model) {
+				var $viewTab, $nextTab, tabIsActive;
+				$viewTab = this.findSection(model.get("id")), tabIsActive = $viewTab.hasClass(this.activeClass), tabIsActive && ($nextTab = this.getNextTab($viewTab), $nextTab.addClass(this.activeClass))
+			},
+			addSection: function(prepend) {
+				var newTabTitle, params, shortcode;
+				return newTabTitle = this.defaultSectionTitle, params = {
+					shortcode: "ohio_process_steps_inner",
+					params: {
+						title: newTabTitle
+					},
+					parent_id: this.model.get("id"),
+					order: _.isBoolean(prepend) && prepend ? vc.add_element_block_view.getFirstPositionIndex() : vc.shortcodes.getNextOrder(),
+					prepend: prepend
+				}, shortcode = vc.shortcodes.create(params)
+			},
+			addShortcode: function(view) {
+				var beforeShortcode;
+				beforeShortcode = _.last(vc.shortcodes.filter(function(shortcode) {
+					return shortcode.get("parent_id") === this.get("parent_id") && parseFloat(shortcode.get("order")) < parseFloat(this.get("order"))
+				}, view.model)), beforeShortcode ? view.render().$el.insertAfter("[data-model-id=" + beforeShortcode.id + "]") : this.$content.prepend(view.render().el)
+			},
+			findNavigationTab: function(modelId) {
+				return this.$navigation.children('[data-model-id="' + modelId + '"]')
+			},
+			notifySectionChanged: function(model) {
+				var title = model.getParam("title");
+				if (_.isString(title) && title.length) {
+					this.findNavigationTab(model.get("id")).find("[data-vc-target] > span").text(decodeHTMLEntities(title))
+				}
+			}
+		});
+
+
 		/* Custom Carousel Inner */
 		window.VcOhioBackendTtaSliderView = window.VcBackendTtaViewInterface.extend({
 			sortableSelector: "> [data-vc-tab]",

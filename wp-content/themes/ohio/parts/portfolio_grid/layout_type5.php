@@ -1,6 +1,9 @@
 <?php
 $project = OhioHelper::get_storage_item_data();
 
+// Title HTML tag (H1–H6 or div), set by the Recent Projects element
+$headline_tag = ( isset( $project['title_tag'] ) && in_array( $project['title_tag'], array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div' ), true ) ) ? $project['title_tag'] : 'h3';
+
 $featured_video = $project['video']['link'] ?? null;
 
 if ( $featured_video ) {
@@ -100,12 +103,12 @@ if ( $project['tilt_effect'] ) {
                 <a class="project-title -undash -unlink" href="<?php echo esc_url( $project['url'] ); ?>"<?php if ( $project['external'] ) {
                     echo ' target="_blank"';
                 } ?>>
-                    <h3 class="headline <?php if ( isset( $title_class ) ) echo esc_attr( $title_class ); ?>"><?php echo esc_html( $project['title'] ); ?></h3>
+                    <<?php echo $headline_tag; ?> class="headline <?php if ( isset( $title_class ) ) echo esc_attr( $title_class ); ?>"><?php echo esc_html( $project['title'] ); ?></<?php echo $headline_tag; ?>>
                 </a>
 
                 <?php if ( $project['excerpt_visible'] ) : ?>
                     <div class="project-details">
-                        <p><?php echo esc_html( $project['short_description'] ); ?></p>
+                        <p<?php if ( !empty( $project['excerpt_limit'] ) ) echo ' class="-text-trim"'; ?>><?php echo esc_html( $project['short_description'] ); ?></p>
                     </div>
                 <?php endif; ?>
 

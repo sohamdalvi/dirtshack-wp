@@ -1,6 +1,11 @@
 <?php
 $ohio_inc_directory = get_template_directory() . '/inc/';
 
+// Parent theme version, used to bust browser/CDN caches for theme assets after updates
+if ( ! defined( 'OHIO_THEME_VERSION' ) ) {
+    define( 'OHIO_THEME_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
+}
+
 // Init
 require_once $ohio_inc_directory . 'init/theme.php'; // theme init
 require_once $ohio_inc_directory . 'init/customizer.php'; // customizer

@@ -42,9 +42,14 @@
         </p>
         <div class="contact-form">
             <?php if ( $form_id ) : ?>
+                <?php
+                    // Contained subscribe form (<div class="subscribe-form -contained">) uses the small filled button
+                    $form_markup = (string) get_post_meta( intval( $form_id ), '_form', true );
+                    $button_class = preg_match( '/subscribe-form[^"\']*\s-contained\b/', $form_markup ) ? ' -default -small' : '';
+                ?>
                 <?php echo do_shortcode('[contact-form-7 id="' . esc_attr( $form_id ) . '"]' ); ?>
                 <div class="hidden" data-button-contact="true">
-                    <button class="button" data-button-loading="true"></button>
+                    <button class="button<?php echo esc_attr( $button_class ); ?>" data-button-loading="true"></button>
                 </div>
             <?php endif; ?>
         </div>

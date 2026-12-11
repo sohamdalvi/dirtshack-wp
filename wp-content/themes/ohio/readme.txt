@@ -26,6 +26,73 @@ You can change or remove it from "Ohio Theme > Theme Settings > General";
 
 # Release notes
 
+## [Ver 3.9] – Dec 10, 2026
+
+### Fixed
+- Minor style fixes and improvements;
+- Compatibility of WPBakery template overrides with WPBakery 9.2;
+- Wrap Container Width and Side Gaps from Theme Settings not applying on pages with side elements;
+- Slider issues: resizing, scrolling past the last slide without loop, skipping slides on trackpad scroll, text visible during transitions, navigation showing for a single slide and bullets offset with the header spacer;
+- Self-hosted project cover video in slider layouts ignoring Autoplay, Muted, Loop and Controls;
+- Large buttons collapsing while a form is submitting;
+- Icon alignment in icon-only buttons;
+- Icon Size not applying to Custom HTML icons in Elementor widgets;
+- Contact Form Text Typography also styling field labels;
+- Stretched sections, side element container width and Counter wrapping;
+- Grid border radius inheritance;
+
+### Added
+- New Branding Studio template (Demo 37);
+- New Consulting Agency template (Demo 38);
+- New Trusted By element with avatars, sizes and outline styles;
+- New Process Steps element with hover effects, a closed-by-default option and content transitions;
+- Footer Display Text Scaling and Fit to Width options (Background Text options renamed to Display Text);
+- Footer Columns Layout option for custom column widths (e.g. 1/4 + 1/4 + 1/2);
+- Side Gaps option now also applies to the wrap container on desktop;
+- Underlined form type, global Forms Type option and form field sizes;
+- Contained and Contained Outlined styles for subscribe forms in Contact Form;
+- Label and Checkbox Text typography options for Contact Form;
+- Divided layout, Description option and icon background color for Accordion;
+- Badge Corner Radius and Badge Size options in Theme Settings;
+- Badge Size option for Badge, Blog Posts, Portfolio Projects, Pricing Table and Pricing List;
+- Border Position (Top, Middle, Bottom) and divider Border Color options for Simple and Wide Blog Posts layouts;
+- Image Width option for the Wide Blog Posts layout;
+- Excerpt Limit and Excerpt Lines Limit options for Portfolio Projects, Blog Posts and the portfolio lightbox;
+- Title HTML Tag option for Portfolio Projects slider layouts;
+
+### Updated
+- Ohio Extra plugin to the 3.9 version;
+- Ohio Importer plugin to the 1.4.0 version;
+
+---------------------------
+
+## [Ver 3.8.2] – Nov 23, 2026
+
+### Fixed
+- Minor style fixes and improvements;
+- Compatibility with WooCommerce 11.3;
+- Uneven gaps between items in Marquee;
+- H1–H6 Tag Typography font size disabling fluid heading sizes;
+- Figma source file links in the theme dashboard;
+- PHP Memory Limit check in System Status flagging unlimited (-1) and G/K values;
+- System Status warning on Demo Import;
+- Improved security for demo export tools and lazy load requests;
+
+### Added
+- Option to load Google Fonts locally (GDPR), with its status in System Status;
+- Mobile Slider option for Grid Gallery product layouts;
+- Figma source files button in the dashboard header;
+
+### Updated
+- Ohio Extra plugin to the 3.8.2 version;
+- Ohio Importer plugin to the 1.3.9 version;
+- Ohio Portfolio plugin to the 1.1.4 version;
+
+### Notes
+- Ohio now requires PHP 7.4 or higher;
+
+---------------------------
+
 ## [Ver 3.8.1] – Nov 02, 2026
 
 ### Fixed

@@ -8,6 +8,9 @@
  * "Rider Stories" tab with a carousel of the posts. Each post's embed loads as
  * its card scrolls into view (assets/js/instagram-posts.js).
  *
+ * Stories and highlights are accepted too. Instagram doesn't embed them, so they show
+ * as link cards. Stories expire after 24 hours, so their cards may go dead later.
+ *
  * @package ohio-child
  */
 
@@ -46,7 +49,7 @@ function dirtshack_ig_product_field() {
  * @return string HTML (escaped here).
  */
 function dirtshack_ig_field_status( $saved ) {
-	$parts   = array( esc_html__( 'Instagram post or reel links, or YouTube links, one per line. They show in the "Rider Stories" tab on the product page.', 'ohio-child' ) );
+	$parts   = array( esc_html__( 'Instagram post, reel, story or highlight links, or YouTube links, one per line. They show in the "Rider Stories" tab on the product page. Instagram stories expire after 24 hours, but the link stays here until you remove it.', 'ohio-child' ) );
 	$lines   = dirtshack_ig_split( $saved );
 	$skipped = array();
 	foreach ( $lines as $line ) {
@@ -56,11 +59,11 @@ function dirtshack_ig_field_status( $saved ) {
 	}
 	$count = count( $lines ) - count( $skipped );
 	if ( $count > 0 ) {
-		/* translators: %d: number of posts */
-		$parts[] = '<strong>' . esc_html( sprintf( _n( '%d post showing on the product page.', '%d posts showing on the product page.', $count, 'ohio-child' ), $count ) ) . '</strong>';
+		/* translators: %d: number of rider stories */
+		$parts[] = '<strong>' . esc_html( sprintf( _n( '%d item showing on the product page.', '%d items showing on the product page.', $count, 'ohio-child' ), $count ) ) . '</strong>';
 	}
 	if ( $skipped ) {
-		$parts[] = '<strong>' . esc_html__( 'Not an Instagram post link, so not shown:', 'ohio-child' ) . '</strong> ' . implode( ', ', $skipped );
+		$parts[] = '<strong>' . esc_html__( 'Not an Instagram or YouTube link, so not shown:', 'ohio-child' ) . '</strong> ' . implode( ', ', $skipped );
 	}
 	return implode( '<br>', $parts );
 }
@@ -108,16 +111,24 @@ function dirtshack_ig_split( $text ) {
 }
 
 /**
- * The main address of an Instagram post, reel or IGTV link, or '' if it isn't one.
- * Pasted variants are accepted and reduced to the post itself: with or without
- * "https://", with a tracking "?igsh=" part, or a link to one comment
- * (…/p/ID/c/COMMENT_ID/), which becomes https://www.instagram.com/p/ID/.
+ * The main address of an Instagram link or YouTube link, or '' if it isn't one.
+ * Instagram post, reel, IGTV, story and highlight links are accepted. Pasted
+ * variants are reduced to the item itself: with or without "https://", with a
+ * tracking "?igsh=" part, or a link to one comment (…/p/ID/c/COMMENT_ID/), which
+ * becomes https://www.instagram.com/p/ID/.
  *
  * @param string $url Candidate link.
  * @return string
  */
 function dirtshack_ig_canonical( $url ) {
 	$url = trim( (string) $url );
+	// Highlights first: "stories/highlights/ID" would otherwise match the username form below.
+	if ( 1 === preg_match( '#^(?:https://)?(?:www\.)?instagram\.com/stories/highlights/([0-9]+)(?:[/?\#].*)?$#i', $url, $m ) ) {
+		return 'https://www.instagram.com/stories/highlights/' . $m[1] . '/';
+	}
+	if ( 1 === preg_match( '#^(?:https://)?(?:www\.)?instagram\.com/stories/([A-Za-z0-9._]+)/([0-9]+)(?:[/?\#].*)?$#i', $url, $m ) ) {
+		return 'https://www.instagram.com/stories/' . $m[1] . '/' . $m[2] . '/';
+	}
 	if ( 1 === preg_match( '#^(?:https://)?(?:www\.)?instagram\.com/(p|reel|tv)/([A-Za-z0-9_-]+)(?:[/?\#].*)?$#i', $url, $m ) ) {
 		return 'https://www.instagram.com/' . strtolower( $m[1] ) . '/' . $m[2] . '/';
 	}
@@ -223,6 +234,13 @@ function dirtshack_rider_tab_content() {
 			echo '<a class="ds-rs__link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Watch on YouTube', 'ohio-child' ) . '</a></div>';
 			continue;
 		}
+		if ( ! preg_match( '#/(p|reel|tv)/#', $url ) ) {
+			// Story or highlight: Instagram doesn't embed these, so show a link card instead.
+			$label = false !== strpos( $url, '/stories/highlights/' ) ? __( 'View the highlight on Instagram', 'ohio-child' ) : __( 'View the story on Instagram', 'ohio-child' );
+			echo '<div class="ds-rs__slide" role="listitem"><div class="ds-rs__story" aria-hidden="true">' . esc_html__( 'Instagram', 'ohio-child' ) . '</div>';
+			echo '<a class="ds-rs__link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $label ) . '</a></div>';
+			continue;
+		}
 		$label = preg_match( '#/(reel|tv)/#', $url ) ? __( 'Watch the reel on Instagram', 'ohio-child' ) : __( 'View the post on Instagram', 'ohio-child' );
 		echo '<div class="ds-rs__slide" role="listitem"><div class="ds-rs__embed" data-permalink="' . esc_url( $url ) . '"></div>';
 		echo '<a class="ds-rs__link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $label ) . '</a></div>';
@@ -236,6 +254,7 @@ function dirtshack_rider_tab_content() {
 	.ds-rs__slide{flex:0 0 min(340px,85vw);scroll-snap-align:start;min-width:0}
 	.ds-rs__embed{min-height:420px}
 	.ds-rs__embed blockquote.instagram-media{margin:0 auto!important;max-width:100%!important;min-width:0!important;width:100%!important}
+	.ds-rs__story{display:flex;align-items:center;justify-content:center;min-height:420px;border:1px solid rgba(127,127,127,.3);border-radius:12px;font-weight:600;letter-spacing:.04em;opacity:.7}
 	.ds-rs__link{display:inline-block;margin-top:.4rem;font-size:.9rem;color:inherit;opacity:.75}
 	</style>
 	<?php

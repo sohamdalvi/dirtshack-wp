@@ -68,6 +68,20 @@
                 ]
             ],
             [
+                "key" => "field_47272c6ed00agrms",
+                "label" => __( 'Mobile Slider', 'ohio' ),
+                "name" => "global_woocommerce_product_grid_mobile_slider",
+                "type" => "true_false",
+                "instructions" => __( 'Turn the Grid Gallery layout into a slider on mobile devices.', 'ohio' ),
+                "required" => 0,
+                "conditional_logic" => 0,
+                "message" => "",
+                "default_value" => 0,
+                "ui" => 1,
+                "ui_on_text" => __( 'Yes', 'ohio' ),
+                "ui_off_text" => __( 'No', 'ohio' )
+            ],
+            [
                 "key" => "field_593be7a6d18qlgt",
                 "label" => __( 'Lightbox', 'ohio' ),
                 "name" => "global_woocommerce_product_lightbox_preview",

@@ -29,5 +29,9 @@ add_filter( 'ohio/has-license', function ( $is ) {
 }, 10);
 
 add_filter( 'ohio/get-figma-url', function( ) {
-	return 'https://demo.clbthemes.com/get_figma';
+	$url  = 'https://demo.clbthemes.com/get_figma';
+	$code = get_option( 'ohio_license_code', false );
+
+	// Activated installs: prefill the purchase code so the page verifies it right away
+	return $code ? add_query_arg( 'code', rawurlencode( $code ), $url ) : $url;
 });

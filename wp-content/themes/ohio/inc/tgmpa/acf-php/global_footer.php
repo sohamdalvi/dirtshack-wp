@@ -119,6 +119,33 @@
                 "maxlength" => 200
             ],
             [
+                "key" => "field_591b10dbb4a85_ftcolslayout",
+                "label" => __( 'Columns Layout', 'ohio' ),
+                "name" => "global_page_footer_columns_layout",
+                "type" => "text",
+                "instructions" => __( 'Set column widths in fractions, e.g. 1/4 + 1/4 + 1/2. The number of parts should match the active footer columns.', 'ohio' ),
+                "required" => 0,
+                "conditional_logic" => [
+                    [
+                        [
+                            "field" => "field_592fd8901e284",
+                            "operator" => "==",
+                            "value" => "1"
+                        ]
+                    ]
+                ],
+                "wrapper" => [
+                    "width" => "",
+                    "class" => "has-new-badge",
+                    "id" => ""
+                ],
+                "default_value" => "",
+                "placeholder" => "Equal by default",
+                "prepend" => "",
+                "append" => "",
+                "maxlength" => 200
+            ],
+            [
                 "key" => "field_593916111579e",
                 "label" => __( 'Sticky Footer', 'ohio' ),
                 "name" => "global_page_footer_is_sticky",
@@ -177,10 +204,10 @@
             ],
             [
                 "key" => "field_591293856238956",
-                "label" => __( 'Background Text', 'ohio' ),
+                "label" => __( 'Display Text', 'ohio' ),
                 "name" => "global_page_footer_background_text",
                 "type" => "text",
-                "instructions" => __( 'Add the footer decoration text.', 'ohio' ),
+                "instructions" => __( 'Add large display text to the footer.', 'ohio' ),
                 "required" => 0,
                 "conditional_logic" => [
                     [
@@ -204,10 +231,10 @@
             ],
             [
                 "key" => "field_591293856238957",
-                "label" => __( 'Background Text Alignment', 'ohio' ),
+                "label" => __( 'Display Text Alignment', 'ohio' ),
                 "name" => "global_page_footer_background_text_align",
                 "type" => "button_group",
-                "instructions" => __( 'Choose the alignment for footer decoration text.', 'ohio' ),
+                "instructions" => __( 'Choose the alignment for the footer display text.', 'ohio' ),
                 "required" => 0,
                 "conditional_logic" => [
                     [
@@ -236,6 +263,33 @@
                 "return_format" => "value"
             ],
             [
+                "key" => "field_591293856238958_scaling",
+                "label" => __( 'Display Text Scaling', 'ohio' ),
+                "name" => "global_page_footer_background_text_scaling",
+                "type" => "true_false",
+                "instructions" => __( 'Scale the footer display text up to its size while scrolling to the page bottom.', 'ohio' ),
+                "required" => 0,
+                "conditional_logic" => [
+                    [
+                        [
+                            "field" => "field_592fd8901e284",
+                            "operator" => "==",
+                            "value" => "1"
+                        ]
+                    ]
+                ],
+                "wrapper" => [
+                    "width" => "",
+                    "class" => "has-new-badge",
+                    "id" => ""
+                ],
+                "message" => "",
+                "default_value" => 0,
+                "ui" => 1,
+                "ui_on_text" => __( 'Yes', 'ohio' ),
+                "ui_off_text" => __( 'No', 'ohio' )
+            ],
+            [
                 "key" => "field_592s31s15af5g9t",
                 "label" => '<h4>' . __( 'Styles', 'ohio' ) . '</h4>',
                 "name" => "",
@@ -252,10 +306,10 @@
             ],
             [
                 "key" => "field_591293856238958",
-                "label" => __( 'Background Text Typography', 'ohio' ),
+                "label" => __( 'Display Text Typography', 'ohio' ),
                 "name" => "global_page_footer_background_text_typo",
                 "type" => "ohio_typo",
-                "instructions" => __( 'Set the typography and color for footer decoration text.', 'ohio' ),
+                "instructions" => __( 'Set the typography and color for the footer display text.', 'ohio' ),
                 "required" => 0,
                 "conditional_logic" => [
                     [

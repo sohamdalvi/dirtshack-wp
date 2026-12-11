@@ -21,6 +21,7 @@ $shop_page_id = wc_get_page_id( 'shop' );
 $show_lightbox = OhioOptions::get_global( 'woocommerce_product_lightbox_preview' );
 $show_sharing = OhioOptions::get_global( 'woocommerce_sharing_visibility' );
 $image_zoom = OhioOptions::get_global( 'woocommerce_product_zoom', 'top' );
+$grid_mobile_slider = OhioOptions::get_global( 'woocommerce_product_grid_mobile_slider', false );
 $previous_btn = OhioOptions::get_global( 'page_header_previous_button', true );
 $featured_video = function_exists( 'YITH_Featured_Audio_Video_Init' );
 $is_related_products = OhioOptions::get( 'woocommerce_product_related', true );
@@ -43,7 +44,7 @@ if ( $previous_btn ) {
 
 ?>
 
-<div class="page-container grid-gallery<?php echo esc_attr( $wrap_container_class ); ?>">
+<div class="page-container grid-gallery<?php echo esc_attr( $wrap_container_class ); ?>"<?php if ( $grid_mobile_slider ) { echo ' data-mobile-slider="true"'; } ?>>
 
     <?php wc_get_template_part( "single-product/sticky", "product" ); ?>
     <?php wc_get_template_part( "single-product/views/breadcrumbs" ); ?>

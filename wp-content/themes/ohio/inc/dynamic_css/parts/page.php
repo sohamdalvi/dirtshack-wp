@@ -48,9 +48,12 @@ if ( $wrap_container_width && str_contains( $wrap_container_width, '%' ) ) {
 
 if ( $wrap_container && $wrap_container_width ) {
 	$_selector = [
-		':root'
+		':root',
+		'.with-spacer' // side elements redefine the container width – the setting still wins
 	];
-    $_css = '--clb-container-width:' . $wrap_container_width . ';';
+    // A fixed width becomes the max – the container stays fluid below it (no negative offsets)
+    $_var = str_contains( $wrap_container_width, 'vw' ) ? '--clb-container-width' : '--clb-container-max-width';
+    $_css = $_var . ':' . $wrap_container_width . ';';
     OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
 }
 
@@ -79,12 +82,19 @@ if ( $side_gaps && str_contains( $side_gaps, '%' ) ) {
 	$side_gaps = str_replace( '%', 'vw', $side_gaps );
 }
 
-if ( ! $wrap_container && $side_gaps ) {
-	$_selector = [
-		'.page-container.-full-w',
-		'.project.-layout10.-full-w'
-	];
-    $_css = '--clb-container-side-gutter:' . $side_gaps . ';';
+if ( $side_gaps ) {
+	if ( $wrap_container ) {
+		// Wrap Container: the gaps replace the default fluid width (88vw) below the container max width.
+		// Columns keep their own padding (16px), so it's the minimum – a wider container would overflow the screen
+		$_selector = [ ':root', '.with-spacer' ]; // side elements redefine the fluid width – the setting still wins
+		$_css = '--clb-container-fluid-width:calc(100vw - max(0px, ' . $side_gaps . ' - var(--clb-space-column-padding)) * 2);';
+	} else {
+		$_selector = [
+			'.page-container.-full-w',
+			'.project.-layout10.-full-w'
+		];
+		$_css = '--clb-container-side-gutter:' . $side_gaps . ';';
+	}
     OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css, 'desktop' );
 }
 
@@ -96,7 +106,7 @@ if ( $boxed_layout && $boxed_layout_indent ) {
 	$_selector = [
 		':root'
 	];
-    $_css = '--clb-container-side-spacer:' . $boxed_layout_indent . ';';
+    $_css = '--clb-space-page-side:' . $boxed_layout_indent . ';';
     OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css, 'desktop' );
 }
 
@@ -105,18 +115,16 @@ $background_type = OhioOptions::get( 'page_background_type' );
 $background_select_type = OhioOptions::get_last_select_type();
 $background_color = OhioOptions::get_by_type( 'page_background_color', $background_select_type );
 $background_image = OhioHelper::get_background_image_css_by_type( 'page', $background_select_type );
-if ( $background_color || $background_image ) {
+if ( $background_color ) {
+    OhioBuffer::append_to_variables_css_buffer( '--clb-color-page-background', $background_color );
+}
+
+if ( $background_type == 'image' && $background_image ) {
     $_selector = [
         '.site-content',
         '.page-headline:before'
     ];
-    $_css = '';
-    $_css .= 'background-color:' . $background_color . ';';
-
-    if ( $background_type == 'image' ) {
-        $_css .= $background_image;
-    }
-    OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
+    OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $background_image );
 }
 
 
@@ -234,7 +242,7 @@ if ( $back_button_caption_typo ) {
 ## 13. Sidebar Gaps
 $sidebar_gaps = OhioOptions::get( 'page_sidebar_gaps', null, false, true );
 if ( $sidebar_gaps ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-spacer-sidebar', $sidebar_gaps );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-space-sidebar', $sidebar_gaps );
 }
 
 ## 14. Sidebar Width
@@ -243,7 +251,7 @@ if ( $sidebar_width ) {
 	$_selector = [
         ':root'
     ];
-    $_css = '--clb-sidebar-width:${height}px;';
+    $_css = '--clb-size-sidebar:${height}px;';
 	$_css = OhioHelper::parse_responsive_height_to_css( $sidebar_width, $_css );
 	if ( $_css['desktop'] ) {
 		$_style_block = implode( ',', $_selector ) . '{' . $_css['desktop'] . '}';

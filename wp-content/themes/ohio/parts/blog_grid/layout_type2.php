@@ -126,7 +126,7 @@ if ( $ohio_post['tilt_effect'] ) {
 				</a>
 			</h4>
 			<?php if ( $short_description_visibility ) : ?>
-				<p><?php echo $ohio_post['preview']; ?></p>
+				<p<?php if ( !empty( $ohio_post['excerpt_limit'] ) ) echo ' class="-text-trim"'; ?>><?php echo $ohio_post['preview']; ?></p>
 			<?php endif; ?>
 			<?php if ( $category_visibility ) : ?>
 				<div class="category-holder -with-tag">

@@ -1163,9 +1163,14 @@
                 "label" => __( 'Side Gaps', 'ohio' ),
                 "name" => "full_width_margins_size",
                 "type" => "text",
-                "instructions" => __( 'Set the size of the side gaps for a full-width page layout.', 'ohio' ),
+                "instructions" => __( 'Set the space between the screen edge and the page content on desktop. With a wrap container, it applies below the wrap container width (16px minimum).', 'ohio' ),
                 "required" => 0,
                 "conditional_logic" => 0,
+                "wrapper" => [
+                    "width" => "",
+                    "class" => "has-new-badge",
+                    "id" => ""
+                ],
                 "default_value" => "",
                 "placeholder" => "",
                 "prepend" => "",

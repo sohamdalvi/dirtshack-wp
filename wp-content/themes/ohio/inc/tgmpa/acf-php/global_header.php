@@ -920,7 +920,7 @@
             ],
             [
                 "key" => "field_59229bda366f5",
-                "label" => __( 'Content (Left Right)', 'ohio' ),
+                "label" => __( 'Content (Right Part)', 'ohio' ),
                 "name" => "global_page_subheader_items_right",
                 "type" => "repeater",
                 "instructions" => __( 'Add some content to the subheader area.', 'ohio' ),

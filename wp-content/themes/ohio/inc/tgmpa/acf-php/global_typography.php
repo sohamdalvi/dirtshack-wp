@@ -44,6 +44,33 @@
                 "default_value" => "google_fonts"
             ],
             [
+                "key" => "field_59229bd23ssaf154236",
+                "label" => __( 'Load Google Fonts Locally', 'ohio' ),
+                "name" => "global_page_local_google_fonts",
+                "type" => "true_false",
+                "instructions" => __( 'Serve Google Fonts from your own server so visitors don\'t connect to Google (GDPR).', 'ohio' ) . ' <a target="_blank" href="' . admin_url( 'admin.php?page=ohio_hub#tabs-4' ) . '">' . __( 'Check status', 'ohio' ) . '</a>',
+                "required" => 0,
+                "conditional_logic" => [
+                    [
+                        [
+                            "field" => "field_59229bd23ssaf154235",
+                            "operator" => "==",
+                            "value" => "google_fonts"
+                        ]
+                    ]
+                ],
+                "wrapper" => [
+                    "width" => "",
+                    "class" => "has-new-badge",
+                    "id" => ""
+                ],
+                "message" => "",
+                "default_value" => 0,
+                "ui" => 1,
+                "ui_on_text" => "",
+                "ui_off_text" => ""
+            ],
+            [
                 "key" => "field_591a34534s9d31f3",
                 "label" => __( 'Adobe Fonts Project ID', 'ohio' ),
                 "name" => "global_adobekit_url",

@@ -138,7 +138,7 @@ if ( $project['tilt_effect'] ) {
         <?php endif; ?>
         <div class="overlay-details">
             <div class="heading">
-                <h4 class="title <?php if ( isset ( $title_class ) ) echo esc_attr( $title_class ); ?>">
+                <h4 class="title h4 <?php if ( isset ( $title_class ) ) echo esc_attr( $title_class ); ?>">
                     <?php echo esc_html( $project['title'] ); ?>
                 </h4>
                 <?php if ( $project['category_visible'] ) : ?>
@@ -161,7 +161,7 @@ if ( $project['tilt_effect'] ) {
                 <?php endif; ?>
                 <?php if ( $project['excerpt_visible'] ) : ?>
                     <div class="project-details">
-                        <p><?php echo esc_html( $project['short_description'] ); ?></p>
+                        <p<?php if ( !empty( $project['excerpt_limit'] ) ) echo ' class="-text-trim"'; ?>><?php echo esc_html( $project['short_description'] ); ?></p>
                     </div>
                 <?php endif; ?>
             </div>

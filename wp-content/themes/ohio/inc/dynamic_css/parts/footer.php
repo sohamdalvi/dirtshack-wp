@@ -30,6 +30,10 @@
 $wrap_container_width = OhioOptions::get( 'page_footer_content_wrapper_width', null, false, true );
 if ( $wrap_container_width ) {
 	$_selector = '.site-footer .page-container';
+    // A fixed width stays fluid below it (no negative offsets)
+    if ( ! str_contains( $wrap_container_width, 'vw' ) && ! str_contains( $wrap_container_width, '%' ) ) {
+        $wrap_container_width = 'min(' . $wrap_container_width . ', var(--clb-container-fluid-width))';
+    }
     $_css = '--clb-container-width:' . $wrap_container_width . ';';
     OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
 }
@@ -61,7 +65,7 @@ if ( $background_color || $background_image ) {
 ## 4. Footer Corner Radius
 $footer_corners = OhioOptions::get_global( 'page_footer_corners' );
 if ( $footer_corners ) {
-    OhioBuffer::append_to_variables_css_buffer( '--clb-footer-border-radius', $footer_corners );
+    OhioBuffer::append_to_variables_css_buffer( '--clb-radius-footer', $footer_corners );
 }
 
 

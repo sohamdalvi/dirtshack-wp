@@ -19,6 +19,7 @@
             ## Horizontal Accordion
             ## Instagram
             ## Parallax
+            ## Process Steps
             ## Progress
             ## Sliders
             ## Tabs
@@ -1000,6 +1001,69 @@
     }
     $(window).on('ohio:handle_accordion_horizontal_box', handleHorizontalAccordion);
 
+    /* ## Process Steps */
+
+    // One step is open at a time. Hover, keyboard focus or a tap opens a step.
+    // Events are delegated, so steps re-rendered by Elementor or WPBakery editors keep working.
+    // Below 769px every step is shown open (CSS), so the handler does nothing there.
+    function handleProcessSteps() {
+        $('.process-steps').each(function () {
+            var widget = $(this);
+            var items = getProcessStepsItems(widget);
+
+            var activeStep = getProcessStepsDefault(widget);
+
+            // 0 keeps every step closed until hovered
+            if (items.length && activeStep > 0 && !items.filter('.active').length) {
+                items.eq(Math.min(activeStep, items.length) - 1).addClass('active');
+            }
+        });
+    }
+
+    function getProcessStepsDefault(widget) {
+        var activeStep = parseInt(widget.attr('data-active-step'), 10);
+        return isNaN(activeStep) ? 1 : Math.max(0, activeStep);
+    }
+
+    function getProcessStepsItems(widget) {
+        // WPBakery editors wrap each step in .vc_element, so filter by owner instead of .children()
+        return widget.find('.process-steps-item').filter(function () {
+            return $(this).closest('.process-steps')[0] === widget[0];
+        });
+    }
+
+    function openProcessStep() {
+        var item = $(this);
+
+        if (item.hasClass('active') || window.matchMedia('(max-width: 768px)').matches) {
+            return;
+        }
+
+        var widget = item.closest('.process-steps');
+        getProcessStepsItems(widget).removeClass('active');
+        item.addClass('active');
+    }
+
+    // With no default step, everything closes again once the pointer or focus leaves the widget
+    function resetProcessSteps(event) {
+        var widget = $(this);
+
+        if (getProcessStepsDefault(widget) !== 0 || window.matchMedia('(max-width: 768px)').matches) {
+            return;
+        }
+
+        if (event.type === 'focusout' && event.relatedTarget && $.contains(this, event.relatedTarget)) {
+            return;
+        }
+
+        getProcessStepsItems(widget).removeClass('active');
+    }
+
+    $(document).on('mouseenter focusin click', '.process-steps-item', openProcessStep);
+    $(document).on('mouseleave focusout', '.process-steps', resetProcessSteps);
+    $(window).on('ohio:handle_process_steps', handleProcessSteps);
+    $(handleProcessSteps);
+
     /* ## Instagram */
 
     function handleInstagramFeed() {
@@ -1468,8 +1532,9 @@
                 let isVertical;
 
                 if (box.hasClass('-tabs-with-description')) {
-                    // Tabs with descriptions always stay vertical
-                    isVertical = true;
+                    // Tabs with descriptions are vertical only when the nav is actually stacked –
+                    // WPBakery adds the class even when no tab has a description (horizontal switcher)
+                    isVertical = getComputedStyle(buttonsWrap[0]).flexDirection.indexOf('column') === 0;
                 } else if (box.hasClass('-vertical')) {
                     // Standard vertical layout: only vertical on desktop
                     isVertical = !Clb.isMobile;
@@ -2219,6 +2284,45 @@
         });
     }
 
+    // Footer display text: scales up to its size while scrolling to the page bottom
+
+    function handleFooterTextScaling() {
+        const holders = document.querySelectorAll('.site-footer-text.-scaling');
+
+        if (!holders.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const footer = document.querySelector('.site-footer');
+        const scaleFrom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--clb-footer-text-scale-from')) || 0.8;
+        let ticking = false;
+
+        const update = () => {
+            // Works for both regular and sticky footers – the progress is the scroll left to the page bottom
+            const footerHeight = footer ? footer.offsetHeight : window.innerHeight;
+            const remaining = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+            const progress = Math.min(1, Math.max(0, 1 - remaining / footerHeight));
+
+            holders.forEach((holder) => {
+                const text = holder.querySelector('p');
+
+                if (text) {
+                    text.style.transform = 'scale(' + (scaleFrom + (1 - scaleFrom) * progress) + ')';
+                }
+            });
+
+            ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', update);
+        update();
+    }
+
     function handleOhioHeight() {
         var windowHeight = $(window).height();
         var footerHeight = $('.site-footer').outerHeight();
@@ -2939,12 +3043,25 @@
 
                 //Mouse scroll
                 if (mousescrollSetting === true) {
-                    if (navigator.userAgent.indexOf('Mac OS X') != -1) {
-                        var timeoutDelay = 1300;
-                    } else {
-                        var timeoutDelay = 1000;
-                    }
+                    // Lock for the slide transition (1s); trackpad / Magic Mouse inertia is filtered separately below
+                    var timeoutDelay = 1000;
                     var wheel = true;
+                    var wheelLockedAt = 0;
+                    var lastWheelAt = 0;
+                    var wheelIdleTime = 200;
+                    var wheelDeltas = [];
+                    var wheelQueued = false;
+
+                    // True while the wheel is pushed on purpose, false while trackpad inertia is fading out
+                    var isWheelPushed = function(absY) {
+                        var half = Math.floor(wheelDeltas.length / 2);
+                        var average = function(values) {
+                            return values.reduce(function(sum, value) { return sum + value; }, 0) / (values.length || 1);
+                        };
+
+                        return absY >= 10 && (wheelDeltas.length < 2 || average(wheelDeltas.slice(half)) >= average(wheelDeltas.slice(0, half)));
+                    };
+
                     $(this).on('wheel mousewheel', function(e){
 
                         var y = e.originalEvent.deltaY;
@@ -2953,11 +3070,37 @@
                             e.preventDefault();
                         }
 
+                        // Unlock after the delay, but not while trackpad inertia is still fading out:
+                        // a new gesture (after a short pause) or a steady push keeps scrolling, decaying inertia doesn't
+                        var now = Date.now();
+                        var absY = Math.abs(y);
+
+                        wheelDeltas.push(absY);
+
+                        if (wheelDeltas.length > 6) {
+                            wheelDeltas.shift();
+                        }
+
+                        var isNewGesture = now - lastWheelAt > wheelIdleTime || isWheelPushed(absY);
+
+                        // A new swipe that starts while the slide is still moving is remembered and runs right after it
+                        if (!wheel && isNewGesture && now - wheelLockedAt > 300) {
+                            wheelQueued = true;
+                        }
+
+                        if (!wheel && now - wheelLockedAt >= timeoutDelay && (isNewGesture || wheelQueued)) {
+                            wheel = true;
+                        }
+
+                        lastWheelAt = now;
+
                         if (wheel) {
                             if( y > 0 && currentItem <= onePageItemsCount - 1) {
 
                                 nextSlide();
                                 wheel = false;
+                                wheelLockedAt = now;
+                                wheelQueued = false;
 
                                 if (loopSetting) {
                                     e.preventDefault();
@@ -2981,14 +3124,12 @@
                                 }
                                 prevSlide();
                                 wheel = false;
+                                wheelLockedAt = now;
+                                wheelQueued = false;
                             }
                         } else {
                             return false;
                         }
-
-                        setTimeout(function(){
-                            wheel = true;
-                        }, timeoutDelay);
                     });
                 }
 
@@ -3313,7 +3454,16 @@
 
 
     function handleSliderBulletsClass() {
-        var slider = $('.project-slider.clb-slider, .portfolio-onepage-slider.clb-slider, [data-fullscreen-slider].clb-slider, .portfolio-onepage-slider.clb-smooth-slider');
+        var slider = $('.project-slider.clb-slider, .portfolio-onepage-slider.clb-slider, [data-fullscreen-slider].clb-slider, .portfolio-onepage-slider.clb-smooth-slider').filter(function(){
+            // Contained sliders (Fullscreen Mode disabled) keep their bullets inside, no header offset needed
+            var grid = $(this).closest('.portfolio-projects');
+
+            if (grid.length) {
+                return grid.hasClass('-full-vh');
+            }
+
+            return !$(this).hasClass('-slider-vertical') || $(this).hasClass('-full-vh');
+        });
         var body = $('body');
 
         if (slider.length && slider.find('.clb-slider-pagination').length) {
@@ -3865,60 +4015,51 @@
       const speed = parseFloat(settings.speed) || 1;
       const slowOnScroll = Boolean(settings.slowOnScroll);
 
-      const maxWidth = (collection) => {
-        let width = 0;
-
-        collection.forEach(domEl => {
-          if (domEl.getBoundingClientRect().width > width) {
-            width = domEl.getBoundingClientRect().width;
-          }
-        });
-
-        return width;
-      }
-
-      const getMarqueeCopy = (domEl, width) => {
+      const getMarqueeCopy = (domEl) => {
         const copy = domEl.cloneNode(true);
         copy.removeAttribute(ORIGINAL_ATTR);
         copy.removeAttribute('style');
         copy.setAttribute(COPY_ATTR, '');
-        copy.style.minWidth = `${width}px`;
 
         return copy;
       }
 
 
-      const ogElements = stage.querySelectorAll(ORIGINAL_SELECTOR);
+      const ogElements = Array.from(stage.querySelectorAll(ORIGINAL_SELECTOR));
       ogElements.forEach(domEl => {
         domEl.removeAttribute('style');
-      });
-      const elWidth = maxWidth(ogElements);
-      ogElements.forEach(domEl => {
-        domEl.style.minWidth = `${elWidth}px`;
       });
       stage.innerHTML = '';
       stage.append(...ogElements);
 
-      const windowWidth = window.innerWidth;
+      // Each item keeps its own width, so the gap (padding-right) is equal between all items,
+      // even when images have different widths. One loop = the width of one full sequence.
+      const sequenceWidth = ogElements.reduce((sum, domEl) => sum + domEl.getBoundingClientRect().width, 0);
 
-      const elementsInOneScreen = Math.floor(windowWidth / elWidth) || 1;
-      let totalElements = elementsInOneScreen * 3;
-      // Trying not to break the sequence in the middle or have hanging elements
-      totalElements += totalElements % ogElements.length;
-      for (let i = 0; i < totalElements; i++) {
-        stage.insertBefore(getMarqueeCopy(ogElements[i % ogElements.length], elWidth), ogElements[0]);
+      if (!sequenceWidth) {
+        return () => {};
       }
 
+      const windowWidth = window.innerWidth;
+
+      // Add whole sequences only (never break the order) until about three screens are covered
+      const sequences = Math.max(1, Math.ceil((windowWidth * 3) / sequenceWidth));
+      const totalElements = sequences * ogElements.length;
+      for (let i = 0; i < totalElements; i++) {
+        stage.insertBefore(getMarqueeCopy(ogElements[i % ogElements.length]), ogElements[0]);
+      }
+
+      // Keep the previous scrolling speed: px per ms = items * speed / 10
       const marqueeAnimation = stage.animate([
           {
               transform: `translateX(0)`,
           },
           {
-              transform: `translateX(${elWidth * ogElements.length * (dir === 'ltr' ? 1 : -1)}px)`,
+              transform: `translateX(${sequenceWidth * (dir === 'ltr' ? 1 : -1)}px)`,
           },
       ], {
           iterations: Infinity,
-          duration: elWidth / speed * 10,
+          duration: (sequenceWidth * 10) / (ogElements.length * speed),
           easing: 'linear',
           fill: 'forwards',
       });
@@ -3955,14 +4096,23 @@
       marqueeLines.forEach((line) => {
           const stage = line.querySelector('.marquee-line-stage');
 
-          let cancel = initMarqueeAnimation(stage, line.dataset);
-          let previousWidth = window.innerWidth;
-          window.addEventListener('resize', throttle(() => {
-              if (window.innerWidth === previousWidth) return;
-              previousWidth = window.innerWidth;
-              cancel();
-              cancel = initMarqueeAnimation(stage, line.dataset);
-          }));
+          // Item widths are measured, so wait until the images have loaded
+          const pendingImages = Array.from(stage.querySelectorAll('img')).filter(img => !img.complete);
+          const imagesLoaded = Promise.all(pendingImages.map(img => new Promise(resolve => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+          })));
+
+          imagesLoaded.then(() => {
+              let cancel = initMarqueeAnimation(stage, line.dataset);
+              let previousWidth = window.innerWidth;
+              window.addEventListener('resize', throttle(() => {
+                  if (window.innerWidth === previousWidth) return;
+                  previousWidth = window.innerWidth;
+                  cancel();
+                  cancel = initMarqueeAnimation(stage, line.dataset);
+              }));
+          });
       });
     }
     $(window).on('ohio:handle_marquee', handleMarquee);
@@ -3973,6 +4123,7 @@
 
     window.ohioRefreshFrontEnd = function () {
         handleAccordionBox();
+        handleProcessSteps();
         handleContactForms();
         handleGallery();
         initParallax();
@@ -4003,6 +4154,7 @@
 
         /* Footer */
         handleFooter();
+        handleFooterTextScaling();
         handleStretchContent();
 
         /* Components */

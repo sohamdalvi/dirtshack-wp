@@ -136,7 +136,7 @@ if ( $tilt_effect ) {
 ?>
 <div class="card-details">
 
-	<a href="<?php echo esc_url( get_post_permalink() ); ?>" class="woo-product-name title titles-typo -undash">
+	<a href="<?php echo esc_url( get_post_permalink() ); ?>" class="woo-product-name title h5 titles-typo -undash">
 		<?php echo esc_attr( get_post( $product->get_id() )->post_title ); ?>
 	</a>
 

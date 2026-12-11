@@ -172,6 +172,10 @@ function ohio_body_classes( $classes ) {
             $classes[] = 'portfolio-type-9';
         }
     }
+    $forms_type = OhioOptions::get_global( 'page_forms_type' );
+    if ( in_array( $forms_type, [ 'outlined', 'underlined' ], true ) ) {
+        $classes[] = 'with-' . $forms_type . '-forms';
+    }
     if ( OhioOptions::get( 'page_widgets_divider', true ) ) {
         $classes[] = 'with-widget-divider';
     }

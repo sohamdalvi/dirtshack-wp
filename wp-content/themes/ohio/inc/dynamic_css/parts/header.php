@@ -45,6 +45,10 @@ if ( $wrap_container_width ) {
 	$_selector = [
 		'.header-wrap.page-container:not(.-full-w)'
 	];
+    // A fixed width stays fluid below it (no negative offsets)
+    if ( ! str_contains( $wrap_container_width, 'vw' ) && ! str_contains( $wrap_container_width, '%' ) ) {
+        $wrap_container_width = 'min(' . $wrap_container_width . ', var(--clb-container-fluid-width))';
+    }
     $_css = '--clb-container-width:' . $wrap_container_width . ';';
     OhioBuffer::pack_dynamic_css_to_buffer( $_selector, $_css );
 }
@@ -70,17 +74,16 @@ if ( $header_height ) {
 	$_selector = [
         ':root'
     ];
-    if ( $header_layout == 'style2' ) {
-    	$_css = '--clb-header-height-2:${height}px;';
-    } elseif ( $header_layout == 'style5' ) {
-    	$_css = '--clb-header-height-5:${height}px;';
-    } elseif ( $header_layout == 'style6' || $header_layout == 'style7' ) {
-    	$_css = '--clb-header-height-6:${height}px;';
-    } elseif ( $header_layout == 'style8' || $header_layout == 'style7' ) {
-    	$_css = '--clb-header-height-8:${height}px;';
-    } else {
-    	$_css = '--clb-header-height:${height}px;';
-    }
+    // Each header type has its own size variable; header 1 and 8 use the default one
+    $header_size_vars = [
+        'style2' => '--clb-size-header-2',
+        'style3' => '--clb-size-header-3',
+        'style4' => '--clb-size-header-4',
+        'style5' => '--clb-size-header-5',
+        'style6' => '--clb-size-header-6',
+        'style7' => '--clb-size-header-7',
+    ];
+    $_css = ( $header_size_vars[ $header_layout ] ?? '--clb-size-header' ) . ':${height}px;';
 
 	$_css = OhioHelper::parse_responsive_height_to_css( $header_height, $_css );
 	if ( $_css['desktop'] ) {
@@ -150,6 +153,9 @@ if ( $header_typo ) {
 		'.header:not(.-sticky) .hamburger-outer',
         '.header:not(.-sticky) .branding-title',
         '.header:not(.-sticky) .icon-button:not(.-overlay-button):not(.-small):not(.-extra-small)',
+        '.header:not(.-sticky) .icon-button.search-global',
+        '.header:not(.-sticky) .icon-button.favorites-global',
+        '.header:not(.-sticky) .icon-button.cart',
         '.header:not(.-sticky) .cart-button-total a',
         '.header:not(.-sticky) .lang-dropdown'
 	];
@@ -243,6 +249,9 @@ if ( $sticky_header_typo ) {
 		'.-sticky .hamburger-outer',
         '.-sticky .branding-title',
         '.-sticky .icon-button:not(.-overlay-button):not(.-small):not(.-extra-small)',
+        '.-sticky .icon-button.search-global',
+        '.-sticky .icon-button.favorites-global',
+        '.-sticky .icon-button.cart',
         '.-sticky .cart-button-total a',
         '.-sticky .lang-dropdown'
 	];
@@ -270,6 +279,9 @@ if ( $mobile_header_typo ) {
 		'.header.-mobile:not(.-sticky) .hamburger-outer',
 		'.header.-mobile:not(.-sticky) .branding-title',
 		'.header.-mobile:not(.-sticky) .icon-button:not(.-overlay-button):not(.-small):not(.-extra-small)',
+		'.header.-mobile:not(.-sticky) .icon-button.search-global',
+		'.header.-mobile:not(.-sticky) .icon-button.favorites-global',
+		'.header.-mobile:not(.-sticky) .icon-button.cart',
         '.header.-mobile:not(.-sticky) .cart-button-total a',
         '.header.-mobile:not(.-sticky) .lang-dropdown',
 	];
@@ -290,7 +302,7 @@ if ( $subheader_height ) {
 	$_selector = [
         ':root'
     ];
-    $_css = '--clb-subheader-height:${height}px;';
+    $_css = '--clb-size-subheader:${height}px;';
 	$_css = OhioHelper::parse_responsive_height_to_css( $subheader_height, $_css );
 	if ( $_css['desktop'] ) {
 		$_style_block = implode( ',', $_selector ) . '{' . $_css['desktop'] . '}';

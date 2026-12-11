@@ -193,7 +193,20 @@
                             }
                         });
                     }
-                   
+
+                    // A single slide has nothing to slide: no navigation, pagination, loop or scrolling.
+                    // Set here so later re-reads of the settings (e.g. on resize) keep it.
+                    if (numberOfSlides <= 1) {
+                        settings.navBtn = false;
+                        settings.dots = false;
+                        settings.pagination = false;
+                        settings.loop = false;
+                        settings.mousewheel = false;
+                        settings.drag = false;
+                        settings.autoplay = false;
+                        slider.addClass('-single-slide');
+                    }
+
                     return settings;
                 }  
 
@@ -346,14 +359,32 @@
                     }
                 }
 
+                // Without loop the last position shows the last N slides (N = visible items), never empty space after them
+                function getLastSlide() {
+                    return Math.max(1, numberOfSlides - settings.items + 1);
+                }
+
+                // Keep the content of the slide that is moving out visible until the transition ends
+                function markLeavingSlides(slider, sliderItems) {
+                    sliderItems.removeClass('-leaving');
+                    sliderItems.filter('.active').addClass('-leaving');
+
+                    clearTimeout(slider.data('clbLeavingTimer'));
+                    slider.data('clbLeavingTimer', setTimeout(function() {
+                        sliderItems.removeClass('-leaving');
+                    }, 1000));
+                }
+
                 function nextSlide(slider, settings, sliderStage, sliderItems, navDots, navPagination) {
+                    markLeavingSlides(slider, sliderItems);
+
                     /* Events */
                     slider.trigger('clb-slider.change').trigger('clb-slider.next-change');
                     /* end of events */
                     
                     // If current slide more or less than slide count then
 
-                    if ((settings.loop && slideNow != slideCount - numberOfSlides) || slideNow < numberOfSlides) {
+                    if ((settings.loop && slideNow != slideCount - numberOfSlides) || (!settings.loop && slideNow < getLastSlide())) {
                         sliderItems.removeClass('active prev-slide next-slide');
                         sliderStage.css({
                             'transition': '1s'
@@ -391,7 +422,7 @@
                         if (!settings.loop) {
                             slideNow++;
 
-							if ( slideNow == numberOfSlides) {
+							if ( slideNow == getLastSlide()) {
 								slider.addClass('last-slide');
 							}
                         }
@@ -448,6 +479,8 @@
                 }
 
                 function prevSlide(slider, settings, sliderStage, sliderItems, navDots, navPagination) {
+                    markLeavingSlides(slider, sliderItems);
+
                     /* Events */
                     slider.trigger('clb-slider.change').trigger('clb-slider.prev-change');
                     /* end of events */
@@ -602,45 +635,83 @@
                     var top = slider.offset().top - ( $(window).height() - slider.outerHeight() ) / 2;
                     var wheel = true;
                     var delay = false;
+                    var wheelLockedAt = 0;
+                    var lastWheelAt = 0;
+                    var wheelIdleTime = 200;
+                    var wheelDeltas = [];
+                    var wheelQueued = false;
 
-                    if (navigator.userAgent.indexOf('Mac OS X') != -1) {
-                        var timeoutDelay = 1300;
-                    } else {
-                        var timeoutDelay = 1000;
+                    // True while the wheel is pushed on purpose, false while trackpad inertia is fading out
+                    function isWheelPushed(absY) {
+                        var half = Math.floor(wheelDeltas.length / 2);
+                        var average = function(values) {
+                            return values.reduce(function(sum, value) { return sum + value; }, 0) / (values.length || 1);
+                        };
+
+                        return absY >= 10 && (wheelDeltas.length < 2 || average(wheelDeltas.slice(half)) >= average(wheelDeltas.slice(0, half)));
                     }
+
+                    // Lock for the slide transition (1s); trackpad inertia is filtered separately below
+                    var timeoutDelay = 1000;
 
                     slider.on('wheel mousewheel', function(e){
                         var y = e.originalEvent.deltaY;
 
-                        if (navigator.userAgent.indexOf('Mac OS X') != -1) {
-                            var timeoutDelay = 1300;
-                        } else {
-                            var timeoutDelay = 1000;
-                        }
-
                         if (settings.scrollToSlider == true && (slideNow == 1 && y > 0) || (slideNow == slideCount && y < 0)) {
-                            $("html, body").animate({ scrollTop: slider.offset().top + 'px' });
+                            var sliderTop = slider.offset().top;
+                            var freeSpace = $(window).height() - slider.outerHeight();
+
+                            // Contained sliders shorter than the viewport snap to the center
+                            if (freeSpace > 0) {
+                                sliderTop -= freeSpace / 2;
+                            }
+
+                            $("html, body").animate({ scrollTop: sliderTop + 'px' });
                             e.preventDefault();
                         }
 
+                        // Unlock after the delay, but not while trackpad / Magic Mouse inertia is still fading out:
+                        // a new gesture (after a short pause) or a steady push keeps scrolling, decaying inertia doesn't
+                        var now = Date.now();
+                        var absY = Math.abs(y);
+
+                        wheelDeltas.push(absY);
+
+                        if (wheelDeltas.length > 6) {
+                            wheelDeltas.shift();
+                        }
+
+                        var isNewGesture = now - lastWheelAt > wheelIdleTime || isWheelPushed(absY);
+
+                        // A new swipe that starts while the slide is still moving is remembered and runs right after it
+                        if (!wheel && isNewGesture && now - wheelLockedAt > 300) {
+                            wheelQueued = true;
+                        }
+
+                        if (!wheel && now - wheelLockedAt >= timeoutDelay && (isNewGesture || wheelQueued)) {
+                            wheel = true;
+                        }
+
+                        lastWheelAt = now;
+
                         if (wheel) {
-                            if( y > 0 && slideNow < slideCount) {
+                            if( y > 0 && (settings.loop ? slideNow < slideCount : slideNow < getLastSlide())) {
                                 nextSlide(slider, settings, sliderStage, sliderItems, navDots, navPagination);
                                 wheel = false;
+                                wheelLockedAt = now;
+                                wheelQueued = false;
                                 e.preventDefault();
 
                             } else if (y < 0 && slideNow > 1) {
                                 prevSlide(slider, settings, sliderStage, sliderItems, navDots, navPagination);
                                 wheel = false;
+                                wheelLockedAt = now;
+                                wheelQueued = false;
                                 e.preventDefault();
                             } 
                         } else {
                             return false;
                         }
-
-                        setTimeout(function(){
-                            wheel = true;
-                        }, timeoutDelay);
 
                     });
                 }
@@ -808,6 +879,10 @@
                             'width': stageWidth + 'px'
                         });
 
+                        //Re-measure the natural item height so sliders stay fluid on resize
+                        sliderItems.css('height', '');
+                        slider.css('height', maxHeight(sliderItems));
+
                         //Stage height
                         var sliderHeight = slider.height();
                         var itemheight = sliderHeight / resizeSettings.items - resizeSettings.gap + (resizeSettings.gap / resizeSettings.items);
@@ -828,6 +903,10 @@
                             'width': 'auto'
                         });
                     } else {
+                        // Drop the previous limit before measuring: a slider inside a shrink-to-fit parent
+                        // (e.g. a flex container with align-items) would otherwise keep its old, smaller width when the window grows
+                        slider.find('> .clb-slider-outer-stage').css('max-width', '');
+
                         //Stage width
                         var sliderWidth = slider.width();
                         var itemWidth = sliderWidth / resizeSettings.items - resizeSettings.gap + (resizeSettings.gap / resizeSettings.items);
@@ -860,10 +939,18 @@
                         slider.find('> .clb-slider-outer-stage').css('max-width', totalWidth + 'px');  
                     }
 					
+					// More items may fit after a resize: don't stay past the last full position
+					if (!settings.loop && slideNow > getLastSlide()) {
+						slideNow = getLastSlide();
+					}
+
+					// slideNow is 1-based without loop (0-based offset with loop clones)
+					var slidePosition = settings.loop ? slideNow : slideNow - 1;
+
 					if (resizeSettings.verticalScroll) {
-                        translateValue = -slider.height() / resizeSettings.items * (slideNow) - ((resizeSettings.gap / resizeSettings.items) * slideNow);
+                        translateValue = -slider.height() / resizeSettings.items * (slidePosition) - ((resizeSettings.gap / resizeSettings.items) * slidePosition);
                     } else {
-                        translateValue = -slider.width() / resizeSettings.items * (slideNow) - ((resizeSettings.gap / resizeSettings.items) * slideNow);
+                        translateValue = -slider.width() / resizeSettings.items * (slidePosition) - ((resizeSettings.gap / resizeSettings.items) * slidePosition);
                     }
 					
                     calcStagePosition();

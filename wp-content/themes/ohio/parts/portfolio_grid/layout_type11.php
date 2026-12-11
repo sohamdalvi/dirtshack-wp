@@ -138,7 +138,7 @@ if ( $project['tilt_effect'] ) {
     </div>
     <div class="card-details">
         <div class="heading">
-            <h4 class="title <?php if ( isset ( $title_class ) ) echo esc_attr( $title_class ); ?>">
+            <h4 class="title h4 <?php if ( isset ( $title_class ) ) echo esc_attr( $title_class ); ?>">
                 <?php echo esc_html( $project['title'] ); ?>
             </h4>
             <?php if ( $project['category_visible'] ) : ?>

@@ -40,17 +40,17 @@
             ],
             [
                 "key" => "field_5937e3a33f35exmod15",
-                "label" => __( 'Primary Fill Color', 'ohio' ),
+                "label" => __( 'Surface Color', 'ohio' ),
                 "name" => "global_page_backgrounds_color",
                 "type" => "ohio_color",
-                "instructions" => __( 'Set the global color for primary background. (e.g. footer, comments area, product details).', 'ohio' ),
+                "instructions" => __( 'Background color for cards and panels (e.g. footer, comments area, product details).', 'ohio' ),
                 "required" => 0,
                 "conditional_logic" => 0,
                 "default_value" => ""
             ],
             [
                 "key" => "field_593723o805732",
-                "label" => __( 'Badge Fill Color', 'ohio' ),
+                "label" => __( 'Badge Color', 'ohio' ),
                 "name" => "global_page_badge_fill_color",
                 "type" => "ohio_color",
                 "instructions" => __( 'Set global badge background color (e.g. badges, tags, labels, etc.).', 'ohio' ),
@@ -62,6 +62,49 @@
                     "id" => ""
                 ],
                 "default_value" => ""
+            ],
+            [
+                "key" => "field_593723o805733",
+                "label" => __( 'Badge Corner Radius', 'ohio' ),
+                "name" => "global_page_badge_corners",
+                "type" => "text",
+                "instructions" => __( 'Set the global corner radius for badges, tags and labels. Use a large value (e.g. 999px) for pill-shaped badges.', 'ohio' ),
+                "required" => 0,
+                "conditional_logic" => 0,
+                "wrapper" => [
+                    "width" => "",
+                    "class" => "has-new-badge",
+                    "id" => ""
+                ],
+                "prepend" => __( 'Use CSS units', 'ohio' ),
+                "placeholder" => "12px",
+                "default_value" => "",
+                "add_theme_inherited" => false
+            ],
+            [
+                "key" => "field_593723o805734",
+                "label" => __( 'Badge Size', 'ohio' ),
+                "name" => "global_page_badge_size",
+                "type" => "select",
+                "instructions" => __( 'Set the global size for badges, tags and labels outside widgets (e.g. blog and portfolio archives, shop labels, post tags). Widgets with badges have their own size option.', 'ohio' ),
+                "required" => 0,
+                "conditional_logic" => 0,
+                "wrapper" => [
+                    "width" => "",
+                    "class" => "has-new-badge",
+                    "id" => ""
+                ],
+                "choices" => [
+                    "small" => __( 'Small', 'ohio' ),
+                    "default" => __( 'Default', 'ohio' ),
+                    "large" => __( 'Large', 'ohio' )
+                ],
+                "allow_null" => 0,
+                "other_choice" => 0,
+                "save_other_choice" => 0,
+                "default_value" => "default",
+                "layout" => "horizontal",
+                "return_format" => "value"
             ],
             [
                 "key" => "field_5937029385723l",
@@ -135,7 +178,7 @@
                 "instructions" => __( 'Set the global corner radius value for boxed elements. (e.g. popups, banners, dropdown menus).', 'ohio' ),
                 "conditional_logic" => 0,
                 "prepend" => __( 'Use CSS units', 'ohio' ),
-                "placeholder" => "8px by default",
+                "placeholder" => "12px by default",
                 "add_theme_inherited" => false
             ],
             [
@@ -146,15 +189,15 @@
                 "instructions" => __( 'Set the global corner radius value for grid elements. (e.g. post, project and product grid).', 'ohio' ),
                 "conditional_logic" => 0,
                 "prepend" => __( 'Use CSS units', 'ohio' ),
-                "placeholder" => "8px by default",
+                "placeholder" => "12px by default",
                 "add_theme_inherited" => false
             ],
             [
                 "key" => "field_5937f3f34625sl1",
-                "label" => __( 'Grid Gutters', 'ohio' ),
+                "label" => __( 'Column Padding', 'ohio' ),
                 "name" => "global_page_grid_gutter",
                 "type" => "text",
-                "instructions" => __( 'Set the gutter width value on each side of a grid column.', 'ohio' ),
+                "instructions" => __( 'Horizontal padding on each side of a grid column. The gap between columns is twice this value.', 'ohio' ),
                 "conditional_logic" => 0,
                 "prepend" => __( 'Use CSS units', 'ohio' ),
                 "placeholder" => "16px by default",
@@ -410,7 +453,7 @@
                     "id" => ""
                 ],
                 "prepend" => __( 'Use CSS units', 'ohio' ),
-                "placeholder" => "2.75rem",
+                "placeholder" => "44px",
                 "default_value" => "",
                 "add_theme_inherited" => false
             ],
@@ -430,7 +473,7 @@
                     ]
                 ],
                 "prepend" => __( 'Use CSS units', 'ohio' ),
-                "placeholder" => "8px",
+                "placeholder" => "12px by default",
                 "add_theme_inherited" => false
             ],
             [
@@ -470,6 +513,33 @@
                 "endpoint" => 0
             ],
             [
+                "key" => "field_54224ad2935874",
+                "label" => __( 'Type', 'ohio' ),
+                "name" => "global_page_forms_type",
+                "type" => "select",
+                "instructions" => __( 'Set the global type for form fields (input, select, textarea). Form widgets with their own type override it.', 'ohio' ),
+                "required" => 0,
+                "conditional_logic" => 0,
+                "wrapper" => [
+                    "width" => "",
+                    "class" => "has-new-badge",
+                    "id" => ""
+                ],
+                "choices" => [
+                    "filled" => __( 'Filled', 'ohio' ),
+                    "outlined" => __( 'Outlined', 'ohio' ),
+                    "underlined" => __( 'Underlined', 'ohio' )
+                ],
+                "default_value" => "filled",
+                "allow_null" => 0,
+                "multiple" => 0,
+                "ui" => 0,
+                "return_format" => "value",
+                "ajax" => 0,
+                "placeholder" => "",
+                "add_theme_inherited" => false
+            ],
+            [
                 "key" => "field_54224ad2935873",
                 "label" => __( 'Height', 'ohio' ),
                 "name" => "global_page_forms_height",
@@ -490,7 +560,7 @@
                     "id" => ""
                 ],
                 "prepend" => __( 'Use CSS units', 'ohio' ),
-                "placeholder" => "2.75rem",
+                "placeholder" => "44px",
                 "default_value" => "",
                 "add_theme_inherited" => false
             ],

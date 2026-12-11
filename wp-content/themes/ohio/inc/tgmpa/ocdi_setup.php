@@ -13,7 +13,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 1 ) . '</b> ' . esc_html__( 'Creative Agency', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo1/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo1/homedemo1-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/01/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/01/elementor.xml',
@@ -24,7 +24,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 2 ) . '</b> ' . esc_html__( 'Design Bureau', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo2/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo2/homedemo2-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/02/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/02/elementor.xml',
@@ -36,7 +36,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 3 ) . '</b> ' . esc_html__( 'Showcase Interactive', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo3/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo3/homedemo3-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/03/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/03/elementor.xml',
@@ -47,7 +47,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 4 ) . '</b> ' . esc_html__( 'Creative Agency', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo4/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo4/homedemo4-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/04/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/04/elementor.xml',
@@ -58,7 +58,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 5 ) . '</b> ' . esc_html__( 'Cloud Service', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo5/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo5/homedemo5-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/05/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/05/elementor.xml',
@@ -69,7 +69,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 6 ) . '</b> ' . esc_html__( 'Showcase Interactive', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo6/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo6/homedemo6-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/06/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/06/elementor.xml',
@@ -80,7 +80,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 7 ) . '</b> ' . esc_html__( 'Minimal Showcase', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo7/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo7/homedemo7-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/07/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/07/elementor.xml',
@@ -91,7 +91,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 8 ) . '</b> ' . esc_html__( 'Creative Agency', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo8/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo8/homedemo8-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/08/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/08/elementor.xml',
@@ -102,7 +102,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 9 ) . '</b> ' . esc_html__( 'Mobile App', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo9/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo9/homedemo9-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/09/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/09/elementor.xml',
@@ -114,7 +114,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 10 ) . '</b> ' . esc_html__( 'Digital Agency', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo10/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo10/homedemo10-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/10/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/10/elementor.xml',
@@ -125,7 +125,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 11 ) . '</b> ' . esc_html__( 'Showcase Slider', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo11/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo11/homedemo11-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/11/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/11/elementor.xml',
@@ -136,7 +136,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 12 ) . '</b> ' . esc_html__( 'Showcase Slider', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo12/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo12/homedemo12-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/12/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/12/elementor.xml',
@@ -147,7 +147,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 13 ) . '</b> ' . esc_html__( 'Showcase Slider', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo13/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo13/homedemo13-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/13/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/13/elementor.xml',
@@ -158,7 +158,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 14 ) . '</b> ' . esc_html__( 'Showcase Carousel', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo14/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo14/homedemo14-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/14/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/14/elementor.xml',
@@ -169,7 +169,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 15 ) . '</b> ' . esc_html__( 'Showcase Slider', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo15/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo15/homedemo15-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/15/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/15/elementor.xml',
@@ -180,7 +180,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 16 ) . '</b> ' . esc_html__( 'Showcase Slider', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo16/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo16/homedemo16-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/16/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/16/elementor.xml',
@@ -191,7 +191,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 17 ) . '</b> ' . esc_html__( 'Showcase Slider', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo17/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo17/homedemo17-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/17/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/17/elementor.xml',
@@ -202,7 +202,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 18 ) . '</b> ' . esc_html__( 'Essentials Shop', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo18/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo18/homedemo18-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/18/content.xml',
 			'import_elementor_file_url:containers' => ' https://demo.clbthemes.com/v1/demo/18/container.xml',
@@ -212,7 +212,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 19 ) . '</b> ' . esc_html__( 'Classic Shop', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo19/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo19/homedemo19-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/19/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/19/elementor.xml',
@@ -233,7 +233,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 21 ) . '</b> ' . esc_html__( 'Digital Studio', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo21/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo21/homedemo21-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/21/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/21/elementor.xml',
@@ -244,7 +244,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 22 ) . '</b> ' . esc_html__( 'Photo Gallery', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo22/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo22/homedemo22-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/22/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/22/elementor.xml',
@@ -255,7 +255,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 23 ) . '</b> ' . esc_html__( 'Corporate', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo23/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo23/homedemo23-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/23/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/23/elementor.xml',
@@ -266,7 +266,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 24 ) . '</b> ' . esc_html__( 'Travel Blog', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo24/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo24/homedemo24-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/24/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/24/elementor.xml',
@@ -277,7 +277,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 25 ) . '</b> ' . esc_html__( 'Personal Blog', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo25/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo25/homedemo25-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/25/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/25/elementor.xml',
@@ -288,7 +288,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 26 ) . '</b> ' . esc_html__( 'Simple App', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo26/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo26/homedemo26-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/26/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/26/elementor.xml',
@@ -299,7 +299,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 27 ) . '</b> ' . esc_html__( 'Corporate', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo27/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo27/homedemo27-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/27/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/27/elementor.xml',
@@ -310,7 +310,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 28 ) . '</b> ' . esc_html__( 'Conference', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo28/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo28/homedemo28-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/28/content.xml',
 			'import_elementor_file_url:containers' => ' https://demo.clbthemes.com/v1/demo/28/container.xml',
@@ -320,7 +320,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 29 ) . '</b> ' . esc_html__( 'Minimal Blog', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo29/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo29/homedemo29-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/29/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/29/elementor.xml',
@@ -331,7 +331,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 30 ) . '</b> ' . esc_html__( 'Coming Soon', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo30/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo30/homedemo30-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/30/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/30/elementor.xml',
@@ -342,7 +342,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 31 ) . '</b> ' . esc_html__( 'Digital Agency', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo31/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo31/homedemo31-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/31/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/31/elementor.xml',
@@ -353,7 +353,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 32 ) . '</b> ' . esc_html__( 'Design Studio', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo32/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo32/homedemo32-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/32/content.xml',
 			// 'import_elementor_file_url:sections' => ' https://demo.clbthemes.com/v1/demo/32/elementor.xml',
@@ -364,7 +364,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 33 ) . '</b> ' . esc_html__( 'Apparel Shop', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo32/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo33/homedemo33-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/33/content.xml',
 			'import_elementor_file_url:containers' => ' https://demo.clbthemes.com/v1/demo/33/container.xml',
@@ -374,7 +374,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 34 ) . '</b> ' . esc_html__( 'Architectural Studio', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo34/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo34/homedemo34-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/34/content.xml',
 			'import_elementor_file_url:containers' => ' https://demo.clbthemes.com/v1/demo/34/container.xml',
@@ -384,7 +384,7 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 35 ) . '</b> ' . esc_html__( 'Blog Magazine', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo35/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo35/homedemo35-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/35/content.xml',
 			'import_elementor_file_url:containers' => ' https://demo.clbthemes.com/v1/demo/35/container.xml',
@@ -394,13 +394,33 @@ function ohio_ocdi_import_files() {
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 36 ) . '</b> ' . esc_html__( 'AI Tool', 'ohio' ),
-			'preview_url'  => 'https://ohio.clbthemes.com/demo36/',
+			'preview_url'  => 'https://ohio.clbthemes.com/demo36/homedemo36-elementor/',
 			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
 			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/36/content.xml',
 			'import_elementor_file_url:containers' => ' https://demo.clbthemes.com/v1/demo/36/container.xml',
 			'import_widget_file_url' => ' https://demo.clbthemes.com/v1/demo/36/widgets.json',
 			'import_options_file_url' => ' https://demo.clbthemes.com/v1/demo/36/options.json',
 			'import_preview_image_url' => get_template_directory_uri() . '/demo/assets/img/Demo36_Home.webp'
+		),
+		array(
+			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 37 ) . '</b> ' . esc_html__( 'Branding Studio', 'ohio' ),
+			'preview_url'  => 'https://ohio.clbthemes.com/demo37/homedemo37-elementor/',
+			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
+			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/37/content.xml',
+			'import_elementor_file_url:containers' => ' https://demo.clbthemes.com/v1/demo/37/container.xml',
+			'import_widget_file_url' => ' https://demo.clbthemes.com/v1/demo/37/widgets.json',
+			'import_options_file_url' => ' https://demo.clbthemes.com/v1/demo/37/options.json',
+			'import_preview_image_url' => get_template_directory_uri() . '/demo/assets/img/Demo37_Home.webp'
+		),
+		array(
+			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 38 ) . '</b> ' . esc_html__( 'Consulting Agency', 'ohio' ),
+			'preview_url'  => 'https://ohio.clbthemes.com/demo38/homedemo38-elementor/',
+			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
+			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/38/content.xml',
+			'import_elementor_file_url:containers' => ' https://demo.clbthemes.com/v1/demo/38/container.xml',
+			'import_widget_file_url' => ' https://demo.clbthemes.com/v1/demo/38/widgets.json',
+			'import_options_file_url' => ' https://demo.clbthemes.com/v1/demo/38/options.json',
+			'import_preview_image_url' => get_template_directory_uri() . '/demo/assets/img/Demo38_Home.webp'
 		),
 		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Ver %d', 'ohio' ), 1 ) . '</b> ' . esc_html__( 'About Page', 'ohio' ),

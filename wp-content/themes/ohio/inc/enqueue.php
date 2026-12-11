@@ -11,11 +11,11 @@ function ohio_enqueue_admin_style()
         }
     }
 
-    wp_enqueue_style( 'fontawesome-font', get_template_directory_uri() . '/assets/fonts/fa/css/all.css' );
-    wp_enqueue_style( 'ionicons-font', get_template_directory_uri() . '/assets/fonts/ionicons/css/ionicons.min.css' );
-    wp_enqueue_style( 'bootstrap-font', get_template_directory_uri() . '/assets/fonts/bootstrap/css/bootstrap.min.css' );
-    if ( ! ( function_exists( 'vc_is_inline' ) && vc_is_inline() ) ) { // TEMP DEBUG: isolate admin.min.js
-        wp_enqueue_script( 'ohio-admin-scripts', get_template_directory_uri() . '/assets/js/admin.min.js' );
+    wp_enqueue_style( 'fontawesome-font', get_template_directory_uri() . '/assets/fonts/fa/css/all.css', array(), OHIO_THEME_VERSION );
+    wp_enqueue_style( 'ionicons-font', get_template_directory_uri() . '/assets/fonts/ionicons/css/ionicons.min.css', array(), OHIO_THEME_VERSION );
+    wp_enqueue_style( 'bootstrap-font', get_template_directory_uri() . '/assets/fonts/bootstrap/css/bootstrap.min.css', array(), OHIO_THEME_VERSION );
+    if ( ! ( function_exists( 'vc_is_inline' ) && vc_is_inline() ) ) { // Not in the WPBakery front-end editor, where admin.min.js breaks loading
+        wp_enqueue_script( 'ohio-admin-scripts', get_template_directory_uri() . '/assets/js/admin.min.js', array(), OHIO_THEME_VERSION );
     }
 }
 
@@ -25,12 +25,12 @@ add_action( 'admin_head', 'ohio_enqueue_admin_style' );
 function ohio_enqueue_own_styles() {
     wp_enqueue_style( 'ohio-style', get_stylesheet_uri(), array(), wp_get_theme()->Version );
     if ( is_rtl() ) {
-        wp_enqueue_style( 'ohio-rtl', get_template_directory_uri() . '/rtl.css' );
+        wp_enqueue_style( 'ohio-rtl', get_template_directory_uri() . '/rtl.css', array(), OHIO_THEME_VERSION );
     }
 
     // WooCommerce requirements
     if ( function_exists( 'WC' ) ) {
-        wp_enqueue_style( 'ohio-woocommerce-style', get_template_directory_uri() . '/assets/css/woocommerce.css' );
+        wp_enqueue_style( 'ohio-woocommerce-style', get_template_directory_uri() . '/assets/css/woocommerce.css', array(), OHIO_THEME_VERSION );
     }
 
     get_template_part( '/inc/dynamic_css/index' );
@@ -62,6 +62,13 @@ function ohio_enqueue_own_styles_secondary()
     if ( isset( $GLOBALS['ohio_google_fonts'] ) ) {
         $ohio_google_fonts_string = OhioHelper::parse_google_fonts_to_query_string( $GLOBALS['ohio_google_fonts'] );
         if ( $ohio_google_fonts_string ) {
+            // Serve a self-hosted copy when "Load Google Fonts Locally" is on (falls back to Google if the download failed)
+            if ( OhioLocalFonts::is_enabled() ) {
+                $ohio_local_fonts_url = OhioLocalFonts::get_local_url( $ohio_google_fonts_string );
+                if ( $ohio_local_fonts_url ) {
+                    $ohio_google_fonts_string = $ohio_local_fonts_url;
+                }
+            }
             wp_enqueue_style( 'ohio-global-fonts', $ohio_google_fonts_string, array() );
         }
     }
@@ -98,10 +105,10 @@ function ohio_is_builder_preview() {
 function ohio_register_own_scripts() {
     // Core Masonry has no jQuery dependency, so this alias makes sure jQuery prints first and $.fn.masonry exists
     wp_register_script( 'ohio-masonry', false, array( 'jquery', 'masonry' ), false, true );
-    wp_register_script( 'ohio-slider', get_template_directory_uri() . '/assets/js/libs/slider.js', array( 'jquery' ), false, true );
-    wp_register_script( 'tilt-effect', get_template_directory_uri() . '/assets/js/libs/tilt.min.js', array( 'jquery' ), false, true );
+    wp_register_script( 'ohio-slider', get_template_directory_uri() . '/assets/js/libs/slider.js', array( 'jquery' ), OHIO_THEME_VERSION, true );
+    wp_register_script( 'tilt-effect', get_template_directory_uri() . '/assets/js/libs/tilt.min.js', array( 'jquery' ), OHIO_THEME_VERSION, true );
     // Typed.js + Letter Reveal for the Dynamic Text widget/shortcode
-    wp_register_script( 'ohio-dynamic-text', get_template_directory_uri() . '/assets/js/libs/dynamic-text.min.js', array( 'jquery' ), wp_get_theme()->Version, true );
+    wp_register_script( 'ohio-dynamic-text', get_template_directory_uri() . '/assets/js/libs/dynamic-text.min.js', array( 'jquery' ), OHIO_THEME_VERSION, true );
 }
 
 add_action( 'wp_enqueue_scripts', 'ohio_register_own_scripts', 5 );
@@ -127,17 +134,17 @@ function ohio_enqueue_own_scripts() {
         wp_enqueue_script( 'underscore' );
     }
     if ( OhioHelper::is_script_required( 'aos' ) ) {
-        wp_enqueue_script( 'aos', get_template_directory_uri() . '/assets/js/libs/aos.min.js', array( 'jquery' ), false, true );
+        wp_enqueue_script( 'aos', get_template_directory_uri() . '/assets/js/libs/aos.min.js', array( 'jquery' ), OHIO_THEME_VERSION, true );
     }
     if ( OhioHelper::is_script_required( 'isotope' ) ) {
-        wp_enqueue_script( 'isotope', get_template_directory_uri() . '/assets/js/libs/isotope.min.js', array( 'jquery' ), false, true );
+        wp_enqueue_script( 'isotope', get_template_directory_uri() . '/assets/js/libs/isotope.min.js', array( 'jquery' ), OHIO_THEME_VERSION, true );
     }
     if ( OhioHelper::is_script_required( 'compare') ) {
         wp_enqueue_script( 'jquery-event-move', get_template_directory_uri() . '/assets/js/libs/event-move.min.js', array( 'jquery' ), '1.0.0', true );
         wp_enqueue_script( 'jquery-twentytwenty', get_template_directory_uri() . '/assets/js/libs/compare.min.js', array( 'jquery', 'jquery-event-move' ), '1.0.0', true );
     }
     if ( OhioHelper::is_script_required( 'countdown') ) {
-        wp_enqueue_script( 'jquery-countdown', get_template_directory_uri() . '/assets/js/libs/countdown.min.js', '2.1.0', true );
+        wp_enqueue_script( 'jquery-countdown', get_template_directory_uri() . '/assets/js/libs/countdown.min.js', array( 'jquery' ), '2.1.0', true );
     }
     if ( $ohio_load_all_libs || OhioHelper::is_script_required( 'dynamic-text' ) ) {
         wp_enqueue_script( 'ohio-dynamic-text' );
@@ -159,7 +166,7 @@ function ohio_enqueue_own_scripts() {
             wp_enqueue_script( 'wc-cart-fragments' );
         }
 
-        wp_enqueue_script( 'ohio-woocommerce', get_template_directory_uri() . '/assets/js/woocommerce.min.js', [ 'jquery' ] );
+        wp_enqueue_script( 'ohio-woocommerce', get_template_directory_uri() . '/assets/js/woocommerce.min.js', [ 'jquery' ], OHIO_THEME_VERSION );
 
         // Quick View variations
         if ( OhioOptions::get_global( 'woocommerce_quickview_button', true ) ) {
@@ -170,7 +177,7 @@ function ohio_enqueue_own_scripts() {
         }
     }
     
-    wp_enqueue_script( 'ohio-main', get_template_directory_uri() . '/assets/js/main.min.js', [ 'jquery' ], wp_get_theme()->Version, true );
+    wp_enqueue_script( 'ohio-main', get_template_directory_uri() . '/assets/js/main.min.js', [ 'jquery' ], OHIO_THEME_VERSION, true );
 
     $ohio_variables = array(
         'url' => esc_url( admin_url( 'admin-ajax.php' ) ),
