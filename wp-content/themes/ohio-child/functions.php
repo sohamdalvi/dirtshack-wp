@@ -263,6 +263,9 @@ require get_stylesheet_directory() . '/inc/braap-videos.php';
 // "Made to Order" product indicator (admin flag + shop/homepage/single badges).
 require get_stylesheet_directory() . '/inc/made-to-order.php';
 
+// "Sold as a pair" note (admin flag + line under the price, shop grid, cart/order item meta).
+require get_stylesheet_directory() . '/inc/sold-as-pair.php';
+
 // Invoice date = order completion date (PDF Invoices & Packing Slips).
 require get_stylesheet_directory() . '/inc/invoice-date.php';
 
