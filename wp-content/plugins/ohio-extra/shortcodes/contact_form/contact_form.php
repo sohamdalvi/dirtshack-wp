@@ -180,16 +180,21 @@ function ohio_contact_form_func( $atts ) {
 		}
 	}
 
-	if ( $fields_offset ) {
-		$_style_block .= '#' . $wrapper_id . ' [class*=vc_col]{';
+	if ( $fields_offset !== '' ) {
+		$_style_block .= '#' . $wrapper_id . ' .vc_row{';
+		$_style_block .= 'gap:calc(' . $fields_offset . 'px * 2)';
+		$_style_block .= '}';
+
+		// Forms without a .vc_row around the fields keep the column paddings
+		$_style_block .= '#' . $wrapper_id . '.contact-form:not(:has(.vc_row)) [class*=vc_col]{';
 		$_style_block .= 'padding:' . $fields_offset . 'px';
 		$_style_block .= '}';
 
-		$_style_block .= '#' . $wrapper_id . '.contact-form{';
+		$_style_block .= '#' . $wrapper_id . '.contact-form:not(:has(.vc_row)){';
 		$_style_block .= 'margin:-' . $fields_offset . 'px';
 		$_style_block .= '}';
 
-		$_style_block .= '#' . $wrapper_id . ' .subscribe-form{';
+		$_style_block .= '#' . $wrapper_id . '.contact-form:not(:has(.vc_row)) .subscribe-form{';
 		$_style_block .= 'margin:' . $fields_offset . 'px';
 		$_style_block .= '}';
 	}

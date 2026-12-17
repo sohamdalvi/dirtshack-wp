@@ -147,6 +147,19 @@ function ohio_pricing_table_sc_map() {
 				)
 			),
 			array(
+				'type' => 'textfield',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Table Padding', 'ohio-extra' ),
+				'param_name' => 'table_padding',
+				'description' => __( 'Use CSS units, e.g. 40px or 32px 40px.', 'ohio-extra' ),
+				'dependency' => array(
+					'element' => 'boxed_layout',
+					'value' => array(
+						'1'
+					)
+				)
+			),
+			array(
 				'type' => 'checkbox',
 				'group' => __( 'General', 'ohio-extra' ),
 				'heading' => __( 'Tilt Effect', 'ohio-extra' ),

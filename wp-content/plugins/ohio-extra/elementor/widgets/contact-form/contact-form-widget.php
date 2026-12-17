@@ -128,9 +128,11 @@ class Ohio_Elementor_Contact_Form_Widget extends Ohio_Elementor_Widget_Base {
                     'size' => 16,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} [class*=vc_col]' => 'padding: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .subscribe-form' => 'margin: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .contact-form' => 'margin: -{{SIZE}}{{UNIT}};'
+                    '{{WRAPPER}} .vc_row' => 'gap: calc({{SIZE}}{{UNIT}} * 2);',
+                    // Forms without a .vc_row around the fields keep the column paddings
+                    '{{WRAPPER}} .contact-form:not(:has(.vc_row)) [class*=vc_col]' => 'padding: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .contact-form:not(:has(.vc_row))' => 'margin: -{{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .contact-form:not(:has(.vc_row)) .subscribe-form' => 'margin: {{SIZE}}{{UNIT}};'
                 ],
                 'separator' => 'before'
             ]

@@ -14,10 +14,11 @@ function ohio_trusted_by_func( $atts ) {
 	$avatar_size = isset( $avatar_size ) ? OhioExtraFilter::string( $avatar_size, 'string', 'default' ) : 'default';
 	$outline = isset( $outline ) ? OhioExtraFilter::boolean( $outline ) : false;
 	$alignment = isset( $alignment ) ? OhioExtraFilter::string( $alignment, 'string', 'left' ) : 'left';
-	// WPBakery doesn't save values equal to the param default (std), so the defaults are applied here
-	$title = isset( $title ) ? OhioExtraFilter::string( $title, 'string', '' ) : __( 'Trusted by', 'ohio-extra' );
+	// WPBakery leaves both cleared fields and values equal to the param default (std) out of the shortcode,
+	// so Title and Subtitle have no default text – a cleared field stays empty
+	$title = isset( $title ) ? OhioExtraFilter::string( $title, 'string', '' ) : '';
 	$heading_tag = isset( $heading_tag ) ? OhioExtraFilter::headingTag( $heading_tag, 'div', true ) : 'div';
-	$subtitle = isset( $subtitle ) ? OhioExtraFilter::string( $subtitle, 'string', '' ) : __( '2.3K+ leadership teams', 'ohio-extra' );
+	$subtitle = isset( $subtitle ) ? OhioExtraFilter::string( $subtitle, 'string', '' ) : '';
 	$link = isset( $link ) ? OhioExtraFilter::boolean( $link ) : false;
 	$link_url = OhioExtraParser::VC_link_params( ( isset( $link_url ) ? $link_url : '' ), array( 'caption' => '' ) );
 	$title_typo = isset( $title_typo ) ? OhioExtraFilter::string( $title_typo ) : false;

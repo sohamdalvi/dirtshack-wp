@@ -23,6 +23,7 @@ function ohio_pricing_table_func( $atts ) {
 	$border_width = isset( $border_width ) ? OhioExtraFilter::string( $border_width, 'string', '') : '';
 	$border_color = isset( $border_color ) ? OhioExtraFilter::string( $border_color, 'string', '') : '';
 	$border_radius = isset( $border_radius ) ? OhioExtraFilter::string( $border_radius, 'string', '') : '';
+	$table_padding = isset( $table_padding ) ? OhioExtraFilter::string( $table_padding, 'string', '' ) : '';
 	$tilt_effect = isset( $tilt_effect ) ? OhioExtraFilter::boolean( $tilt_effect ) : true;
 	$drop_shadow = isset( $drop_shadow ) ? OhioExtraFilter::boolean( $drop_shadow ) : false;
 	$drop_shadow_intensity = isset( $drop_shadow_intensity ) ? OhioExtraFilter::string( $drop_shadow_intensity, 'string', '') : '';
@@ -436,6 +437,12 @@ function ohio_pricing_table_func( $atts ) {
 		$_style_block .= '#' . $wrapper_id . '.pricing-table{';
 		$_style_block .= 'border-width:' . $border_width . 'px;';
 		$_style_block .= 'border-style: solid';
+		$_style_block .= '}';
+	}
+
+	if ( $boxed_layout && $table_padding != '' ) {
+		$_style_block .= '#' . $wrapper_id . '.pricing-table{';
+		$_style_block .= 'padding:' . $table_padding . ';';
 		$_style_block .= '}';
 	}
 

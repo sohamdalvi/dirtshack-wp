@@ -4,7 +4,7 @@
 	Plugin URI: https://clbthemes.com
 	Description: Supercharge your WordPress site with WPBakery Page Builder shortcodes, Elementor widgets and ACF PRO extended theme settings and additional widgets.
 
-	Version: 3.9
+	Version: 3.9.1
 	Requires PHP: 7.4
 	Author: Colabrio
 	Author URI: https://clbthemes.com

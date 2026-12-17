@@ -239,6 +239,20 @@ final class Ohio_Elementor_Support {
             'icon' => 'eicon-pojome',
             'active' => true,
         ] );
+
+        // Show the Ohio Theme widgets first in the Elementor panel. add_category() only appends,
+        // so the private categories list is reordered from inside the manager.
+        $move_ohio_first = function() {
+            if ( is_array( $this->categories ) && isset( $this->categories['ohio-theme'] ) ) {
+                $this->categories = [ 'ohio-theme' => $this->categories['ohio-theme'] ] + $this->categories;
+            }
+        };
+
+        try {
+            $move_ohio_first->call( $manager );
+        } catch ( \Throwable $e ) {
+            // Elementor changed its internals – keep the default order
+        }
     }
 
     public function icons_tabs_filter( $tabs )

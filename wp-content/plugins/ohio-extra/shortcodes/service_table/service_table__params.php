@@ -96,6 +96,13 @@ function ohio_service_table_sc_map() {
 				'value' => '5'
 			),
 			array(
+				'type' => 'textfield',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Padding', 'ohio-extra' ),
+				'param_name' => 'table_padding',
+				'description' => __( 'Use CSS units, e.g. 40px or 32px 40px.', 'ohio-extra' ),
+			),
+			array(
 				'type' => 'checkbox',
 				'group' => __( 'General', 'ohio-extra' ),
 				'heading' => __( 'Tilt Effect', 'ohio-extra' ),

@@ -206,6 +206,21 @@ class Ohio_Elementor_Pricing_Table_Widget extends Ohio_Elementor_Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'table_padding',
+            [
+                'label' => __( 'Table Padding', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', 'rem', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .pricing-table' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'boxed_layout' => 'yes',
+                ],
+            ]
+        );
+
         $this->add_control(
             'tilt_effect',
             [

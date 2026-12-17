@@ -76,8 +76,6 @@ function ohio_trusted_by_sc_map() {
 				'group' => __( 'General', 'ohio-extra' ),
 				'heading' => __( 'Title', 'ohio-extra' ),
 				'param_name' => 'title',
-				'std' => __( 'Trusted by', 'ohio-extra' ),
-				'settings' => array( 'default' => __( 'Trusted by', 'ohio-extra' ) ),
 			),
 			array(
 				'type' => 'dropdown',
@@ -102,8 +100,6 @@ function ohio_trusted_by_sc_map() {
 				'group' => __( 'General', 'ohio-extra' ),
 				'heading' => __( 'Subtitle', 'ohio-extra' ),
 				'param_name' => 'subtitle',
-				'std' => __( '2.3K+ leadership teams', 'ohio-extra' ),
-				'settings' => array( 'default' => __( '2.3K+ leadership teams', 'ohio-extra' ) ),
 			),
 
 			// Link.

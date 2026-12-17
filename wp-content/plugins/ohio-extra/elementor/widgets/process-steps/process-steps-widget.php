@@ -158,6 +158,43 @@ class Ohio_Elementor_Process_Steps_Widget extends Ohio_Elementor_Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'content_gap',
+            [
+                'label' => __( 'Content Gap', 'ohio-extra' ),
+                'description' => __( 'Space between the step header and its content.', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'rem' ],
+                'range' => [
+                    'px' => [ 'min' => 0, 'max' => 200 ],
+                    'rem' => [ 'min' => 0, 'max' => 12 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .process-steps' => '--clb-process-steps-item-gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'step_corners',
+            [
+                'label' => __( 'Step Corners', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range' => [
+                    'px' => [ 'min' => 0, 'max' => 100 ],
+                    'em' => [ 'min' => 0, 'max' => 6 ],
+                    'rem' => [ 'min' => 0, 'max' => 6 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .process-steps.-boxed .process-steps-item' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'layout' => 'boxed',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         // Styles
@@ -181,6 +218,17 @@ class Ohio_Elementor_Process_Steps_Widget extends Ohio_Elementor_Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'title_active_color',
+            [
+                'label' => __( 'Title Color (Active)', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .process-steps-item.active .process-steps-title' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             \Elementor\Group_Control_Typography::get_type(),
             [
@@ -196,6 +244,9 @@ class Ohio_Elementor_Process_Steps_Widget extends Ohio_Elementor_Widget_Base {
                 'label' => __( 'Label Color', 'ohio-extra' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'separator' => 'before',
+                'condition' => [
+                    'label!' => '',
+                ],
                 'selectors' => [
                     '{{WRAPPER}} .process-steps-label-text' => 'color: {{VALUE}};',
                 ],
@@ -209,6 +260,31 @@ class Ohio_Elementor_Process_Steps_Widget extends Ohio_Elementor_Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .process-steps-counter' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'label_active_color',
+            [
+                'label' => __( 'Label Color (Active)', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'condition' => [
+                    'label!' => '',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .process-steps-item.active .process-steps-label-text' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'counter_active_color',
+            [
+                'label' => __( 'Counter Color (Active)', 'ohio-extra' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .process-steps-item.active .process-steps-counter' => 'color: {{VALUE}};',
                 ],
             ]
         );

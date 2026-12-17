@@ -15,6 +15,7 @@ function ohio_service_table_func( $atts ) {
 	$description = isset( $description ) ? OhioExtraFilter::string( $description, 'textarea', '' ) : '';
 	$table_alignment = isset( $table_alignment ) ? OhioExtraFilter::string( $table_alignment, 'string' ) : 'left';
 	$border_radius = isset( $border_radius ) ? OhioExtraFilter::string( $border_radius, 'string', '') : '';
+	$table_padding = isset( $table_padding ) ? OhioExtraFilter::string( $table_padding, 'string', '' ) : '';
 	$tilt_effect = isset( $tilt_effect ) ? OhioExtraFilter::boolean( $tilt_effect ) : true;
 	$drop_shadow = isset( $drop_shadow ) ? OhioExtraFilter::boolean( $drop_shadow ) : false;
 	$drop_shadow_intensity = isset( $drop_shadow_intensity ) ? OhioExtraFilter::string( $drop_shadow_intensity, 'string', '') : '';
@@ -361,6 +362,12 @@ function ohio_service_table_func( $atts ) {
 		$_style_block .= '#' . $wrapper_id . '.service-table:hover{';
 		$_style_block .= 'border-width:' . $border_width . 'px;';
 		$_style_block .= 'border-style: solid;';
+		$_style_block .= '}';
+	}
+
+	if ( $table_padding != '' ) {
+		$_style_block .= '#' . $wrapper_id . '.service-table{';
+		$_style_block .= 'padding:' . $table_padding . ';';
 		$_style_block .= '}';
 	}
 

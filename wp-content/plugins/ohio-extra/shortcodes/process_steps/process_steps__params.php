@@ -105,9 +105,36 @@ function ohio_process_steps_sc_map() {
 			array(
 				'type' => 'textfield',
 				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Step Min Height (Mobile)', 'ohio-extra' ),
+				'description' => __( 'On screens up to 768px, e.g. 0. Leave empty to keep Step Min Height.', 'ohio-extra' ),
+				'param_name' => 'step_min_height_mobile',
+			),
+			array(
+				'type' => 'textfield',
+				'group' => __( 'General', 'ohio-extra' ),
 				'heading' => __( 'Gap', 'ohio-extra' ),
 				'description' => __( 'Space between steps, in CSS units, e.g. 24px. With Dividers, it is the space on each side of a divider.', 'ohio-extra' ),
 				'param_name' => 'steps_gap',
+			),
+			array(
+				'type' => 'textfield',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Content Gap', 'ohio-extra' ),
+				'description' => __( 'Space between the step header and its content, in CSS units, e.g. 48px.', 'ohio-extra' ),
+				'param_name' => 'content_gap',
+			),
+			array(
+				'type' => 'textfield',
+				'group' => __( 'General', 'ohio-extra' ),
+				'heading' => __( 'Step Corners', 'ohio-extra' ),
+				'description' => __( 'Corner radius of the boxed steps, in CSS units, e.g. 24px.', 'ohio-extra' ),
+				'param_name' => 'step_corners',
+				'dependency' => array(
+					'element' => 'layout',
+					'value' => array(
+						'boxed'
+					)
+				),
 			),
 
 			// Styles.
@@ -116,6 +143,12 @@ function ohio_process_steps_sc_map() {
 				'group' => __( 'Styles', 'ohio-extra' ),
 				'heading' => __( 'Title Color', 'ohio-extra' ),
 				'param_name' => 'title_color',
+			),
+			array(
+				'type' => 'ohio_colorpicker',
+				'group' => __( 'Styles', 'ohio-extra' ),
+				'heading' => __( 'Title Color (Active)', 'ohio-extra' ),
+				'param_name' => 'title_active_color',
 			),
 			array(
 				'type' => 'ohio_typography',
@@ -128,12 +161,32 @@ function ohio_process_steps_sc_map() {
 				'group' => __( 'Styles', 'ohio-extra' ),
 				'heading' => __( 'Label Color', 'ohio-extra' ),
 				'param_name' => 'label_color',
+				'dependency' => array(
+					'element' => 'label',
+					'not_empty' => true,
+				),
 			),
 			array(
 				'type' => 'ohio_colorpicker',
 				'group' => __( 'Styles', 'ohio-extra' ),
 				'heading' => __( 'Counter Color', 'ohio-extra' ),
 				'param_name' => 'counter_color',
+			),
+			array(
+				'type' => 'ohio_colorpicker',
+				'group' => __( 'Styles', 'ohio-extra' ),
+				'heading' => __( 'Label Color (Active)', 'ohio-extra' ),
+				'param_name' => 'label_active_color',
+				'dependency' => array(
+					'element' => 'label',
+					'not_empty' => true,
+				),
+			),
+			array(
+				'type' => 'ohio_colorpicker',
+				'group' => __( 'Styles', 'ohio-extra' ),
+				'heading' => __( 'Counter Color (Active)', 'ohio-extra' ),
+				'param_name' => 'counter_active_color',
 			),
 			array(
 				'type' => 'ohio_typography',

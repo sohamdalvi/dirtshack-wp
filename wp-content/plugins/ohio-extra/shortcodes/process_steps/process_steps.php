@@ -15,13 +15,19 @@ function ohio_process_steps_func( $atts, $content = null ) {
 	$active_step = ( isset( $active_step ) && trim( $active_step ) !== '' ) ? max( 0, intval( $active_step ) ) : 1; // 0 keeps every step closed until hovered
 	$heading_tag = OhioExtraFilter::headingTag( isset( $heading_tag ) ? $heading_tag : 'h4', 'h4', true );
 	$step_min_height = isset( $step_min_height ) ? OhioExtraFilter::string( $step_min_height, 'attr', '' ) : '';
+	$step_min_height_mobile = isset( $step_min_height_mobile ) ? OhioExtraFilter::string( $step_min_height_mobile, 'attr', '' ) : '';
 	$steps_gap = isset( $steps_gap ) ? OhioExtraFilter::string( $steps_gap, 'attr', '' ) : '';
+	$content_gap = isset( $content_gap ) ? OhioExtraFilter::string( $content_gap, 'attr', '' ) : '';
+	$step_corners = isset( $step_corners ) ? OhioExtraFilter::string( $step_corners, 'attr', '' ) : '';
 
 	$title_color = isset( $title_color ) ? OhioExtraFilter::string( $title_color ) : false;
 	$title_typo = isset( $title_typo ) ? OhioExtraFilter::string( $title_typo ) : false;
 	$label_color = isset( $label_color ) ? OhioExtraFilter::string( $label_color ) : false;
 	$counter_color = isset( $counter_color ) ? OhioExtraFilter::string( $counter_color ) : false;
 	$label_typo = isset( $label_typo ) ? OhioExtraFilter::string( $label_typo ) : false;
+	$title_active_color = isset( $title_active_color ) ? OhioExtraFilter::string( $title_active_color ) : false;
+	$label_active_color = isset( $label_active_color ) ? OhioExtraFilter::string( $label_active_color ) : false;
+	$counter_active_color = isset( $counter_active_color ) ? OhioExtraFilter::string( $counter_active_color ) : false;
 	$content_color = isset( $content_color ) ? OhioExtraFilter::string( $content_color ) : false;
 	$content_typo = isset( $content_typo ) ? OhioExtraFilter::string( $content_typo ) : false;
 	$divider_color = isset( $divider_color ) ? OhioExtraFilter::string( $divider_color ) : false;
@@ -106,6 +112,9 @@ function ohio_process_steps_func( $atts, $content = null ) {
 		array( $title_color, '#' . $wrapper_id . ' .process-steps-title', 'color' ),
 		array( $label_color, '#' . $wrapper_id . ' .process-steps-label-text', 'color' ),
 		array( $counter_color, '#' . $wrapper_id . ' .process-steps-counter', 'color' ),
+		array( $title_active_color, '#' . $wrapper_id . ' .process-steps-item.active .process-steps-title', 'color' ),
+		array( $label_active_color, '#' . $wrapper_id . ' .process-steps-item.active .process-steps-label-text', 'color' ),
+		array( $counter_active_color, '#' . $wrapper_id . ' .process-steps-item.active .process-steps-counter', 'color' ),
 		array( $content_color, '#' . $wrapper_id . ' .process-steps-content', 'color' ),
 		array( $divider_color, '#' . $wrapper_id . '.-dividers .process-steps-item', 'border-color' ),
 		array( $step_bg_color, 'body:not(.dark-scheme) #' . $wrapper_id . ' .process-steps-item', 'background-color' ),
@@ -123,8 +132,22 @@ function ohio_process_steps_func( $atts, $content = null ) {
 		$_style_block .= '#' . $wrapper_id . ' .process-steps-item{min-height:' . $step_min_height . ';}';
 	}
 
+	if ( $step_min_height_mobile !== '' ) {
+		$_style_block .= '@media screen and (max-width: 768px){';
+		$_style_block .= '#' . $wrapper_id . ' .process-steps-item{min-height:' . $step_min_height_mobile . ';}';
+		$_style_block .= '}';
+	}
+
+	if ( $step_corners !== '' ) {
+		$_style_block .= '#' . $wrapper_id . '.-boxed .process-steps-item{border-radius:' . $step_corners . ';}';
+	}
+
 	if ( $steps_gap !== '' ) {
 		$_style_block .= '#' . $wrapper_id . '{--clb-process-steps-gap:' . $steps_gap . ';}';
+	}
+
+	if ( $content_gap !== '' ) {
+		$_style_block .= '#' . $wrapper_id . '{--clb-process-steps-item-gap:' . $content_gap . ';}';
 	}
 
 	if ( $content_styles_css ) {

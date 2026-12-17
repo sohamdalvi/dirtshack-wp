@@ -14,6 +14,31 @@
 <!-- version -->
 <div class="clb-group">
 <div class="clb-group-headline">
+	<h2><label>Ver 3.9.1</label></h2> Dec 17, 2026
+</div>
+<pre>
+### Fixed
+- Minor style fixes and improvements;
+- <a href="https://ohio.clbthemes.com/contact-form-widget/" target="_blank" rel="noopener">Contact Form</a> fields spacing: grid shifted by the WPBakery row clearfix and Gutters lost without a row wrapper (Gutters now sets the grid gap);
+- Select arrows not following the text color in dark sections, dark mode and custom form colors;
+
+### Added
+- New <a href="https://ohio.clbthemes.com/demo39/homedemo39-elementor/" target="_blank" rel="noopener">Management Consulting</a> template (Demo 39);
+- New List element with Default, Outlined and Filled icon styles and solid or dashed separators;
+- Step Corners, Content Gap, Active Title, Label and Counter Color options for <a href="https://ohio.clbthemes.com/process-widget/" target="_blank" rel="noopener">Process Steps</a>;
+- Step Min Height (Mobile) option for <a href="https://ohio.clbthemes.com/process-widget/" target="_blank" rel="noopener">Process Steps</a> (WPBakery);
+- <a href="https://ohio.clbthemes.com/process-widget/" target="_blank" rel="noopener">Process Steps</a> on mobile stay collapsed and open only the tapped step;
+- Padding option for <a href="https://ohio.clbthemes.com/pricing-table-widget/" target="_blank" rel="noopener">Pricing Table</a> and <a href="https://ohio.clbthemes.com/services-table-widget/" target="_blank" rel="noopener">Services Table</a>;
+
+### Updated
+- Ohio Extra plugin to the 3.9.1 version;
+- ACF PRO plugin to the 6.8.13.1 version;
+</pre>
+</div>
+
+<!-- version -->
+<div class="clb-group">
+<div class="clb-group-headline">
 	<h2><label>Ver 3.9</label></h2> Dec 10, 2026
 </div>
 <pre>
