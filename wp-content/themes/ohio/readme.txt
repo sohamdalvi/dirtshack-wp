@@ -26,6 +26,27 @@ You can change or remove it from "Ohio Theme > Theme Settings > General";
 
 # Release notes
 
+## [Ver 3.9.1] – Dec 17, 2026
+
+### Fixed
+- Minor style fixes and improvements;
+- Contact Form fields spacing: grid shifted by the WPBakery row clearfix and Gutters lost without a row wrapper (Gutters now sets the grid gap);
+- Select arrows not following the text color in dark sections, dark mode and custom form colors;
+
+### Added
+- New Management Consulting template (Demo 39);
+- New List element with Default, Outlined and Filled icon styles and solid or dashed separators;
+- Step Corners, Content Gap, Active Title, Label and Counter Color options for Process Steps;
+- Step Min Height (Mobile) option for Process Steps (WPBakery);
+- Process Steps on mobile stay collapsed and open only the tapped step;
+- Padding option for Pricing Table and Services Table;
+
+### Updated
+- Ohio Extra plugin to the 3.9.1 version;
+- ACF PRO plugin to the 6.8.13.1 version;
+
+---------------------------
+
 ## [Ver 3.9] – Dec 10, 2026
 
 ### Fixed

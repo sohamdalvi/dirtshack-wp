@@ -423,6 +423,16 @@ function ohio_ocdi_import_files() {
 			'import_preview_image_url' => get_template_directory_uri() . '/demo/assets/img/Demo38_Home.webp'
 		),
 		array(
+			'import_file_name' => '<b>' . sprintf( esc_html__( 'Demo %d', 'ohio' ), 39 ) . '</b> ' . esc_html__( 'Management Consulting', 'ohio' ),
+			'preview_url'  => 'https://ohio.clbthemes.com/demo39/homedemo39-elementor/',
+			'categories' => array( esc_html__( 'Home', 'ohio' ) ),
+			'import_wpbakery_file_url' => 'https://demo.clbthemes.com/v1/demo/39/content.xml',
+			'import_elementor_file_url:containers' => ' https://demo.clbthemes.com/v1/demo/39/container.xml',
+			'import_widget_file_url' => ' https://demo.clbthemes.com/v1/demo/39/widgets.json',
+			'import_options_file_url' => ' https://demo.clbthemes.com/v1/demo/39/options.json',
+			'import_preview_image_url' => get_template_directory_uri() . '/demo/assets/img/Demo39_Home.webp'
+		),
+		array(
 			'import_file_name' => '<b>' . sprintf( esc_html__( 'Ver %d', 'ohio' ), 1 ) . '</b> ' . esc_html__( 'About Page', 'ohio' ),
 			'preview_url'  => 'https://ohio.clbthemes.com/about-ver1/',
 			'categories' => array( esc_html__( 'About', 'ohio' ) ),

@@ -1005,7 +1005,7 @@
 
     // One step is open at a time. Hover, keyboard focus or a tap opens a step.
     // Events are delegated, so steps re-rendered by Elementor or WPBakery editors keep working.
-    // Below 769px every step is shown open (CSS), so the handler does nothing there.
+    // Below 769px the steps are stacked and only a tap (click) opens another step.
     function handleProcessSteps() {
         $('.process-steps').each(function () {
             var widget = $(this);
@@ -1032,10 +1032,15 @@
         });
     }
 
-    function openProcessStep() {
+    function openProcessStep(event) {
         var item = $(this);
 
-        if (item.hasClass('active') || window.matchMedia('(max-width: 768px)').matches) {
+        if (item.hasClass('active')) {
+            return;
+        }
+
+        // Stacked layout: hover and focus would open steps while scrolling, so only a tap counts
+        if (event.type !== 'click' && window.matchMedia('(max-width: 768px)').matches) {
             return;
         }
 

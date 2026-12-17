@@ -126,11 +126,14 @@ class OhioHelper {
 
 			default:
 				if ( is_array( $list ) && count( $list ) > 0) {
-					$names = array();
+					// Weights per font family – a family used by several options is listed once
+					$families = array();
 					$subsets = array();
 					foreach ($list as $font_item) {
 						$_name = $font_item['font'];
-						$_weights = array();
+						if ( ! isset( $families[ $_name ] ) ) {
+							$families[ $_name ] = array();
+						}
 						if ( is_array( $font_item['variants'] ) ) {
 							foreach ( $font_item['variants'] as $weight ) {
 								if ( $weight == 'regular' ) {
@@ -140,13 +143,9 @@ class OhioHelper {
 									$weight = '400italic';
 								}
 								$weight = str_replace( 'italic', 'i', $weight );
-								$_weights[] = $weight;
+								$families[ $_name ][] = $weight;
 							}
 						}
-						if ( count( $_weights ) > 0 ) {
-							$_name .= ':' . implode( ',', $_weights );
-						}
-						$names[] = $_name;
 
 						if ( is_array( $font_item['subsets'] ) ) {
 							foreach ( $font_item['subsets'] as $subset ) {
@@ -156,14 +155,22 @@ class OhioHelper {
 							}
 						}
 					}
-					$names = array_unique( $names );
-					$family_string = implode( '|', $names );
-					if ( count( $subsets ) > 0 ) {
-						$family_string .= '&subset=' . implode( ',', $subsets );
-					}
-					$family_string .= '&display=swap';
 
-					return add_query_arg( 'family', urlencode( $family_string ), "//fonts.googleapis.com/css" );
+					$names = array();
+					foreach ( $families as $_name => $_weights ) {
+						$_weights = array_unique( $_weights );
+						$names[] = count( $_weights ) > 0 ? $_name . ':' . implode( ',', $_weights ) : $_name;
+					}
+
+					// subset and display are separate query args – encoded inside "family" they break
+					// optimization plugins that merge Google Fonts (e.g. WP-Optimize)
+					$query = array( 'family' => urlencode( implode( '|', $names ) ) );
+					if ( count( $subsets ) > 0 ) {
+						$query['subset'] = urlencode( implode( ',', array_unique( $subsets ) ) );
+					}
+					$query['display'] = 'swap';
+
+					return add_query_arg( $query, "//fonts.googleapis.com/css" );
 				} else {
 					return false;
 				}

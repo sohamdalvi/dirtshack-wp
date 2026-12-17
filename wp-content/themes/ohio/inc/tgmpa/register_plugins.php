@@ -17,7 +17,7 @@ function ohio_register_plugins() {
 			'slug' => 'advanced-custom-fields-pro',
 			'source' => 'https://plugins.clbthemes.com/advanced-custom-fields-pro.zip',
 			'required' => true,
-			'version' => '6.8.13',
+			'version' => '6.8.13.1',
 			'force_activation' => false,
 			'force_deactivation' => false
 		),
@@ -52,9 +52,9 @@ function ohio_register_plugins() {
 		array(
 			'name' => 'Ohio Extra',
 			'slug' => 'ohio-extra',
-			'source' => 'https://plugins.clbthemes.com/ohio-extra-v39.zip',
+			'source' => 'https://plugins.clbthemes.com/ohio-extra-v391.zip',
 			'required' => true,
-			'version' => '3.9',
+			'version' => '3.9.1',
 			'force_activation' => false,
 			'force_deactivation' => false
 		),
